@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Drumheller Wishes | Surabhi Rajbhandari</title>
+    <link rel="icon" href="../../images/lotus-flower.png" type="image/png">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Montserrat:wght@300;400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../case-study.css">
+</head>
+<body>
+<main class="cs-page">
+    <p class="cs-back"><a href="../../index.html#projects">← Back to portfolio</a></p>
+
+    <header>
+        <div class="cs-hero-media">
+            <img src="images/hero-home.jpg" alt="Lo-fi home screen for Drumheller Wishes, with a line drawing of the fountain and a Toss a coin button">
+        </div>
+        <p class="cs-kicker">HCDE 518 · University of Washington</p>
+        <h1 class="cs-h1">Drumheller Wishes</h1>
+        <p class="cs-tagline">Leaving a trace of belonging at the fountain, without leaving a mark on campus.</p>
+    </header>
+
+    <section class="cs-tldr" aria-labelledby="tldr-label">
+        <p class="cs-section-label" id="tldr-label">TL;DR</p>
+        <p>Members of the UW community want to leave a trace of being here, but formal legacy options are limited and informal marks can damage campus. With Team Monumental, I helped research, design, and evaluate Drumheller Wishes: a lo-fi mobile web prototype in which a visitor scans a QR placard at the fountain, draws a virtual coin, adds an optional wish, swipe-tosses it in AR, and browses other people's public wishes.</p>
+        <p>I owned the community survey and its response sheet, the usability-test data, and the usability evaluation report. I also contributed field-observation notes and was the last editor on our scenarios, sketches, storyboards, and walkthroughs.</p>
+    </section>
+
+    <dl class="cs-meta">
+        <div>
+            <dt>My Role</dt>
+            <dd>Team member. Owned the survey, usability-test data, and usability evaluation report.</dd>
+        </div>
+        <div>
+            <dt>Timeline</dt>
+            <dd>Autumn 2026, HCDE 518: Introduction to User-Centered Design</dd>
+        </div>
+        <div>
+            <dt>Team</dt>
+            <dd>Team Monumental (Team 7) — Surabhi Rajbhandari, Candice (Chia Chen Lee), Johnny, and Riya</dd>
+        </div>
+        <div>
+            <dt>Methods</dt>
+            <dd>Community survey, field observation, FigJam affinity mapping, scenarios and storyboards, lo-fi prototyping, think-aloud usability testing</dd>
+        </div>
+        <div>
+            <dt>Tools</dt>
+            <dd>Google Forms and Sheets, FigJam, lo-fi mobile web prototype (paper sketches translated with Claude Code)</dd>
+        </div>
+    </dl>
+
+    <section class="cs-block">
+        <p class="cs-section-label">Background</p>
+        <h2 class="cs-h2">Campus wanted a mark that wouldn't cost the place</h2>
+        <p>People at UW have long left traces of themselves on campus — from formal class gifts and memorials to informal stickers and graffiti. Those traces can create a sense of attachment, but formal channels are often out of reach, and informal marks can damage surfaces and create maintenance costs. In HCDE 518, our team asked how the community could add to a shared, evolving creation without harming the physical environment.</p>
+        <p>We grounded the work at places people already care about, especially Drumheller Fountain and Suzzallo Library, and narrowed the question from a city-wide “living monument” to the UW campus.</p>
+    </section>
+
+    <section class="cs-block">
+        <p class="cs-section-label">Problem</p>
+        <h2 class="cs-h2">People want to leave something, and don't know how</h2>
+        <p>The people we designed for are what our research report called Motivated but Uncertain Contributors: community members who are interested in leaving a personal trace but are unsure how, where, or whether it is appropriate.</p>
+        <p>Our design question, as we left it at the end of the investigation report, was:</p>
+        <aside class="cs-callout">
+            <p>How might we help members of the UW community build a shared, evolving creation to make individual presence and belonging felt over time without physically damaging the environment?</p>
+        </aside>
+    </section>
+
+    <section class="cs-block">
+        <p class="cs-section-label">Research</p>
+        <h2 class="cs-h2">What 38 survey responses and two campus sites made clear</h2>
+        <p>We used mixed methods: secondary research on traces and place attachment; a community survey; and field observation with photograph collection at Suzzallo Library and Drumheller Fountain. We labeled survey responses, observation notes, and photographs so findings could be traced, and we synthesized them in FigJam.</p>
+        <h3 class="cs-subhead">Key insights</h3>
+        <div class="cs-insights">
+            <article class="cs-insight">
+                <h3>Motivation is real.</h3>
+                <p>21 of 38 respondents (55.3%) named marking their time at UW as a reason they might leave something behind; 12 (31.6%) named self-expression.</p>
+            </article>
+            <article class="cs-insight">
+                <h3>Not knowing how or where is the main barrier.</h3>
+                <p>25 of 38 respondents (65.8%) said they wouldn't know how or where to leave a trace.</p>
+            </article>
+            <article class="cs-insight">
+                <h3>The fountain and the library already matter.</h3>
+                <p>Those two sites were the most frequently named shared campus spaces in the survey, which is why we observed them.</p>
+            </article>
+            <article class="cs-insight">
+                <h3>A phone can be the contribution tool.</h3>
+                <p>At Suzzallo and around the fountain, people already carried phones as they passed through, so a digital layer could work with what they had on hand.</p>
+            </article>
+            <article class="cs-insight">
+                <h3>It has to be obvious in passing.</h3>
+                <p>Contributions must be noticed in seconds to a minute, clearly invite a first contribution, stay visible to newcomers, and avoid permanent marks on campus surfaces.</p>
+            </article>
+        </div>
+        <p>Those findings became a prioritized set of ten design requirements — including tying contributions to more than one campus location, making the invitation clear at the moment of discovery, and letting people add and view traces digitally.</p>
+    </section>
+
+    <section class="cs-block">
+        <p class="cs-section-label">Process</p>
+        <h2 class="cs-h2">From requirements to a coin you can actually toss</h2>
+        <ol class="cs-steps">
+            <li class="cs-step">
+                <span class="cs-step-num">01</span>
+                <h3>Scope the question to UW, and to belonging over time</h3>
+                <p>We first asked how visitors in Seattle might asynchronously co-create a living monument. After research, we narrowed the audience to the UW community, replaced “living monument” with “shared, evolving creation,” and made “without damaging physical space” explicit, so the question named the emotional goal (presence and belonging felt over time) as well as the constraint.</p>
+            </li>
+            <li class="cs-step">
+                <span class="cs-step-num">02</span>
+                <h3>Write the situations and tasks before the interface</h3>
+                <p>In A3 we developed scenarios, user tasks, sketches, storyboards, and walkthroughs from the requirements. Those tasks became the spine of both the prototype and the usability protocol: discover the placard, design a coin, write a wish, toss it, browse other wishes, and find your own again.</p>
+            </li>
+            <li class="cs-step">
+                <span class="cs-step-num">03</span>
+                <h3>Build a lo-fi that can be tested on a phone</h3>
+                <p>We translated paper sketches into an interactive low-fidelity mobile web prototype. A visitor scans a QR code on a fountain placard, chooses “Toss a coin,” signs or draws on a blank coin, optionally writes a wish (with a privacy toggle), aims the camera at the fountain, and swipes to toss. A confirmation leads into “Your coin / All coins.” From the home screen, “See everyone's coins” lets someone browse without tossing, and a Map points at other campus locations — only Drumheller Fountain is live in this prototype. Sample coins were preloaded; data stayed on the tester's phone.</p>
+                <figure class="cs-figure">
+                    <img src="images/proto-design-coin.jpg" alt="Lo-fi screen for signing or drawing on a blank virtual coin">
+                    <figcaption>The coin-drawing screen, translated from paper sketches into the lo-fi prototype.</figcaption>
+                </figure>
+            </li>
+        </ol>
+    </section>
+
+    <section class="cs-block">
+        <p class="cs-section-label">Testing</p>
+        <h2 class="cs-h2">Five think-alouds showed what the fountain flow hid</h2>
+        <p>We ran 30-minute think-aloud sessions with five UW community members. (They were classmates, but still part of the community we were designing for.) A printed paper placard and a large poster of the fountain stood in for the site. Participants used a returning-alum persona and completed seven tasks. A facilitator ran the think-aloud; teammates took notes in a shared sheet. After each task we asked the same three questions: first impression, anything confusing, and anything they would change. We then did two rounds of affinity diagramming in FigJam and prioritized five issues by how often they appeared, how central they were to the experience, and whether we could address them.</p>
+        <p>What people enjoyed was real: drawing on the coin, the AR toss, and reading other people's wishes all got positive reactions. The friction sat around the edges of that delight.</p>
+        <h3 class="cs-subhead">Key findings</h3>
+        <div class="cs-insights">
+            <article class="cs-insight">
+                <h3>The placard didn't say why to scan.</h3>
+                <p>All five participants found the placard hard to understand or said they would skip most of it. Nothing clearly explained why the QR code was worth opening; one person said that, in real life, they might think it was a “fraud.”</p>
+            </article>
+            <article class="cs-insight">
+                <h3>Drawing was fun; the wish felt disconnected.</h3>
+                <p>Four of five wanted more ways to personalize the coin (color, text, a larger surface). Two tried to write the wish on the coin itself and didn't realize a later screen was coming.</p>
+            </article>
+            <article class="cs-insight">
+                <h3>The camera permission came as a surprise.</h3>
+                <p>Four of five were confused or hesitant when the AR step asked for the camera, because nothing earlier had mentioned it. Once they were in, the toss itself was often “very cool” — the problem was the unannounced prompt, not the interaction.</p>
+            </article>
+            <article class="cs-insight">
+                <h3>The toss needed clearer aim-and-success feedback.</h3>
+                <p>Three of five responded positively to the toss, but others weren't sure they were aiming correctly, missed the success screen, or wanted a stronger confirmation.</p>
+            </article>
+            <article class="cs-insight">
+                <h3>Wishes were too hidden, and a coin was hard to keep.</h3>
+                <p>People liked browsing the collection, but wanted wish text up front instead of tapping into each coin, and wanted a downloadable or shareable image rather than depending on a web link.</p>
+            </article>
+        </div>
+    </section>
+
+    <section class="cs-block">
+        <p class="cs-section-label">Final Product</p>
+        <h2 class="cs-h2">A lo-fi you can try, plus the changes we would make</h2>
+        <p>The public deliverable is the lo-fi prototype, best viewed on a phone. It still reflects the tested flow: placard and home, coin drawing, optional wish, AR toss, and a public collection.</p>
+        <p><a class="cs-btn" href="https://chiachenlee-candice.github.io/drumheller-wishes/lofi/" target="_blank" rel="noopener noreferrer">Try the lo-fi prototype</a></p>
+        <div class="cs-grid-2">
+            <figure class="cs-figure">
+                <img src="images/proto-write-wish.jpg" alt="Optional wish screen with a privacy toggle. The coin preview is empty because the still was captured mid-flow.">
+                <figcaption>Optional wish and privacy toggle. The coin preview is empty because this still was opened mid-flow.</figcaption>
+            </figure>
+            <figure class="cs-figure">
+                <img src="images/proto-map.jpg" alt="Map screen with only Drumheller Fountain marked as a live location">
+                <figcaption>The Map points at other campus locations. Only Drumheller Fountain is live in this prototype.</figcaption>
+            </figure>
+        </div>
+        <p>We did not have to ship a revised build for the course. The evaluation report recommends, among other changes: rewriting the placard so the purpose and trustworthiness are obvious; considering a wish-first flow; warning earlier that the camera will be used, and why; adding aim guidance and a more noticeable success state; showing wish previews beside smaller coin thumbnails; and letting someone download or share their coin as an image or PDF.</p>
+    </section>
+
+    <section class="cs-block">
+        <p class="cs-section-label">Impact</p>
+        <h2 class="cs-h2">A tested prototype and five decisions we can stand behind</h2>
+        <p>What we have now is a research-backed lo-fi, a complete usability report, and a short list of high-priority changes for a next iteration. The prototype is public. As of 4 December 2026, the final studio presentation was still being prepared.</p>
+    </section>
+
+    <section class="cs-block cs-reflections">
+        <p class="cs-section-label">Reflections</p>
+        <h2 class="cs-h2">What the sessions made harder than the prototype</h2>
+        <h3>The fountain was easy to explain; knowing when to step in was not.</h3>
+        <p>The linear flow, the physical placard and poster, and a shared note-taking sheet made the sessions straightforward to run. What was hard was deciding when to intervene if someone was genuinely lost — giving them room to struggle enough for us to see the issue, without stranding them. We were also surprised that people jumped ahead and finished later tasks while exploring, and that so many of them went straight to the QR code without reading the placard.</p>
+        <h3>Stay with the problem longer.</h3>
+        <p>Draft notes for our final presentation include a team reminder not to get too solution-oriented too early: affinity diagramming helped us organize evidence together, and the research had to be strong enough that we actually knew the problem we were solving. I would carry that into the next project — and I would test a rewritten placard and a wish-first flow, rather than only recommending them.</p>
+    </section>
+
+    <section class="cs-block">
+        <p class="cs-section-label">Up next</p>
+        <div class="cs-upnext">
+            <a class="cs-next" href="../too-good-to-go/">
+                <img src="../too-good-to-go/images/card-cover.jpg" alt="">
+                <span class="cs-next-kicker">Next project</span>
+                <span class="cs-next-title">Too Good To Go: Beyond the Interface</span>
+                <span class="cs-next-meta">HCDE 501 · Autumn 2026</span>
+            </a>
+            <a class="cs-next" href="../lantern-library/">
+                <img src="../lantern-library/images/hero-card.jpg" alt="">
+                <span class="cs-next-kicker">Also</span>
+                <span class="cs-next-title">Lantern Library and FLEX</span>
+                <span class="cs-next-meta">Conflux · Amazon × Reading Partners</span>
+            </a>
+            <a class="cs-next" href="../ballot-ready-wa/">
+                <img src="../ballot-ready-wa/images/hero-card.jpg" alt="">
+                <span class="cs-next-kicker">Also</span>
+                <span class="cs-next-title">Voters' Pamphlet Redesign</span>
+                <span class="cs-next-meta">Ballot Ready WA · University of Washington</span>
+            </a>
+        </div>
+    </section>
+</main>
+</body>
+</html>

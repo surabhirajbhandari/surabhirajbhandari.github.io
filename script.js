@@ -53,59 +53,6 @@ document.addEventListener('DOMContentLoaded', function() {
     // Project descriptions data (match with your project order)
     const projectDescriptions = [
 
-  // Drumheller Wishes (HCDE 518)
-        `<div class="project-details">
-    <h4>Monumental: Drumheller Wishes – HCDE 518</h4>
-    <p>Team project for HCDE 518, Introduction to User-Centered Design, at the University of Washington in Autumn 2026. We looked at how the UW community can leave a shared trace of belonging at Drumheller Fountain without damaging campus.</p>
-    <ul>
-        <li>Mixed-methods research: a community survey, field observations, and FigJam affinity mapping</li>
-        <li>A lo-fi mobile web prototype where someone scans a QR placard, draws a virtual coin, adds an optional wish, tosses the coin in AR, and browses community wishes</li>
-        <li>Five think-aloud usability tests</li>
-        <li>I owned the usability report, the survey, and the test data</li>
-    </ul>
-    <p><strong>Technologies:</strong> Survey, Field observation, FigJam, Lo-fi prototyping, Think-aloud usability testing</p>
-</div>`,
-
-  // Too Good To Go (HCDE 501)
-        `<div class="project-details">
-    <a class="poster-shot" href="https://claude.ai/artifact/1J3zXCahYCgCvmfcNYhsoP#play-15dd8cd198dd" target="_blank" rel="noopener noreferrer">
-        <img src="images/too-good-to-go-poster-interactive.jpg" alt="Too Good To Go interactive poster: a Friendsgiving surprise bag beside activity theory, sociomateriality, and humanistic HCI">
-    </a>
-    <p class="poster-actions"><a class="poster-open" href="https://claude.ai/artifact/1J3zXCahYCgCvmfcNYhsoP#play-15dd8cd198dd" target="_blank" rel="noopener noreferrer">View interactive poster</a></p>
-    <h4>Too Good To Go: Beyond the Interface – HCDE 501</h4>
-    <p>A roughly 5-minute interactive poster video for HCDE 501 in Autumn 2026, made with Nishita Thallapalli and June Jung. We read a Too Good To Go Surprise Bag through activity theory, sociomateriality, and humanistic HCI, with each lens surfacing a design opportunity the others miss.</p>
-    <ul>
-        <li>Co-wrote the script</li>
-        <li>Presented the humanistic HCI section</li>
-    </ul>
-    <p><strong>Technologies:</strong> Activity theory, Sociomateriality, Humanistic HCI</p>
-</div>`,
-
-  // Lantern Library and FLEX (Conflux)
-        `<div class="project-details">
-    <h4>Lantern Library and FLEX – Conflux</h4>
-    <p>Team project from a 3-hour design sprint at the Conflux design event with Amazon and Reading Partners, on family literacy.</p>
-    <ul>
-        <li>64 ideas from Crazy 8s, and a parent journey map</li>
-        <li>A web prototype of a free school-library program that suggests 3 books from a child's interests and reading score, with parent prompts, a parent chat, and offline printables</li>
-        <li>FLEX, a comprehension card game with Charades, Vocabulary, Pictionary, and Heart</li>
-    </ul>
-    <p><strong>Technologies:</strong> Crazy 8s, Parent journey map, Web prototype, Card game</p>
-</div>`,
-
-  // Voters' Pamphlet / Ballot Ready WA
-        `<div class="project-details">
-    <h4>Voters' Pamphlet Redesign – Ballot Ready WA</h4>
-    <p>Team project at the University of Washington. The design question: how do we transform the WA state voters' pamphlet to be more digestible for young voters?</p>
-    <ul>
-        <li>How-Might-We ideation and guiding values</li>
-        <li>A redesigned digital pamphlet cover</li>
-        <li>Ballot Ready WA, a clickable mobile mockup that finds your districts by zip code, shows only what's on your ballot, and explains items in plain English</li>
-    </ul>
-    <p><strong>Technologies:</strong> How-Might-We ideation, Guiding values, Mobile mockup</p>
-</div>`,
-
-
   // Project 1 (senior design)
         `<div class="project-details">
     <h4>AI-Based 6G Reconfigurable Intelligent Surfaces – Senior Design</h4>
@@ -237,7 +184,7 @@ document.addEventListener('DOMContentLoaded', function() {
 ];
 
     // Add click handlers to all Read More buttons
-    document.querySelectorAll('.read-more-btn').forEach((btn, index) => {
+    document.querySelectorAll('button.read-more-btn').forEach((btn, index) => {
         btn.addEventListener('click', () => {
             const projectCard = btn.closest('.project-card');
             const title = projectCard.querySelector('h3').textContent;
@@ -265,14 +212,6 @@ document.addEventListener('DOMContentLoaded', function() {
         if (e.target === modal) closeModal();
     });
 
-    // View poster uses the same Read More modal for that card
-    document.querySelectorAll('.view-poster').forEach((link) => {
-        link.addEventListener('click', (e) => {
-            e.preventDefault();
-            const btn = link.closest('.project-card').querySelector('.read-more-btn');
-            if (btn) btn.click();
-        });
-    });
 });
 
 // In your modal or script.js
