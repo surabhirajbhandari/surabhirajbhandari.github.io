@@ -493,6 +493,11 @@ nav a:hover::after {
     gap: 1.5rem;
 }
 
+.project-links:has(.view-poster) {
+    flex-wrap: wrap;
+    align-items: center;
+}
+
 .project-links a {
     color: var(--accent);
     font-family: 'Montserrat', sans-serif;
@@ -729,6 +734,40 @@ footer {
 
 .modal-content li {
     margin-bottom: 0.5rem;
+}
+
+.poster-shot {
+    display: block;
+    margin: 0 0 1rem;
+}
+
+.poster-shot img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+}
+
+.poster-actions {
+    text-align: center;
+    margin: 0 0 1.2rem;
+}
+
+.poster-open {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--sage);
+    color: var(--white);
+    padding: 0.65rem 1.3rem;
+    border-radius: 50px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.9rem;
+}
+
+.poster-open:hover {
+    background: var(--accent);
+    color: var(--white);
 }
 
 
