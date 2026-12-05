@@ -68,6 +68,9 @@ document.addEventListener('DOMContentLoaded', function() {
 
   // Too Good To Go (HCDE 501)
         `<div class="project-details">
+    <video id="too-good-to-go-video" class="case-video" controls preload="metadata" playsinline poster="images/too-good-to-go-poster.jpg" aria-label="Too Good To Go: Beyond the Interface poster video">
+        <source src="videos/too-good-to-go-poster.mp4" type="video/mp4">
+    </video>
     <h4>Too Good To Go: Beyond the Interface – HCDE 501</h4>
     <p>A roughly 5-minute interactive poster video for HCDE 501 in Autumn 2026, made with Nishita Thallapalli and June Jung. We read a Too Good To Go Surprise Bag through activity theory, sociomateriality, and humanistic HCI, with each lens surfacing a design opportunity the others miss.</p>
     <ul>
@@ -248,18 +251,28 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
 
-    // Close modal functionality
-    document.querySelector('.close-modal').addEventListener('click', () => {
+    function closeModal() {
+        const video = modalContent.querySelector('video');
+        if (video) video.pause();
         modal.classList.remove('active');
         document.body.style.overflow = ''; // Restore scroll
-    });
+    }
+
+    // Close modal functionality
+    document.querySelector('.close-modal').addEventListener('click', closeModal);
 
     // Close when clicking outside modal
     modal.addEventListener('click', (e) => {
-        if (e.target === modal) {
-            modal.classList.remove('active');
-            document.body.style.overflow = ''; // Restore scroll
-        }
+        if (e.target === modal) closeModal();
+    });
+
+    // Watch video uses the same Read More modal for that card
+    document.querySelectorAll('.watch-video').forEach((link) => {
+        link.addEventListener('click', (e) => {
+            e.preventDefault();
+            const btn = link.closest('.project-card').querySelector('.read-more-btn');
+            if (btn) btn.click();
+        });
     });
 });
 
