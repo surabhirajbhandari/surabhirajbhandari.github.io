@@ -1,0 +1,667 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ballot Ready WA</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap">
+<style>
+/* Layout: one phone-width column; the map is the hero, the ballot slides up over it like a sheet. */
+:root {
+  --paper: #F2F6EF;
+  --card: #FFFFFF;
+  --ink: #12261E;
+  --muted: #56685F;
+  --line: #D5E0D3;
+  --land: #CBE5C2;
+  --land-edge: #2D5B46;
+  --water: #CFE4F3;
+  --sun: #FFB627;
+  --sun-ink: #2A1C00;
+  --pin: #E2416A;
+  --pick: #1F6E52;
+  --pick-soft: #DDF0E5;
+  --display: "Bricolage Grotesque", "Arial Rounded MT Bold", system-ui, sans-serif;
+  --body: "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #0E1A15; --card: #16251E; --ink: #E8F1EB; --muted: #9AB0A4; --line: #2A3D34;
+    --land: #234536; --land-edge: #86C9A8; --water: #10283A; --sun: #FFC24D; --sun-ink: #2A1C00;
+    --pin: #FF6F91; --pick: #7FD6AE; --pick-soft: #1C3A2E; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #0E1A15; --card: #16251E; --ink: #E8F1EB; --muted: #9AB0A4; --line: #2A3D34;
+  --land: #234536; --land-edge: #86C9A8; --water: #10283A; --sun: #FFC24D; --sun-ink: #2A1C00;
+  --pin: #FF6F91; --pick: #7FD6AE; --pick-soft: #1C3A2E; color-scheme: dark;
+}
+html, body { height: 100%; }
+body { background: var(--paper); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.5; }
+* { box-sizing: border-box; }
+button, input { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; }
+
+.app { position: relative; max-width: 460px; margin: 0 auto; min-height: 100%; overflow: hidden; }
+.pad { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+
+.mock-flag { font-size: 12px; letter-spacing: .04em; color: var(--muted); padding-block: 10px 0; display: flex; align-items: center; gap: 8px; }
+.mock-flag b { background: var(--sun); color: var(--sun-ink); border-radius: 4px; padding: 1px 6px; font-weight: 700; letter-spacing: .08em; font-size: 11px; }
+
+/* ---------- Landing ---------- */
+.landing { display: flex; flex-direction: column; gap: 14px; padding-block: 8px 28px; }
+.brand { font-family: var(--display); font-weight: 800; font-size: 15px; display: flex; align-items: center; gap: 8px; }
+.brand-mark { width: 22px; height: 22px; border-radius: 6px; background: var(--ink); display: grid; place-items: center; }
+.brand-mark span { width: 10px; height: 6px; border: 2.5px solid var(--sun); border-top: 0; border-right: 0; transform: rotate(-45deg) translate(1px,-1px); }
+.eyebrow { font-size: 12px; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); font-weight: 700; margin: 6px 0 0; }
+h1 { font-family: var(--display); font-weight: 800; font-size: clamp(32px, 9vw, 40px); line-height: 1.02; letter-spacing: -.02em; margin: 0; text-wrap: balance; }
+h1 em { font-style: normal; background: linear-gradient(transparent 58%, var(--sun) 58%, var(--sun) 90%, transparent 90%); }
+.sub { margin: 0; color: var(--muted); max-width: 34ch; }
+
+.map-wrap { position: relative; margin-inline: -4px; }
+.map { display: block; width: 100%; height: auto; aspect-ratio: 564 / 380; max-width: 100%; }
+.map .water { fill: var(--water); }
+.map .land { fill: var(--land); stroke: var(--land-edge); stroke-width: 1.6; stroke-linejoin: round; }
+.map .sound { fill: var(--paper); stroke: var(--land-edge); stroke-width: 1.2; stroke-linejoin: round; }
+.map .river { fill: none; stroke: var(--land-edge); stroke-dasharray: 3 4; opacity: .5; }
+.map .crest { fill: none; stroke: var(--land-edge); opacity: .28; stroke-linecap: round; }
+.map .dot { fill: var(--ink); }
+.map .lbl { fill: var(--ink); font-family: var(--body); font-weight: 700; paint-order: stroke; stroke: var(--land); stroke-width: 3px; stroke-linejoin: round; }
+.map .area { fill: var(--pin); opacity: 0; }
+.map .pin path { fill: var(--pin); stroke: var(--card); stroke-width: 1.5; }
+.map .pin circle { fill: var(--card); }
+.map .pin { opacity: 0; }
+.map.located .pin { opacity: 1; }
+.map.located .area { opacity: .18; animation: pulse 1.6s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes pulse { 0% { transform: scale(.6); opacity: .35; } 100% { transform: scale(1.4); opacity: 0; } }
+.compass { position: absolute; right: 10px; bottom: 8px; font-size: 11px; color: var(--muted); font-weight: 700; letter-spacing: .08em; }
+
+.zip-form { display: flex; flex-direction: column; gap: 8px; }
+.zip-form label { font-weight: 700; font-size: 15px; }
+.zip-row { display: flex; gap: 8px; }
+.zip-row input {
+  flex: 1; min-width: 0; height: 56px; border-radius: 14px; border: 2px solid var(--ink); background: var(--card);
+  padding: 0 16px; font-family: var(--display); font-weight: 800; font-size: 26px; letter-spacing: .18em;
+  font-variant-numeric: tabular-nums;
+}
+.zip-row input::placeholder { color: var(--line); letter-spacing: .18em; }
+.go {
+  height: 56px; padding: 0 20px; border: 0; border-radius: 14px; background: var(--sun); color: var(--sun-ink);
+  font-family: var(--display); font-weight: 800; font-size: 17px; cursor: pointer; box-shadow: 0 3px 0 var(--ink);
+  transition: transform .1s, box-shadow .1s;
+}
+.go:active { transform: translateY(3px); box-shadow: 0 0 0 var(--ink); }
+.err { color: var(--pin); font-weight: 700; font-size: 14px; min-height: 21px; margin: 0; }
+.shake { animation: shake .35s; }
+@keyframes shake { 25% { transform: translateX(-6px); } 50% { transform: translateX(6px); } 75% { transform: translateX(-3px); } }
+
+.try { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 13px; color: var(--muted); }
+.chip-btn { border: 1.5px solid var(--line); background: var(--card); border-radius: 999px; padding: 4px 10px; font-size: 13px; cursor: pointer; font-variant-numeric: tabular-nums; }
+.chip-btn:hover { border-color: var(--ink); }
+.privacy { font-size: 13px; color: var(--muted); margin: 0; }
+
+/* Found card shown during the zoom */
+.found {
+  position: absolute; left: 12px; right: 12px; bottom: 12px; background: var(--card); border-radius: 16px;
+  padding: 12px 14px; box-shadow: 0 10px 30px rgba(0,0,0,.18); display: flex; flex-direction: column; gap: 6px;
+  transform: translateY(16px); opacity: 0; pointer-events: none; transition: transform .35s, opacity .35s;
+}
+.found.show { transform: none; opacity: 1; pointer-events: auto; }
+.found .where { font-family: var(--display); font-weight: 800; font-size: 20px; line-height: 1.15; }
+.found .small { font-size: 13px; color: var(--muted); }
+.bar { height: 4px; background: var(--line); border-radius: 4px; overflow: hidden; }
+.bar i { display: block; height: 100%; width: 0; background: var(--pick); }
+.found.show .bar i { animation: fill 1.8s linear forwards; }
+@keyframes fill { to { width: 100%; } }
+
+/* ---------- Ballot sheet ---------- */
+.sheet {
+  position: absolute; inset: 0; background: var(--paper); transform: translateY(100%);
+  transition: transform .55s cubic-bezier(.2,.8,.2,1); overflow-y: auto; -webkit-overflow-scrolling: touch;
+  display: flex; flex-direction: column;
+}
+.sheet.open { transform: none; z-index: 1; }
+.app.ballot-mode { height: 100%; }
+.topbar {
+  position: sticky; top: 0; z-index: 5; background: var(--paper); display: flex; align-items: center; justify-content: space-between;
+  gap: 10px; padding-block: 12px; border-bottom: 1px solid var(--line);
+}
+.back { border: 0; background: none; font-weight: 700; cursor: pointer; padding: 6px 0; display: flex; align-items: center; gap: 6px; }
+.zip-pill { font-family: var(--display); font-weight: 800; background: var(--ink); color: var(--paper); border-radius: 999px; padding: 4px 12px; font-size: 14px; letter-spacing: .08em; font-variant-numeric: tabular-nums; }
+
+.ballot { display: flex; flex-direction: column; gap: 22px; padding-block: 18px 48px; }
+.hello h2 { font-family: var(--display); font-weight: 800; font-size: 28px; line-height: 1.08; letter-spacing: -.01em; margin: 4px 0 8px; text-wrap: balance; }
+.hello p { margin: 0; color: var(--muted); }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.tag { font-size: 12px; font-weight: 700; border: 1.5px solid var(--line); border-radius: 6px; padding: 2px 8px; background: var(--card); }
+.dates { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.date { background: var(--card); border: 1.5px solid var(--line); border-radius: 12px; padding: 10px 12px; min-width: 0; }
+.date .k { font-size: 11px; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); font-weight: 700; }
+.date .v { font-family: var(--display); font-weight: 800; font-size: 18px; line-height: 1.2; }
+.date .n { font-size: 12px; color: var(--muted); }
+
+.group { display: flex; flex-direction: column; gap: 10px; }
+.group-h { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.group-h h3 { font-family: var(--display); font-weight: 800; font-size: 13px; text-transform: uppercase; letter-spacing: .12em; margin: 0; }
+.group-h span { font-size: 12px; color: var(--muted); }
+
+.item { background: var(--card); border-radius: 16px; border: 1.5px solid var(--line); padding: 14px; display: flex; flex-direction: column; gap: 10px; transition: border-color .2s; }
+.item.done { border-color: var(--pick); }
+.item-h { display: flex; justify-content: space-between; gap: 10px; align-items: flex-start; }
+.item h4 { font-family: var(--display); font-weight: 800; font-size: 19px; line-height: 1.2; margin: 0; text-wrap: balance; }
+.item .kind { font-size: 11px; text-transform: uppercase; letter-spacing: .1em; font-weight: 700; color: var(--muted); }
+.check { flex: none; width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--line); display: grid; place-items: center; }
+.item.done .check { background: var(--pick); border-color: var(--pick); }
+.item.done .check::after { content: ""; width: 8px; height: 5px; border: 2px solid var(--card); border-top: 0; border-right: 0; transform: rotate(-45deg) translate(1px,-1px); }
+details { font-size: 14px; }
+summary { cursor: pointer; font-weight: 700; color: var(--pick); list-style: none; }
+summary::-webkit-details-marker { display: none; }
+summary::before { content: "+ "; }
+details[open] summary::before { content: "– "; }
+details p { margin: 6px 0 0; color: var(--muted); }
+
+.cands { display: flex; flex-direction: column; gap: 8px; }
+.cand {
+  text-align: left; border: 1.5px solid var(--line); background: transparent; border-radius: 12px; padding: 10px 12px; cursor: pointer;
+  display: grid; grid-template-columns: 40px 1fr auto; gap: 10px; align-items: center;
+}
+.cand:hover { border-color: var(--muted); }
+.avatar { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font-family: var(--display); font-weight: 800; font-size: 15px; background: var(--water); color: var(--ink); }
+.cand .nm { font-weight: 700; line-height: 1.25; }
+.cand .meta { font-size: 13px; color: var(--muted); line-height: 1.35; }
+.cwrap { display: flex; flex-direction: column; gap: 6px; }
+.endo-count { font-size: 12px; color: var(--muted); padding: 0 4px; }
+.cand .go-arrow { font-size: 26px; color: var(--muted); line-height: 1; }
+
+.means { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; font-size: 14px; }
+.means div { border-radius: 10px; padding: 8px 10px; background: var(--paper); min-width: 0; }
+.means b { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: .08em; }
+.votes { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
+.vote { border: 1.5px solid var(--line); background: transparent; border-radius: 10px; padding: 8px 4px; font-weight: 700; cursor: pointer; }
+.vote[aria-pressed="true"] { background: var(--pick); border-color: var(--pick); color: var(--card); }
+
+.foot-note { font-size: 13px; color: var(--muted); margin: 0; }
+.foot-note a { color: var(--pick); font-weight: 700; }
+
+.dock {
+  position: sticky; bottom: 0; margin-top: auto; background: var(--paper); border-top: 1px solid var(--line);
+  padding-block: 10px calc(10px + env(safe-area-inset-bottom, 0px)); display: flex; align-items: center; gap: 12px;
+}
+.dock .prog { flex: 1; min-width: 0; font-size: 13px; }
+.dock .prog b { font-family: var(--display); font-size: 16px; }
+.dock .bar { margin-top: 4px; }
+.dock .bar i { transition: width .3s; }
+.dock .go { height: 46px; font-size: 15px; padding: 0 14px; }
+
+
+.cpage { transform: translateX(100%); z-index: 3; }
+.cpage.open { transform: none; }
+.chead { display: flex; gap: 14px; align-items: center; }
+.chead h2 { font-family: var(--display); font-weight: 800; font-size: 28px; line-height: 1.05; margin: 2px 0; }
+.meta2 { margin: 0; color: var(--muted); }
+.avatar.big { width: 64px; height: 64px; font-size: 22px; flex: none; }
+.focus { margin: 0; }
+.cs { display: flex; flex-direction: column; gap: 8px; }
+.cs h3 { font-family: var(--display); font-weight: 800; font-size: 20px; margin: 0; }
+.cs h5 { font-size: 11px; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); margin: 8px 0 0; }
+.sub2 { margin: 0; color: var(--muted); font-size: 14px; }
+ul.endo { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+ul.endo li { border-left: 3px solid var(--line); padding-left: 10px; line-height: 1.35; }
+ul.endo li.quiet { border-left-color: var(--sun); }
+ul.endo .src { color: var(--muted); display: block; font-size: 13px; }
+ul.endo .src a, .foot-note a { color: var(--pick); font-weight: 700; }
+ul.news { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+ul.news a { display: block; text-decoration: none; color: inherit; background: var(--card); border: 1.5px solid var(--line); border-radius: 12px; padding: 10px 12px; }
+ul.news a:hover { border-color: var(--ink); }
+ul.news .outlet { display: block; font-size: 12px; color: var(--muted); font-weight: 700; letter-spacing: .04em; }
+ul.news .ttl { display: block; font-weight: 700; line-height: 1.3; }
+.endo-count { display: block; }
+
+.term { border: 0; background: none; padding: 0; font: inherit; color: inherit; cursor: help; border-bottom: 2px dotted var(--pick); background: linear-gradient(var(--pick-soft), var(--pick-soft)); border-radius: 3px 3px 0 0; }
+.term:hover { background: var(--pick-soft); }
+.pop { position: fixed; z-index: 30; left: 0; right: 0; bottom: 0; margin: 0 auto; max-width: 460px; background: var(--ink); color: var(--paper);
+  border-radius: 20px 20px 0 0; padding: 16px max(16px, env(safe-area-inset-left, 0px)) calc(16px + env(safe-area-inset-bottom, 0px)); transform: translateY(105%); transition: transform .25s; box-shadow: 0 -10px 30px rgba(0,0,0,.25); }
+.pop.show { transform: none; }
+.pop .pk { font-size: 11px; text-transform: uppercase; letter-spacing: .12em; opacity: .7; font-weight: 700; }
+.pop h3 { font-family: var(--display); font-weight: 800; font-size: 22px; margin: 2px 0 6px; }
+.pop p { margin: 0 0 12px; line-height: 1.45; }
+.pop button { border: 0; background: var(--sun); color: var(--sun-ink); font-weight: 700; border-radius: 10px; padding: 8px 16px; cursor: pointer; }
+.legend { font-size: 13px; color: var(--muted); margin: 8px 0 0; }
+ul.exp { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+ul.exp li { display: grid; grid-template-columns: 74px 1fr; gap: 10px; line-height: 1.3; }
+ul.exp .yrs { font-size: 13px; color: var(--muted); font-weight: 700; font-variant-numeric: tabular-nums; }
+ul.exp .org { display: block; font-size: 13px; color: var(--muted); }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+</style>
+
+<div class="app" id="app">
+  <section class="landing pad" id="landing" aria-labelledby="h1">
+    <div class="mock-flag"><b>MOCKUP</b> Sample data only. Not a real ballot.</div>
+    <div class="brand"><span class="brand-mark"><span></span></span>Ballot Ready WA</div>
+    <p class="eyebrow">Washington · General election, Nov 3</p>
+    <h1 id="h1">See <em>only</em> what's on your ballot.</h1>
+    <p class="sub">Type your zip code. We'll find your districts and skip everything that isn't yours.</p>
+
+    <div class="map-wrap">
+      <svg class="map" id="map" viewBox="0 0 564 380" role="img" aria-label="Map of Washington state">
+        <rect class="water" x="-2000" y="-2000" width="5000" height="5000"></rect>
+        <path class="land" id="land"></path>
+        <path class="sound" id="sound"></path>
+        <path class="crest" id="crest"></path>
+        <g id="labels"></g>
+        <circle class="area" id="area" r="16"></circle>
+        <g class="pin" id="pin"><path d="M0 0 C-3 -6 -9 -10 -9 -17 A9 9 0 1 1 9 -17 C9 -10 3 -6 0 0Z"></path><circle cy="-17" r="3.5"></circle></g>
+      </svg>
+      <span class="compass">N ↑</span>
+      <div class="found" id="found" aria-live="polite">
+        <div class="small">Found your area</div>
+        <div class="where" id="foundWhere"></div>
+        <div class="small" id="foundDistricts"></div>
+        <div class="bar"><i></i></div>
+      </div>
+    </div>
+
+    <form class="zip-form" id="zipForm" novalidate>
+      <label for="zip">What's your zip code?</label>
+      <div class="zip-row" id="zipRow">
+        <input id="zip" name="zip" inputmode="numeric" autocomplete="postal-code" maxlength="5" placeholder="98___" aria-describedby="err">
+        <button class="go" type="submit">Find my ballot</button>
+      </div>
+      <p class="err" id="err" role="alert"></p>
+      <div class="try"><span>Try one:</span></div>
+    </form>
+    <p class="privacy">We only use your zip to look up districts. It never leaves your phone.</p>
+  </section>
+
+  <section class="sheet" id="sheet" aria-label="Your sample ballot" aria-hidden="true">
+    <div class="topbar pad">
+      <button class="back" id="back" type="button">← Change zip</button>
+      <span class="zip-pill" id="zipPill"></span>
+    </div>
+    <div class="ballot pad" id="ballot"></div>
+</section>
+
+  <section class="sheet cpage" id="cpage" aria-label="Candidate page" aria-hidden="true">
+    <div class="topbar pad"><button class="back" id="cback" type="button">← Back to ballot</button></div>
+    <div class="ballot pad" id="cbody"></div>
+  </section>
+</div>
+
+<div class="pop" id="pop" role="dialog" aria-live="polite" aria-hidden="true">
+  <div class="pk">In plain English</div><h3 id="popT"></h3><p id="popD"></p><button type="button" id="popX">Got it</button>
+</div>
+
+<script>
+// ---------- Map geometry: simple projection of lon/lat into the 564×380 viewBox ----------
+const P = (lon, lat) => [(lon + 125) * 68, (49.2 - lat) * 100];
+const pathFrom = pts => pts.map((p, i) => (i ? "L" : "M") + P(...p).map(n => n.toFixed(1)).join(" ")).join("") + "Z";
+
+const outline = [
+  [-124.72,48.38],[-124.3,48.27],[-124.0,48.17],[-123.5,48.13],[-123.1,48.15],[-122.92,48.32],[-122.85,48.75],[-122.76,49.0],
+  [-117.03,49.0],[-117.03,46.42],[-117.0,46.0],[-118.98,46.0],[-119.6,45.92],[-120.2,45.72],[-120.65,45.73],[-121.2,45.62],
+  [-121.8,45.7],[-122.25,45.55],[-122.65,45.62],[-122.76,45.66],[-122.8,45.9],[-123.0,46.1],[-123.3,46.15],[-123.8,46.25],
+  [-124.05,46.27],[-124.05,46.65],[-124.1,47.0],[-124.2,47.3],[-124.4,47.8],[-124.65,48.1]
+];
+const sound = [
+  [-122.92,48.22],[-122.62,48.1],[-122.5,47.85],[-122.42,47.62],[-122.4,47.4],[-122.47,47.29],[-122.72,47.17],[-122.9,47.08],
+  [-122.98,47.2],[-122.75,47.33],[-122.6,47.5],[-122.55,47.72],[-122.68,47.92],[-123.0,48.06]
+];
+document.getElementById("land").setAttribute("d", pathFrom(outline));
+document.getElementById("sound").setAttribute("d", pathFrom(sound));
+// Cascade crest, drawn as a soft line so the map reads as Washington at a glance
+document.getElementById("crest").setAttribute("d",
+  "M" + [[-121.0,49.0],[-121.2,48.4],[-121.3,47.8],[-121.4,47.3],[-121.5,46.8],[-121.6,46.2],[-121.9,45.75]].map(p => P(...p).join(" ")).join(" L"));
+document.getElementById("crest").setAttribute("stroke-width", "6");
+
+// ---------- Regions (sample): zip prefix → area on the map ----------
+// District numbers below are placeholders for the mockup.
+const REGIONS = {
+  seattle:    { city: "Seattle", county: "King County", ll: [-122.33,47.61], cd: 7, ld: 43, label: [8, 4] },
+  everett:    { city: "Everett", county: "Snohomish County", ll: [-122.2,47.98], cd: 2, ld: 38 },
+  bellingham: { city: "Bellingham", county: "Whatcom County", ll: [-122.48,48.75], cd: 2, ld: 40, label: [8, 4] },
+  tacoma:     { city: "Tacoma", county: "Pierce County", ll: [-122.44,47.25], cd: 6, ld: 27 },
+  olympia:    { city: "Olympia", county: "Thurston County", ll: [-122.9,47.04], cd: 10, ld: 22, label: [-56, 14] },
+  vancouver:  { city: "Vancouver", county: "Clark County", ll: [-122.66,45.64], cd: 3, ld: 49, label: [8, -6] },
+  wenatchee:  { city: "Wenatchee", county: "Chelan County", ll: [-120.31,47.42], cd: 8, ld: 12, label: [8, 4] },
+  yakima:     { city: "Yakima", county: "Yakima County", ll: [-120.5,46.6], cd: 4, ld: 14, label: [8, 4] },
+  tricities:  { city: "Tri-Cities", county: "Benton County", ll: [-119.13,46.23], cd: 4, ld: 8, label: [8, 4] },
+  spokane:    { city: "Spokane", county: "Spokane County", ll: [-117.42,47.66], cd: 5, ld: 3, label: [-58, 4] },
+  pullman:    { city: "Pullman", county: "Whitman County", ll: [-117.18,46.73], cd: 5, ld: 9, label: [-52, 4] },
+};
+const PREFIX = [
+  ["9822", "bellingham"], ["980", "seattle"], ["981", "seattle"], ["982", "everett"], ["983", "tacoma"], ["984", "tacoma"],
+  ["985", "olympia"], ["986", "vancouver"], ["988", "wenatchee"], ["989", "yakima"], ["990", "spokane"], ["991", "spokane"],
+  ["992", "spokane"], ["993", "tricities"], ["994", "pullman"],
+];
+const regionFor = zip => { for (const [p, r] of PREFIX) if (zip.startsWith(p)) return r; return null; };
+const SAMPLES = [["98195","UW Seattle"],["99164","WSU Pullman"],["98225","Bellingham"],["99201","Spokane"],["98901","Yakima"],["98660","Vancouver"]];
+
+// Draw city dots and labels
+const NS = "http://www.w3.org/2000/svg";
+const labels = document.getElementById("labels");
+const marks = [];
+for (const [key, r] of Object.entries(REGIONS)) {
+  const [x, y] = P(...r.ll);
+  const dot = document.createElementNS(NS, "circle");
+  dot.setAttribute("class", "dot"); dot.setAttribute("cx", x); dot.setAttribute("cy", y);
+  labels.appendChild(dot);
+  let txt = null;
+  if (r.label) {
+    txt = document.createElementNS(NS, "text");
+    txt.setAttribute("class", "lbl"); txt.textContent = r.city;
+    labels.appendChild(txt);
+  }
+  marks.push({ x, y, dot, txt, off: r.label || [0, 0] });
+}
+
+// Sample zip chips
+const tryRow = document.querySelector(".try");
+for (const [z, name] of SAMPLES) {
+  const b = document.createElement("button");
+  b.type = "button"; b.className = "chip-btn"; b.textContent = z; b.title = name; b.setAttribute("aria-label", z + ", " + name);
+  b.onclick = () => { zipInput.value = z; form.requestSubmit(); };
+  tryRow.appendChild(b);
+}
+
+// ---------- Zoom: animate the SVG viewBox, keeping labels and dots a constant on-screen size ----------
+const svg = document.getElementById("map");
+const FULL = [0, 0, 564, 380];
+let view = FULL.slice();
+function setView(v) {
+  view = v;
+  svg.setAttribute("viewBox", v.map(n => n.toFixed(2)).join(" "));
+  const s = v[2] / 564;
+  for (const m of marks) {
+    m.dot.setAttribute("r", 3.2 * s);
+    if (m.txt) {
+      m.txt.setAttribute("x", m.x + m.off[0] * s); m.txt.setAttribute("y", m.y + m.off[1] * s);
+      m.txt.setAttribute("font-size", 12.5 * s); m.txt.style.strokeWidth = 3 * s + "px";
+    }
+  }
+  document.querySelectorAll(".map .land, .map .sound").forEach(e => e.style.strokeWidth = 1.6 * s + "px");
+  pinScale = Math.max(s, .35);
+  if (pinAt) placePin();
+}
+let pinAt = null, pinScale = 1;
+const pin = document.getElementById("pin"), area = document.getElementById("area");
+function placePin() { pin.setAttribute("transform", `translate(${pinAt[0]} ${pinAt[1]}) scale(${pinScale * 1.4})`); }
+const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+function animateTo(target, ms) {
+  return new Promise(res => {
+    if (reduce) { setView(target); return res(); }
+    const from = view.slice(), t0 = performance.now();
+    (function step(now) {
+      const t = Math.min(1, (now - t0) / ms), k = ease(t);
+      setView(from.map((f, i) => f + (target[i] - f) * k));
+      t < 1 ? requestAnimationFrame(step) : res();
+    })(t0);
+  });
+}
+setView(FULL);
+
+// ---------- Sample ballot content ----------
+const NAMES = ["Maya Okafor","Daniel Reyes","Priya Natarajan","Tom Bergstrom","Ana Lucía Torres","Kevin Huang","Jordan Whitehorse","Sarah Lindqvist",
+  "Marcus Bell","Fatima Haddad","Eli Novak","Grace Kim","Luis Martínez","Hannah Olsen","Samir Patel","Rosa Delgado","Ben Takahashi","Chloe Arnett",
+  "Isaac Mwangi","Nora Fitzgerald","Diego Vargas","Leah Goldberg","Owen Pak","Tessa Moreau"];
+const FOCUS = ["Housing costs and building more homes","Lower taxes for small businesses","Faster emergency response","Clean energy jobs",
+  "Mental health support in schools","Fixing roads and bridges","Cheaper child care","Cutting government waste","More apprenticeships and trade programs",
+  "Protecting rivers and salmon runs","Public safety staffing","Lower college costs"];
+const JOBS = ["Small business owner","Nurse","Teacher","City council member","Firefighter","Engineer","Attorney","Farmer","Union electrician","Nonprofit director","Veteran","Software developer"];
+const ORGS = ["Sample Teachers Association","Sample Firefighters Local","Sample Chamber of Commerce","Sample Conservation Voters","Sample Tenants Union","Sample Farm Bureau","Sample Young Voters Network","Sample Nurses Alliance","Former Sample City Mayor","Sample Newspaper Editorial Board"];
+const QUIET = [["Retired Sample County Judge","said in a podcast interview"],["Sample University President","quoted in a local news article"],["Well-known Sample Author","posted in a public op-ed"],["Sample Tech Founder","said at a town hall, covered by local radio"],["Former Sample Governor","said in a TV interview"],["Sample Union Leader","quoted in a newsletter profile"]];
+function makeEndo(seed) {
+  const h = hash("e" + seed), pick = (arr, n, o) => Array.from({ length: n }, (_, i) => arr[(h + o + i * 3) % arr.length]);
+  return { official: [...new Set(pick(ORGS, 3, 0))], quiet: [...new Set(pick(QUIET, 2, 1).map(q => q.join("|")))].map(x => x.split("|")) };
+}
+const OFFICES = {
+  house: n => ({ office: `U.S. Representative, District ${n}`, level: "Federal",
+    explain: "Represents your district in Congress in D.C. Votes on federal laws and the national budget, including things like student loans and health care. Two-year term." }),
+  rep: (ld, pos) => ({ office: `State Representative, District ${ld}, Position ${pos}`, level: "State",
+    explain: "One of two people your district sends to the state Legislature in Olympia. Writes and votes on state laws and the state budget, which pays for schools, colleges, and roads. Two-year term." }),
+  court: () => ({ office: "Supreme Court Justice, Position 4", level: "State", nonpartisan: true,
+    explain: "Sits on Washington's highest court and decides appeals that set the rules for every court in the state. Six-year term. Judge races are nonpartisan, so no party is listed." }),
+  county: c => ({ office: `${c} Commissioner, District 2`, level: "County",
+    explain: "Helps run county government: sets the county budget, land-use rules, roads outside city limits, and public health. Four-year term." }),
+};
+const LOCAL_MEASURES = {
+  seattle: [["Proposition 1", "Seattle transit levy", "Renews a property tax that pays for extra bus service and youth transit passes."]],
+  everett: [["Proposition 1", "Fire and EMS levy", "Raises the property tax that funds fire stations and ambulance crews."]],
+  bellingham: [["Proposition 1", "Greenways levy", "Continues a property tax that buys land for parks and trails."]],
+  tacoma: [["Proposition 1", "Streets levy", "Adds a property tax for sidewalk and pothole repair."]],
+  olympia: [["Proposition 1", "Housing levy", "Funds affordable apartments and emergency shelter."]],
+  vancouver: [["Proposition 1", "Library levy", "Keeps branch libraries open longer hours, including evenings and Sundays."]],
+  wenatchee: [["Proposition 1", "Public pool bond", "Borrows money to rebuild the city's outdoor pool."]],
+  yakima: [["Proposition 1", "Water system bond", "Borrows money to replace aging water pipes."]],
+  tricities: [["Proposition 1", "Aquatic center", "Creates a district with a small tax to build and run an indoor pool."]],
+  spokane: [["Proposition 1", "Library levy", "Funds library staff and longer opening hours."], ["Proposition 2", "Parks bond", "Borrows money to renovate neighborhood parks."]],
+  pullman: [["Proposition 1", "Transit levy", "Keeps the city bus system running, including routes to campus."]],
+};
+const STATE_MEASURE = { id: "Initiative 0001", name: "Free transit for riders under 25", level: "Statewide",
+  what: "Would require public transit agencies to offer free fares to anyone under 25, paid for out of the state transportation budget.",
+  yes: "Riders under 25 ride free. Money shifts away from other transportation projects.",
+  no: "Fares stay the same as today." };
+
+function hash(s) { let h = 7; for (const c of s) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h; }
+const EXP = [["Program manager","Sample Housing Authority"],["Legislative aide","Sample State Senate Office"],["Classroom teacher","Sample Public Schools"],["Owner","Sample Family Hardware"],["Paramedic","Sample Fire District"],
+  ["Staff attorney","Sample Legal Aid"],["City council member","City of Sample"],["Organizer","Sample Tenants Union"],["Operations lead","Sample Logistics Co."],["Policy analyst","Sample Research Institute"],["Nurse","Sample Regional Hospital"],["Volunteer coordinator","Sample Food Bank"]];
+function makeExp(seed) {
+  const h = hash("x" + seed), yrs = [["2021–now"], ["2016–2021"], ["2010–2016"]];
+  return [0, 1, 2].map(i => { const [role, org] = EXP[(h + i * 5) % EXP.length]; return { yrs: yrs[i][0], role, org }; });
+}
+function makeCands(seed, nonpartisan) {
+  const h = hash(seed), out = [];
+  for (let i = 0; i < 2; i++) {
+    const k = (h + i * 7) >>> 0;
+    out.push({ exp: makeExp(seed + i), endo: makeEndo(seed + i), name: NAMES[(k + i * 5) % NAMES.length], party: nonpartisan ? "Nonpartisan" : ["Prefers Party A", "Prefers Party B", "Prefers Independent"][(k + i) % 3],
+      job: JOBS[(k >>> 3) % JOBS.length], focus: FOCUS[(k >>> 5) % FOCUS.length] });
+  }
+  if (out[0].name === out[1].name) out[1].name = NAMES[(hash(seed) + 3) % NAMES.length];
+  if (out[0].focus === out[1].focus) out[1].focus = FOCUS[(FOCUS.indexOf(out[0].focus) + 4) % FOCUS.length];
+  return out;
+}
+function buildBallot(key) {
+  const r = REGIONS[key];
+  const county = r.county.replace(" County", "") + " County";
+  const races = [OFFICES.house(r.cd), OFFICES.rep(r.ld, 1), OFFICES.rep(r.ld, 2), OFFICES.court(), OFFICES.county(county)]
+    .map(o => ({ type: "race", ...o, cands: makeCands(key + o.office, o.nonpartisan) }));
+  races[3].cands = makeCands("court-statewide", true); // same justice race statewide
+  const measures = [{ type: "measure", ...STATE_MEASURE },
+    ...LOCAL_MEASURES[key].map(([id, name, what]) => ({ type: "measure", id, name, level: r.city === "Tri-Cities" ? "Benton County" : r.city, what,
+      yes: "The tax or bond is approved and the money goes to this project.", no: "The tax or bond is not approved. Nothing changes." }))];
+  return { r, groups: [
+    ["Federal", races.filter(x => x.level === "Federal")],
+    ["State", races.filter(x => x.level === "State")],
+    ["County", races.filter(x => x.level === "County")],
+    ["Measures", measures],
+  ] };
+}
+
+// ---------- Ballot rendering + picks ----------
+const ballotEl = document.getElementById("ballot");
+let items = [];
+const GLOSS = {
+  levy: ["Levy", "A tax that voters approve for a specific purpose, like libraries or fire stations. Usually it is a small extra charge on property, which includes rent indirectly."],
+  bond: ["Bond", "A way for a city or county to borrow money for a big project, like a new pool, and pay it back over many years with taxes."],
+  initiative: ["Initiative", "A law that citizens put on the ballot by collecting signatures. If it passes, it becomes law without going through the Legislature."],
+  proposition: ["Proposition", "A question on the ballot that asks voters to approve or reject something, like a tax or a new rule. Also called a measure."],
+  measure: ["Measure", "Any question on the ballot that is not a person running for office. You vote Yes or No."],
+  nonpartisan: ["Nonpartisan", "The race does not list a political party next to the names. Judges usually run this way."],
+  partypref: ["Party preference", "The party a candidate says they prefer. It is the candidate's own label, and it does not mean the party has endorsed them."],
+  endorse: ["Endorsement", "When a person or group publicly says they support a candidate. It shows who backs them, not whether they are right for you."],
+  legislature: ["Legislature", "The group of elected people in Olympia who write Washington's state laws and set the state budget."],
+  congress: ["Congress", "The national lawmakers in Washington, D.C. The House of Representatives is one half of it."],
+  representative: ["Representative", "An elected person who votes on laws for the area they represent."],
+  commissioner: ["County commissioner", "An elected leader who helps run a county: its budget, local roads, and public health."],
+  justice: ["Justice", "A judge on the state Supreme Court, the highest court in Washington."],
+  appeals: ["Appeals", "When someone disagrees with a court's decision, they can ask a higher court to review it."],
+  postmark: ["Postmark", "The date stamp the post office puts on your envelope. For this election it must say Election Day or earlier."],
+  dropbox: ["Drop box", "A secure box where you can leave your ballot instead of mailing it. No stamp needed."],
+  oped: ["Op-ed", "An opinion piece, usually written by one person. It shares a view and is not a news report."],
+  term: ["Term", "How long someone serves before they need to be elected again."],
+  district: ["District", "The area whose voters choose a particular officeholder. Your zip code tells us which ones are yours."],
+};
+const GL_RE = /\b(levy|levies|bonds?|initiative|propositions?|measures?|nonpartisan|Prefers (?:Party [AB]|Independent)|endorsements?|endorse[sd]?|Legislature|Congress|Representative|Commissioner|Justice|appeals|Postmark|Drop boxes?|op-ed|term|Districts?)\b/gi;
+function glKey(m) {
+  const t = m.toLowerCase();
+  if (t.startsWith("levi") || t === "levy") return "levy"; if (t.startsWith("bond")) return "bond";
+  if (t.startsWith("proposition")) return "proposition"; if (t.startsWith("measure")) return "measure";
+  if (t.startsWith("prefers")) return "partypref"; if (t.startsWith("endorse")) return "endorse";
+  if (t.startsWith("drop box")) return "dropbox"; if (t === "op-ed") return "oped"; if (t.startsWith("district")) return "district";
+  return t === "legislature" ? "legislature" : t;
+}
+const gl = s => esc(s).replace(GL_RE, m => GLOSS[glKey(m)] ? `<button type="button" class="term" data-term="${glKey(m)}">${m}</button>` : m);
+const pop = document.getElementById("pop");
+let popFrom = null;
+function showPop(key, from) {
+  document.getElementById("popT").textContent = GLOSS[key][0]; document.getElementById("popD").textContent = GLOSS[key][1];
+  pop.classList.add("show"); pop.setAttribute("aria-hidden", "false"); popFrom = from; document.getElementById("popX").focus({ preventScroll: true });
+}
+function hidePop() { pop.classList.remove("show"); pop.setAttribute("aria-hidden", "true"); if (popFrom) popFrom.focus({ preventScroll: true }); popFrom = null; }
+document.addEventListener("click", e => {
+  const t = e.target.closest(".term");
+  if (t) { e.preventDefault(); showPop(t.dataset.term, t); return; }
+  if (pop.classList.contains("show") && (!e.target.closest("#pop") || e.target.id === "popX")) hidePop();
+});
+document.addEventListener("keydown", e => { if (e.key === "Escape" && pop.classList.contains("show")) hidePop(); });
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const initials = n => n.split(" ").filter(Boolean).map(w => w[0]).slice(0, 2).join("");
+
+function renderBallot(zip, key) {
+  const { r, groups } = buildBallot(key);
+  items = [];
+  let html = `
+    <div class="hello">
+      <p class="eyebrow">Your sample ballot</p>
+      <h2>${esc(r.city)} area, ${esc(r.county)}</h2>
+      <p>Here's everything on your ballot and nothing that isn't. Tap a candidate to see their background, who is backing them, and what the news says.</p>
+      <p class="legend">Words with a dotted underline are tappable. We\'ll explain them in plain English.</p><div class="tags"><span class="tag">Congressional District ${r.cd}</span><span class="tag">Legislative District ${r.ld}</span><span class="tag">${esc(r.county)}</span></div>
+    </div>
+    <div class="dates">
+      <div class="date"><div class="k">Election day</div><div class="v">Tue, Nov 3</div><div class="n">${gl("Drop boxes")} close 8 pm</div></div>
+      <div class="date"><div class="k">Mailing it?</div><div class="v">${gl("Postmark")} by Nov 3</div><div class="n">No stamp needed</div></div>
+    </div>`;
+  for (const [title, list] of groups) {
+    if (!list.length) continue;
+    html += `<section class="group"><div class="group-h"><h3>${title}</h3><span>${list.length} ${list.length === 1 ? "item" : "items"}</span></div>`;
+    for (const it of list) {
+      const id = "i" + items.length; items.push({ id, it });
+      if (it.type === "race") {
+        html += `<article class="item" id="${id}">
+          <div class="item-h"><div><div class="kind">${esc(it.level)} race · vote for 1</div><h4>${gl(it.office)}</h4></div></div>
+          <details><summary>What does this job do?</summary><p>${gl(it.explain)}</p></details>
+          <div class="cands" role="group" aria-label="Candidates for ${esc(it.office)}">
+            ${it.cands.map((c, j) => `<div class="cwrap"><button type="button" class="cand" data-item="${id}" data-val="${j}" aria-label="Open page for ${esc(c.name)}">
+              <span class="avatar" aria-hidden="true">${esc(initials(c.name))}</span>
+              <span><span class="nm">${esc(c.name)}</span><br><span class="meta">${esc(c.party)} · ${esc(c.job)}<br>Focus: ${esc(c.focus)}</span></span>
+              <span class="go-arrow" aria-hidden="true">›</span></button>
+              <span class="endo-count">${c.endo.official.length + c.endo.quiet.length} endorsements · ${NEWS_COUNT} articles</span></div>`).join("")}
+          </div></article>`;
+      } else {
+        html += `<article class="item" id="${id}">
+          <div class="item-h"><div><div class="kind">${esc(it.level)} · ${esc(it.id)}</div><h4>${gl(it.name)}</h4></div></div>
+          <p style="margin:0">${gl(it.what)}</p>
+          <div class="means"><div><b>Yes means</b>${gl(it.yes)}</div><div><b>No means</b>${gl(it.no)}</div></div>
+          </div></article>`;
+      }
+    }
+    html += `</section>`;
+  }
+  html += `<p class="foot-note">Every name, district, and measure on this page is sample data for a design mockup. Check your real ballot at <a href="https://voter.votewa.gov/" target="_blank" rel="noopener">VoteWA</a>.</p>`;
+  ballotEl.innerHTML = html;
+  document.getElementById("zipPill").textContent = zip;
+}
+ballotEl.addEventListener("click", e => {
+  const b = e.target.closest(".cand"); if (!b) return;
+  openCandidate(items.find(x => x.id === b.dataset.item).it, +b.dataset.val);
+});
+
+// ---------- Candidate page ----------
+const OUTLETS = ["Sample Daily Herald", "Puget Sample Post", "Evergreen Public Radio (sample)", "Cascade Business Journal (sample)", "Inland Sample Review", "Sample Student Press", "Rural Sample Gazette", "Sound Sample Weekly"];
+const HEADLINES = [n => `${n} lays out plan in first public forum`, n => `Where ${n} stands on housing, in their own words`, n => `Voter questions for ${n}: what we heard`,
+  n => `${n} raises new campaign funds ahead of Election Day`, n => `Fact check: claims in ${n}'s latest mailer`, n => `${n} and opponent split on transit spending`,
+  n => `Profile: how ${n} got into the race`, n => `${n} answers readers' questions`];
+const NEWS_COUNT = 6;
+function makeNews(c) {
+  const h = hash("n" + c.name);
+  return Array.from({ length: NEWS_COUNT }, (_, i) => ({ outlet: OUTLETS[(h + i * 3 + (i > 3 ? 1 : 0)) % OUTLETS.length],
+    title: HEADLINES[(h + i * 5) % HEADLINES.length](c.name), date: ["Oct 28", "Oct 24", "Oct 19", "Oct 12", "Oct 5", "Sep 29"][i] }));
+}
+const cpage = document.getElementById("cpage"), cbody = document.getElementById("cbody");
+let lastScroll = 0;
+function openCandidate(race, j) {
+  const c = race.cands[j];
+  const news = makeNews(c);
+  // the same outlet should never appear twice in a row
+  cbody.innerHTML = `
+    <div class="chead"><span class="avatar big" aria-hidden="true">${esc(initials(c.name))}</span>
+      <div><p class="eyebrow" style="margin:0">${gl(race.office)}</p><h2>${esc(c.name)}</h2>
+      <p class="meta2">${gl(c.party)} · ${esc(c.job)}</p></div></div>
+    <p class="focus"><b>Top focus:</b> ${esc(c.focus)}</p>
+    <section class="cs"><h3>Past experience</h3><ul class="exp">${c.exp.map(x => `<li><span class="yrs">${x.yrs}</span><span>${esc(x.role)}<span class="org">${esc(x.org)}</span></span></li>`).join("")}</ul></section>
+    <section class="cs"><h3>${gl("Endorsements")}</h3>
+      <h5>Announced by the campaign</h5><ul class="endo">${c.endo.official.map(o => `<li>${esc(o)}</li>`).join("")}</ul>
+      <h5>Said elsewhere, not promoted by the campaign</h5><ul class="endo">${c.endo.quiet.map(([who, how]) => `<li class="quiet">${esc(who)}<span class="src">${gl(how)} · <a href="https://example.com/" target="_blank" rel="noopener">source</a></span></li>`).join("")}</ul></section>
+    <section class="cs"><h3>In the news</h3>
+      <p class="sub2">Headlines that name ${esc(c.name)}, from different outlets. Read a few and decide for yourself.</p>
+      <ul class="news">${news.map(a => `<li><a href="https://example.com/" target="_blank" rel="noopener"><span class="outlet">${esc(a.outlet)} · ${a.date}</span><span class="ttl">${esc(a.title)} <span aria-hidden="true">↗</span></span></a></li>`).join("")}</ul></section>
+    <p class="foot-note">Sample page. The candidate, endorsements, outlets and headlines are made up, and every link opens a placeholder page. A real build would link to the original article and list outlets across the spectrum.</p>`;
+  lastScroll = sheet.scrollTop;
+  cpage.classList.add("open"); cpage.setAttribute("aria-hidden", "false"); cpage.scrollTop = 0;
+  document.getElementById("cback").focus({ preventScroll: true });
+}
+document.getElementById("cback").addEventListener("click", () => {
+  cpage.classList.remove("open"); cpage.setAttribute("aria-hidden", "true"); sheet.scrollTop = lastScroll;
+});
+
+// ---------- Flow: zip → zoom → found → ballot ----------
+const form = document.getElementById("zipForm"), zipInput = document.getElementById("zip"), err = document.getElementById("err");
+const found = document.getElementById("found"), sheet = document.getElementById("sheet"), app = document.getElementById("app");
+let busy = false;
+zipInput.addEventListener("input", () => { zipInput.value = zipInput.value.replace(/\D/g, "").slice(0, 5); err.textContent = ""; });
+form.addEventListener("submit", async e => {
+  e.preventDefault();
+  if (busy) return;
+  const zip = zipInput.value.trim();
+  const key = /^\d{5}$/.test(zip) ? regionFor(zip) : null;
+  if (!key) {
+    err.textContent = !/^\d{5}$/.test(zip) ? "Zip codes have 5 digits." : "That zip isn't in Washington. Washington zips start with 98 or 99.";
+    const row = document.getElementById("zipRow"); row.classList.remove("shake"); void row.offsetWidth; row.classList.add("shake");
+    return;
+  }
+  busy = true; zipInput.blur();
+  const r = REGIONS[key];
+  const [x, y] = P(...r.ll);
+  pinAt = [x, y];
+  area.setAttribute("cx", x); area.setAttribute("cy", y);
+  svg.classList.remove("located");
+  document.getElementById("map").scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
+  await animateTo(FULL, 300);
+  const w = 150, h = w * 380 / 564;
+  await animateTo([x - w / 2, y - h * .27, w, h], 1400);
+  placePin(); svg.classList.add("located");
+  document.getElementById("foundWhere").textContent = `${r.city} area · ${r.county}`;
+  document.getElementById("foundDistricts").textContent = `Congressional District ${r.cd} · Legislative District ${r.ld} · Building your ballot…`;
+  found.classList.add("show");
+  renderBallot(zip, key);
+  await new Promise(res => setTimeout(res, reduce ? 600 : 1900));
+  window.scrollTo({ top: 0 });
+  app.classList.add("ballot-mode");
+  sheet.classList.add("open"); sheet.setAttribute("aria-hidden", "false"); sheet.scrollTop = 0;
+  document.getElementById("landing").setAttribute("aria-hidden", "true");
+  setTimeout(() => document.getElementById("back").focus({ preventScroll: true }), 560);
+  busy = false;
+});
+document.getElementById("back").addEventListener("click", async () => {
+  sheet.classList.remove("open"); sheet.setAttribute("aria-hidden", "true");
+  document.getElementById("landing").removeAttribute("aria-hidden");
+  app.classList.remove("ballot-mode");
+  found.classList.remove("show"); svg.classList.remove("located");
+  await new Promise(res => setTimeout(res, 350));
+  await animateTo(FULL, 900);
+  pinAt = null;
+  zipInput.select(); zipInput.focus();
+});
+</script>
