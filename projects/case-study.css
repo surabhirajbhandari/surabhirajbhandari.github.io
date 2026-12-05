@@ -1,0 +1,372 @@
+/* Case-study pages. Uses the portfolio's type and palette. */
+
+:root {
+    --sage: #B2AC88;
+    --sage-light: #D8D3B6;
+    --sage-dark: #7A7563;
+    --cream: #F5F5F0;
+    --text: #2E2E2E;
+    --accent: #8A9B6E;
+    --white: #FFFFFF;
+    --muted: #6E6A5C;
+}
+
+* { box-sizing: border-box; }
+
+html { font-size: 16px; }
+
+body {
+    margin: 0;
+    color: var(--text);
+    background: var(--cream);
+    font-family: "Cormorant Garamond", Georgia, serif;
+    line-height: 1.65;
+}
+
+a { color: inherit; }
+
+a:focus-visible,
+button:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+}
+
+.cs-page {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 28px 20px 88px;
+}
+
+.cs-back {
+    margin: 0 0 22px;
+    font-family: "Montserrat", sans-serif;
+    font-size: 0.85rem;
+}
+
+.cs-back a {
+    color: var(--sage-dark);
+    text-decoration: none;
+}
+
+.cs-back a:hover { color: var(--accent); }
+
+.cs-hero-media {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: var(--white);
+    border: 1px solid var(--sage-light);
+    border-radius: 16px;
+    overflow: hidden;
+    margin-bottom: 28px;
+}
+
+.cs-hero-media img {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    max-height: 72vh;
+    height: auto;
+}
+
+.cs-kicker,
+.cs-section-label {
+    margin: 0 0 10px;
+    font-family: "Montserrat", sans-serif;
+    font-size: 0.78rem;
+    font-weight: 400;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+.cs-kicker { margin-bottom: 8px; }
+
+.cs-h1 {
+    margin: 0 0 10px;
+    max-width: 18ch;
+    font-size: clamp(2.3rem, 5vw, 3.4rem);
+    line-height: 1.05;
+    color: var(--sage-dark);
+}
+
+.cs-tagline {
+    margin: 0 0 8px;
+    max-width: 38ch;
+    font-size: 1.35rem;
+    line-height: 1.4;
+    color: var(--text);
+}
+
+.cs-block {
+    margin-top: 68px;
+}
+
+.cs-block > p,
+.cs-tldr p,
+.cs-h2,
+.cs-callout,
+.cs-steps,
+.cs-reflections {
+    max-width: 760px;
+}
+
+.cs-h2 {
+    margin: 0 0 14px;
+    font-size: clamp(1.7rem, 3vw, 2.15rem);
+    line-height: 1.2;
+    color: var(--sage-dark);
+}
+
+.cs-block p,
+.cs-tldr p,
+.cs-insight p,
+.cs-step p,
+.cs-figure figcaption {
+    font-size: 1.2rem;
+    line-height: 1.7;
+}
+
+.cs-block p { margin: 0 0 1rem; }
+
+.cs-tldr { margin-top: 48px; }
+
+.cs-meta {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 72px;
+    row-gap: 32px;
+    max-width: 760px;
+    margin: 36px 0 0;
+    padding: 28px 32px;
+    background: var(--white);
+    border-radius: 16px;
+}
+
+.cs-meta div { margin: 0; }
+
+.cs-meta dt {
+    margin: 0 0 6px;
+    font-family: "Montserrat", sans-serif;
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+.cs-meta dd {
+    margin: 0;
+    font-size: 1.05rem;
+    line-height: 1.55;
+}
+
+.cs-callout {
+    margin: 8px 0 0;
+    padding: 18px 20px;
+    background: var(--white);
+    border-left: 4px solid var(--accent);
+    border-radius: 0 12px 12px 0;
+}
+
+.cs-callout p {
+    margin: 0;
+    font-size: 1.25rem;
+    line-height: 1.45;
+    color: var(--sage-dark);
+}
+
+.cs-callout p + p { margin-top: 0.7rem; }
+
+.cs-subhead {
+    margin: 1.4rem 0 0.8rem;
+    max-width: 760px;
+    font-size: 1.35rem;
+    color: var(--sage-dark);
+}
+
+.cs-insights {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 8px;
+}
+
+.cs-insight {
+    margin: 0;
+    padding: 16px 18px;
+    background: var(--white);
+    border-radius: 12px;
+}
+
+.cs-insight h3 {
+    margin: 0 0 6px;
+    font-size: 1.2rem;
+    line-height: 1.3;
+    color: var(--sage-dark);
+}
+
+.cs-insight p {
+    margin: 0;
+    font-size: 1.05rem;
+    line-height: 1.55;
+}
+
+.cs-steps {
+    list-style: none;
+    margin: 8px 0 0;
+    padding: 0;
+}
+
+.cs-step { margin: 0 0 28px; }
+
+.cs-step-num {
+    display: block;
+    margin-bottom: 4px;
+    font-family: "Montserrat", sans-serif;
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    color: var(--accent);
+}
+
+.cs-step h3 {
+    margin: 0 0 8px;
+    font-size: 1.35rem;
+    line-height: 1.3;
+    color: var(--sage-dark);
+}
+
+.cs-step p { margin: 0; }
+
+.cs-grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 12px;
+}
+
+.cs-figure { margin: 16px 0 0; }
+
+.cs-figure img,
+.cs-grid-2 img {
+    display: block;
+    width: 100%;
+    height: auto;
+    background: var(--white);
+    border: 1px solid var(--sage-light);
+    border-radius: 12px;
+}
+
+.cs-figure figcaption,
+.cs-grid-2 figcaption {
+    margin-top: 8px;
+    font-family: "Montserrat", sans-serif;
+    font-size: 0.82rem;
+    line-height: 1.45;
+    color: var(--muted);
+}
+
+.cs-btn {
+    display: inline-flex;
+    align-items: center;
+    margin-top: 8px;
+    padding: 0.75rem 1.4rem;
+    background: var(--sage);
+    color: var(--white);
+    border-radius: 50px;
+    font-family: "Montserrat", sans-serif;
+    font-size: 0.92rem;
+    text-decoration: none;
+}
+
+.cs-btn:hover { background: var(--accent); color: var(--white); }
+
+.cs-reflections h3 {
+    margin: 1.2rem 0 0.4rem;
+    font-size: 1.35rem;
+    line-height: 1.3;
+    color: var(--sage-dark);
+}
+
+.cs-upnext {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 8px;
+}
+
+.cs-next {
+    display: flex;
+    flex-direction: column;
+    background: var(--white);
+    border-radius: 12px;
+    overflow: hidden;
+    text-decoration: none;
+    color: var(--text);
+    border: 1px solid var(--sage-light);
+}
+
+.cs-next img {
+    display: block;
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    background: var(--cream);
+}
+
+.cs-next span { display: block; padding: 0 14px; }
+
+.cs-next-kicker {
+    margin-top: 12px;
+    font-family: "Montserrat", sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+}
+
+.cs-next-title {
+    margin: 6px 0 4px;
+    font-size: 1.35rem;
+    line-height: 1.2;
+    color: var(--sage-dark);
+}
+
+.cs-next-meta {
+    margin-bottom: 14px;
+    font-family: "Montserrat", sans-serif;
+    font-size: 0.78rem;
+    color: var(--muted);
+}
+
+.cs-next:hover { border-color: var(--accent); }
+
+@media (max-width: 700px) {
+    .cs-insights,
+    .cs-grid-2,
+    .cs-upnext {
+        grid-template-columns: 1fr;
+    }
+
+    .cs-meta {
+        column-gap: 32px;
+        padding: 22px 18px;
+    }
+}
+
+@media (max-width: 480px) {
+    html { font-size: 16px; }
+
+    .cs-page { padding: 20px 16px 64px; }
+
+    .cs-block { margin-top: 52px; }
+
+    .cs-meta {
+        grid-template-columns: 1fr;
+        row-gap: 22px;
+    }
+
+    .cs-h1 { max-width: none; }
+
+    .cs-hero-media { border-radius: 12px; }
+}
