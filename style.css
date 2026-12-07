@@ -222,10 +222,27 @@ nav a:hover::after {
 
 .subtitle {
     font-size: 1.3rem;
-    margin-bottom: 2rem;
+    margin-bottom: 1rem;
     color: var(--sage-dark);
     font-family: 'Montserrat', sans-serif;
     font-weight: 500;
+    max-width: 40rem;
+}
+
+.hero-lead,
+.hero-support {
+    max-width: 38rem;
+    margin: 0.35rem auto;
+    font-size: 1.35rem;
+    line-height: 1.45;
+    color: var(--text);
+}
+
+.hero-meta {
+    margin: 0.9rem auto 0;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.95rem;
+    color: var(--sage-dark);
 }
 
 /* Sections */
@@ -288,6 +305,16 @@ nav a:hover::after {
     font-size: 1.25rem;
     line-height: 1.8;
     margin-bottom: 1.5rem;
+}
+
+.about-bio {
+    max-width: 68ch;
+}
+
+.about-bio a {
+    color: var(--sage-dark);
+    text-decoration: underline;
+    text-underline-offset: 3px;
 }
 
 /* Quote Container */
@@ -402,6 +429,54 @@ nav a:hover::after {
 
 
 /* Projects Section */
+.featured-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin-top: 1.2rem;
+}
+
+.featured-card .project-img {
+    height: 320px;
+}
+
+.project-kicker {
+    margin: -0.2rem 0 0.7rem;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.95rem;
+    color: var(--sage-dark);
+}
+
+.project-outcome {
+    margin-bottom: 0.9rem;
+    font-size: 1.15rem;
+    line-height: 1.5;
+    color: var(--text);
+}
+
+.project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 1rem;
+}
+
+.project-tags span {
+    background: #ecf0f1;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.75rem;
+    color: #2c3e50;
+}
+
+.more-label {
+    margin: 3.2rem 0 0.2rem;
+    text-align: center;
+    font-size: 1.8rem;
+    color: var(--sage-dark);
+}
+
 .projects-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -926,6 +1001,14 @@ footer {
     .experience-row {
         flex-direction: column;
         gap: 20px;
+    }
+
+    .featured-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .featured-card .project-img {
+        height: 220px;
     }
 }
 
