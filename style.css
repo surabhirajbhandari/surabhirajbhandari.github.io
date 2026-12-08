@@ -222,24 +222,15 @@ nav a:hover::after {
 
 .subtitle {
     font-size: 1.3rem;
-    margin-bottom: 1rem;
+    margin-bottom: 0.55rem;
     color: var(--sage-dark);
     font-family: 'Montserrat', sans-serif;
     font-weight: 500;
     max-width: 40rem;
 }
 
-.hero-lead,
-.hero-support {
-    max-width: 38rem;
-    margin: 0.35rem auto;
-    font-size: 1.35rem;
-    line-height: 1.45;
-    color: var(--text);
-}
-
 .hero-meta {
-    margin: 0.9rem auto 0;
+    margin: 0 auto;
     font-family: 'Montserrat', sans-serif;
     font-size: 0.95rem;
     color: var(--sage-dark);
