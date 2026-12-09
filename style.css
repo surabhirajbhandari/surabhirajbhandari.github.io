@@ -214,10 +214,20 @@ nav a:hover::after {
 
 .hero h1 {
     font-size: 3.5rem;
-    margin-bottom: 1rem;
+    margin-bottom: 0.25rem;
     color: var(--sage-dark);
     text-shadow: 0 2px 4px rgba(0,0,0,0.05);
     letter-spacing: 1px;
+}
+
+.hero-location {
+    margin: 0 auto 1rem;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.85rem;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    line-height: 1.2;
+    color: var(--sage-dark);
 }
 
 .subtitle {
@@ -233,7 +243,12 @@ nav a:hover::after {
     margin: 0 auto;
     font-family: 'Montserrat', sans-serif;
     font-size: 0.95rem;
+    line-height: 1.5;
     color: var(--sage-dark);
+}
+
+.hero-meta-place {
+    white-space: nowrap;
 }
 
 /* Sections */
