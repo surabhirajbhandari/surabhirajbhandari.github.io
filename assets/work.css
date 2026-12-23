@@ -1,0 +1,20 @@
+/* Experience, Education and Skills: plain and even, one column width */
+.plain{position:relative;margin-top:clamp(56px,7vw,96px);padding:clamp(40px,6vw,80px) clamp(20px,7vw,96px);border-radius:18px;background:var(--paper);box-shadow:0 2px 3px #3a14201f,0 14px 30px #3a142029}
+.plain+.plain{margin-top:28px}.plain section{padding:0}.plain section+section{margin-top:clamp(56px,7vw,88px)}
+.plain h2{text-align:center}
+.plain h3{font:500 23px/1.25 var(--serif);letter-spacing:0;color:var(--wine)}
+.plain .co{margin-top:3px;font-weight:600;color:var(--ink)}
+.plain .when{color:var(--soft)}
+.jobs{margin-top:clamp(24px,3vw,40px)}
+.job{display:grid;grid-template-columns:172px minmax(0,1fr) auto;column-gap:clamp(24px,3.4vw,44px);padding-block:34px;border-top:1px solid var(--line)}.job:last-child{padding-bottom:0}
+.mark{grid-row:1/span 3;width:172px;height:98px;padding:10px;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:10px}.mark.cencora{padding:0;object-fit:cover}
+.job ul{grid-column:2/-1;display:grid;gap:8px;margin-top:16px}.job li{position:relative;padding-left:20px;line-height:1.55}.job li::before{content:"";position:absolute;left:2px;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--moss)}
+.used{max-width:none;margin-top:16px;font-size:16px;color:var(--soft)}.job .used{grid-column:2/-1}.used b{margin-right:6px;font-weight:650;color:var(--ink)}
+.schools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(28px,5vw,64px);margin-top:clamp(24px,3vw,40px)}.school{padding-top:28px;border-top:1px solid var(--line)}.school .when{margin-top:3px}
+.kits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(36px,4vw,52px) clamp(24px,3.6vw,44px);margin-top:clamp(28px,3.4vw,44px)}
+.kit h3{padding-bottom:12px;border-bottom:1px solid var(--line)}.kit ul{display:grid;gap:5px;margin-top:14px}
+@media(max-width:1000px){.plain h3{font-size:19px}.job{grid-template-columns:140px minmax(0,1fr)}.mark{width:140px;height:80px}.job .when{grid-column:2;margin-top:3px}}
+@media(max-width:760px){
+.job{grid-template-columns:128px minmax(0,1fr);column-gap:16px;padding-block:28px}.mark{grid-row:1;width:128px;height:76px;padding:8px}.job .when{grid-area:1/2;align-self:center}.job-h{grid-column:1/-1;margin-top:16px}.job ul,.job .used{grid-column:1/-1}.plain h3{font-size:21px}
+.schools,.kits{grid-template-columns:minmax(0,1fr)}.school+.school{margin-top:28px}.kits{gap:28px}.kit h3{padding-bottom:8px}
+.kit ul{display:block;margin-top:10px;line-height:1.7}.kit li{display:inline}.kit li:not(:last-child)::after{content:", "}}

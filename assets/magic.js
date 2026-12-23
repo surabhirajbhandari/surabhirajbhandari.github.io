@@ -13,7 +13,7 @@
       if (!entry.isIntersecting) return;
       entry.target.classList.add('in'); seen.unobserve(entry.target);
     }), { rootMargin: '0px 0px -9% 0px' });
-    document.querySelectorAll('.garden h2, .page h2, .book h2, .foot h2, .entry, .memo, .about p, .book .rows > li').forEach(el => {
+    document.querySelectorAll('.garden h2, .page h2, .plain h2, .foot h2, .entry, .spec, .memo, .job, .school, .kit').forEach(el => {
       el.style.setProperty('--d', Math.min(5, [...el.parentElement.children].indexOf(el))); el.classList.add('see'); seen.observe(el);
     });
 
@@ -25,7 +25,7 @@
     // The glitter: a dense ribbon of fine dust behind the cursor, with a few larger stars in it.
     const sparks = [], dust = []; let from = null, tip = null, tipTime = -9;
     const DARK = ['#ffffff', '#ffffff', '#fff6c9', '#ffd9ea'], LIGHT = ['#d6336c', '#e2679a', '#c98a10', '#a5173f', '#e8a417'];
-    const inks = target => target.closest?.('.garden, .right, .left, .page, .book, .foot:not(.dusk), .dock') ? LIGHT : DARK;
+    const inks = target => target.closest?.('.garden, .right, .left, .page, .plain, .foot:not(.dusk), .dock') ? LIGHT : DARK;
     const bell = () => (Math.random() + Math.random() + Math.random()) / 1.5 - 1;
     const sparkle = (x, y, ink, n = 1, push = 22) => { while (n-- && sparks.length < 120) { const a = rand(0, 6.3), v = rand(.2, 1) * push; sparks.push({ x: x + rand(-5, 5), y: y + rand(-5, 5), vx: Math.cos(a) * v, vy: Math.sin(a) * v + 12, life: 1, s: rand(1.6, 4), c: pick(ink) }); } };
     addEventListener('pointermove', e => {

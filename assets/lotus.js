@@ -206,21 +206,6 @@
     }
   });
 
-  const pond = document.querySelector('.pond');
-  if (pond) scene(pond, {
-    layout: (W, H) => {
-      const small = W < 760, s = small ? W * .25 : Math.min(H * .36, W * .16), f = { x: W * .5, y: H * .66, s };
-      const flowers = [f, { x: W * (small ? .14 : .2), y: H * (small ? .87 : .8), s: s * .52, side: -1 }, { x: W * (small ? .86 : .79), y: H * (small ? .5 : .56), s: s * .42 }];
-      return { flowers, path: loopAround(f, 1, [[f.x - s * 1.7, f.y + s * .12, 0], [-40, f.y + s * .55, 0]]) };
-    },
-    loop: 7, orbit: 2.1, comet: 1.35,
-    paint: (g, W, H, plan, rnd) => {
-      water(g, W, H, [[0, '#22345c'], [.45, '#27466f'], [1, '#2b5a72']], ['#16254a', '#3f64a0', '#5a86ab', '#2b3f7c', '#7d78ad', '#2f6f78', '#8fb0c4', '#1d3357'], rnd);
-      const u = Math.max(W, 700); [[.04, .3, .07, 1, 1], [.13, .36, .05, 2, 0], [.33, .4, .06, .4, 3], [.93, .3, .08, 2.6, 1], [.66, .36, .055, 1.2, 0], [.36, .62, .1, 2.9, 1], [.67, .7, .12, .3, 0], [.05, .72, .1, .8, 3], [.94, .82, .13, 2.4, 1], [.4, .93, .11, 3.6, 3], [.6, .97, .08, .2, 2]].forEach(([x, y, r, a, c]) => pad(g, x * W, y * H, r * u, a, rnd, c));
-      plan.flowers.forEach((f, i) => pad(g, f.x, f.y + f.s * .22, f.s * 1.35, i + .6, rnd, i ? 2 : 0));
-    }
-  });
-
   document.querySelectorAll('.perch').forEach((box, i) => scene(box, {
     layout: (W, H) => { const f = { x: W / 2, y: H * .68, s: W * .25, side: i % 2 ? -1 : 1 }; return { flowers: [f], path: loopAround(f, i % 2 ? -1 : 1, [[f.x - (i % 2 ? -1 : 1) * W * .5, f.y + f.s * .4, 0]]) }; },
     loop: 9, orbit: 1.6, comet: 1.2,

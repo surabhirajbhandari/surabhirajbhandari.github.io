@@ -1,4 +1,4 @@
-/* Home intro, lotus pond, bottom icon bar and the Beyond Class scrapbook. Flowers are drawn by lotus.js */
+/* Home intro, lotuses, bottom icon bar and the Beyond Class scrapbook. Flowers are drawn by lotus.js */
 .home{--serif:"Lora",Georgia,serif;--script:"Meow Script","Sacramento",cursive;--hand:"Delius","Schibsted Grotesk",sans-serif}
 html{scroll-padding:32px 0 128px}
 .still,.live,.ripple,.pads{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
@@ -27,10 +27,7 @@ html{scroll-padding:32px 0 128px}
 .stage{margin-top:clamp(40px,5vw,72px)}
 .right h2{font-weight:400;font-size:clamp(42px,4.3vw,60px);line-height:1.15;color:#a5173f}
 
-/* pond between the notebook and the projects */
-.pond{position:relative;left:50%;width:100vw;margin:clamp(72px,8vw,120px) 0 0 -50vw;height:clamp(400px,46vw,620px);background:#27466f;
---m:radial-gradient(circle at 50% 14px,#000 13.5px,transparent 14px) 50% 0/28px 14px repeat-x,radial-gradient(circle at 50% 0,#000 13.5px,transparent 14px) 50% 100%/28px 14px repeat-x,linear-gradient(#000 0 0) 0 14px/100% calc(100% - 28px) no-repeat;-webkit-mask:var(--m);mask:var(--m)}
-.pond{z-index:1}.pond+.garden{margin-top:-14px}
+/* lotuses beside the project folders */
 .garden .perch{position:absolute;z-index:4;display:none;width:300px;height:230px;pointer-events:none}
 @media(min-width:1100px){.garden .perch{display:block}.perch.one{right:-128px;top:34%}.perch.two{right:-120px;top:76%}}
 
@@ -68,8 +65,7 @@ html{scroll-padding:32px 0 128px}
 @media(max-width:899px){.album{grid-template-columns:minmax(0,1fr)}.leaf-l{border-radius:14px 14px 0 0;background:radial-gradient(#e6cdb7 1.1px,transparent 1.5px) 0 0/20px 20px}.leaf-r{border-radius:0 0 14px 14px;border-top:2px dashed #c98aa0;background:linear-gradient(#a9bcae40 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,#a9bcae40 1px,transparent 1px) 0 0/24px 24px}}
 @media(max-width:760px){
 .hero{padding:70px 20px 150px}.top{padding:0 16px}.top .logo{gap:8px;font-size:19px;line-height:1.1}.logo svg{width:50px}.logo span{width:min-content}.top li a{font-size:15px}
-.dock{bottom:8px;padding:6px 6px 5px}.dock ul{gap:0}.dock a{width:clamp(70px,20.5vw,82px);font-size:13px}.dock span{padding:0 4px}.dock svg,.mini{width:42px;height:42px}.hush{bottom:104px}
-.pond{height:clamp(360px,104vw,520px)}
+.dock{bottom:8px;padding:6px 6px 5px}.dock ul{gap:0}.dock a{width:clamp(58px,18vw,82px);font-size:12.5px}.dock span{padding:0 3px}.dock svg,.mini{width:42px;height:42px}.hush{bottom:104px}
 .home .page{padding-inline:20px}.album{box-shadow:0 0 0 6px #a94a68,0 18px 34px #3a142059}
 .ta,.bhatti-m{grid-template-columns:minmax(0,1fr)}.ta .scrap{--a:1.58}.ta .note{margin:-22px 0 0 10%}.bhatti-m .scrap{width:80%}.bhatti-m .note{margin:-40px 0 0 12%}.vlog{width:88%}.hack{padding-right:6%}.hack .note{width:90%;margin-left:16%}
 }
