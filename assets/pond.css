@@ -1,5 +1,5 @@
 /* Home intro, lotus pond, bottom icon bar and the Beyond Class scrapbook. Flowers are drawn by lotus.js */
-.home{--script:"Meow Script","Sacramento",cursive;--hand:"Delius","Schibsted Grotesk",sans-serif}
+.home{--serif:"Lora",Georgia,serif;--script:"Meow Script","Sacramento",cursive;--hand:"Delius","Schibsted Grotesk",sans-serif}
 html{scroll-padding:32px 0 128px}
 .still,.live,.ripple,.pads{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .home h2,.right h2{font-family:var(--script);letter-spacing:0}
@@ -9,7 +9,7 @@ html{scroll-padding:32px 0 128px}
 .hero canvas{z-index:-1}
 .top{position:absolute;top:12px;left:0;right:0;display:flex;align-items:center;justify-content:space-between;gap:8px 20px;padding:0 var(--gut)}.top ul{display:flex;gap:clamp(12px,2.6vw,32px)}.top a{display:inline-flex;align-items:center;min-height:44px;color:#fff6e4;text-decoration:none;font-weight:600}.top li a:hover{color:#ffc4d6;text-decoration:underline}
 /* her own lotus drawing: the petals unfold one by one, then it glints. It plays again on hover */
-.top .logo{gap:10px;font:400 clamp(31px,3vw,40px)/1.1 var(--script);-webkit-text-stroke:.6px currentColor}.logo:hover{color:#ffc4f5}.logo svg{flex:none;width:58px;overflow:visible;fill:#ffa6ff}.logo .ring{stroke:#ffa6ff;stroke-width:1.6}
+.top .logo{gap:10px;font:500 clamp(21px,1.9vw,26px)/1.15 var(--serif)}.logo:hover{color:#ffc4f5}.logo svg{flex:none;width:58px;overflow:visible;fill:#ffa6ff}.logo .ring{stroke:#ffa6ff;stroke-width:1.6}
 .logo .petal{transform-origin:102px 122px}.logo .glints path{fill:#fff;opacity:0;transform-box:fill-box;transform-origin:50% 50%}
 .anim .logo .petal{animation:unfold .8s calc(.25s + var(--n)*.13s) cubic-bezier(.3,1.5,.5,1) backwards}.anim .logo .glints path{animation:glint .9s 1.15s ease-in-out}.anim .logo .glints path:nth-child(2){animation-delay:1.35s}.anim .logo .glints path:nth-child(3){animation-delay:1.5s}
 @media(hover:hover){.anim .logo:hover .petal{animation-name:unfold2;animation-delay:calc(var(--n)*.09s)}.anim .logo:hover .glints path{animation-name:glint2;animation-delay:.6s}}
@@ -17,12 +17,11 @@ html{scroll-padding:32px 0 128px}
 .hero :focus-visible{outline-color:#ffd3df}
 .hello-in{width:100%;max-width:1160px;margin:auto;text-align:center}
 .seat{display:block;width:clamp(230px,27vw,350px);aspect-ratio:1.36;margin:0 auto clamp(14px,1.8vw,24px)}
-.hello-in h1{font:500 clamp(29px,3.7vw,49px)/1.2 "Lora",Georgia,serif;letter-spacing:-.015em;text-wrap:balance;text-shadow:0 2px 18px #1b270e99}
+.hello-in h1{font:500 clamp(29px,3.7vw,49px)/1.2 var(--serif);letter-spacing:-.015em;text-wrap:balance;text-shadow:0 2px 18px #1b270e99}
 .hello-in .hi{display:block;margin-bottom:.2em;padding:.08em .1em 0;font:400 clamp(44px,min(14.2vw,42px + 4.4vw),104px)/1 "Fleur De Leah",cursive;letter-spacing:0;color:#ffd3ec}
-.hello-in em{font:400 1.42em/.6 var(--script);letter-spacing:0;color:#ffb3ea;-webkit-text-stroke:.8px currentColor;padding-right:.12em;margin-left:-.06em}
-.hello-in p{margin:16px auto 0;max-width:74ch;font-size:clamp(17.5px,1.45vw,20px);line-height:1.5;text-wrap:balance;text-shadow:0 1px 10px #1b270e99}
+.hello-in p{margin:16px auto 0;max-width:74ch;font:500 clamp(17.5px,1.45vw,20px)/1.5 var(--serif);text-wrap:balance;text-shadow:0 1px 10px #1b270e99}
 .hello-in p span{display:block;margin-top:.2em}
-.turn{display:inline-flex;align-items:center;gap:10px;min-height:48px;margin-top:24px;padding:0 24px;border-radius:26px 22px 28px 20px;background:#fffaf0;color:#7c1a3c;font:18px/1 var(--hand);text-decoration:none;box-shadow:0 6px 18px #1b270e59;transition:translate .25s,background-color .2s}.turn::after{content:"";width:9px;height:9px;margin-top:-5px;border:solid currentColor;border-width:0 2px 2px 0;rotate:45deg}.turn:hover{translate:0 -3px;background:#f9d3de;color:#7c1a3c}
+.turn{display:inline-flex;align-items:center;gap:10px;min-height:48px;margin-top:24px;padding:0 24px;border-radius:26px 22px 28px 20px;background:#fffaf0;color:#7c1a3c;font:500 18px/1 var(--serif);text-decoration:none;box-shadow:0 6px 18px #1b270e59;transition:translate .25s,background-color .2s}.turn::after{content:"";width:9px;height:9px;margin-top:-5px;border:solid currentColor;border-width:0 2px 2px 0;rotate:45deg}.turn:hover{translate:0 -3px;background:#f9d3de;color:#7c1a3c}
 
 /* the notebook waits, closed, until you reach it */
 .stage{margin-top:clamp(40px,5vw,72px)}
@@ -68,12 +67,12 @@ html{scroll-padding:32px 0 128px}
 .anim .memo.see.in .scrap{animation:drop .75s cubic-bezier(.2,1.5,.4,1) backwards}
 @media(max-width:899px){.album{grid-template-columns:minmax(0,1fr)}.leaf-l{border-radius:14px 14px 0 0;background:radial-gradient(#e6cdb7 1.1px,transparent 1.5px) 0 0/20px 20px}.leaf-r{border-radius:0 0 14px 14px;border-top:2px dashed #c98aa0;background:linear-gradient(#a9bcae40 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,#a9bcae40 1px,transparent 1px) 0 0/24px 24px}}
 @media(max-width:760px){
-.hero{padding:70px 20px 150px}.top{padding:0 16px}.top .logo{gap:7px;font-size:25px;line-height:.98}.logo svg{width:50px}.logo span{width:min-content}.top li a{font-size:15px}
+.hero{padding:70px 20px 150px}.top{padding:0 16px}.top .logo{gap:8px;font-size:19px;line-height:1.1}.logo svg{width:50px}.logo span{width:min-content}.top li a{font-size:15px}
 .dock{bottom:8px;padding:6px 6px 5px}.dock ul{gap:0}.dock a{width:clamp(70px,20.5vw,82px);font-size:13px}.dock span{padding:0 4px}.dock svg,.mini{width:42px;height:42px}.hush{bottom:104px}
 .pond{height:clamp(360px,104vw,520px)}
 .home .page{padding-inline:20px}.album{box-shadow:0 0 0 6px #a94a68,0 18px 34px #3a142059}
 .ta,.bhatti-m{grid-template-columns:minmax(0,1fr)}.ta .scrap{--a:1.58}.ta .note{margin:-22px 0 0 10%}.bhatti-m .scrap{width:80%}.bhatti-m .note{margin:-40px 0 0 12%}.vlog{width:88%}.hack{padding-right:6%}.hack .note{width:90%;margin-left:16%}
 }
-@media(max-width:374px){.top{padding:0 10px}.top ul{gap:9px}.top li a{font-size:14px}.top .logo{gap:5px;font-size:22px}.logo svg{width:42px}}
+@media(max-width:374px){.top{padding:0 10px}.top ul{gap:9px}.top li a{font-size:14px}.top .logo{gap:7px;font-size:17px}.logo svg{width:42px}}
 .quiet .logo .glints{display:none}.quiet .logo .petal{animation:none}
 @media(max-height:760px){.hero{padding-bottom:132px}.seat{width:min(clamp(150px,27vw,350px),31vh);margin-bottom:10px}.hello-in .hi{font-size:min(14.2vw,11.5vh);margin-bottom:.12em}.hello-in p{margin-top:10px}.turn{margin-top:16px}}
