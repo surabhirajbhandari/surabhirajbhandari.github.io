@@ -14,6 +14,7 @@
 <link rel="icon" href="../../images/lotus-flower.png" type="image/png">
 <link rel="preload" href="../../assets/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/case.css?v=5">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -28,10 +29,120 @@
   </nav>
 </header>
 <main id="main">
-<div class="wrap"><header class="cs-head"><h1>Lantern Library and FLEX</h1><p class="cs-tagline">Find the book your kid can’t put down.</p><dl class="cs-meta"><div><dt>My role</dt><dd>Team member. This page describes our shared work.</dd></div><div><dt>Team</dt><dd>Ke Sun, Jolie Chavoya, Hana Kang, Bianca Dizdar, Surabhi Rajbhandari, Jennifer Nguyen and Tiffany Shi</dd></div><div><dt>Timeline</dt><dd>October 2026, three-hour sprint at Conflux with Amazon and Reading Partners</dd></div><div><dt>Methods</dt><dd>Research review, affinity mapping, Crazy 8s, journey map, web prototype, card game</dd></div></dl></header><div class="cs-cover free navy"><img class="" src="images/hero-landing.jpg" width="1400" height="875" alt="Lantern Library landing page with illustrated book covers"></div></div>
-<section class="wrap cs-block"><div class="cs-col"><h2>Parents want to help without becoming the teacher</h2><p>Many parents want to support their child’s reading, but can’t tell where their child stands or how to keep them motivated. Not every family has new technology or money for subscriptions, either.</p><div class="cs-callout"><p>How might we help parents become empowering reading buddies?</p></div></div></section>
-<section class="wrap cs-block"><div class="cs-col"><h2>64 ideas in three hours</h2><p>With no time for new interviews, we worked from existing research. We grouped what we learned on sticky notes and mapped a parent’s journey in five stages. Crazy 8s gave us 64 ideas, which became two pieces that work together.</p><ol class="cs-steps"><li class="cs-step"><h3>Lantern Library: the right book</h3><p>Kids pick their interests and a parent adds a reading score. The tool suggests three books to pick up at the school library, and shows who else is reading them. Parents get conversation starters and activities they can print.</p></li><li class="cs-step"><h3>FLEX: something to do with it</h3><p>A card game about any book, played at the table with no screen. Kids act out a scene, draw the setting, guess new words and talk about what they learned from the hero.</p></li></ol></div></section>
-<section class="wrap cs-block"><div class="cs-col"><h2>What came out of it</h2><p>We finished with a live web prototype and a physical card game with a hand-drawn rule book. Neither has been tested with families yet.</p><p class="btns"><a class="btn" href="https://tiny-moxie-74cfd8.netlify.app/#/">Try Lantern Library</a></p></div></section>
+<div class="wrap"><header class="cs-head"><h1>Lantern Library and FLEX</h1><p class="cs-tagline">Find the book your kid can’t put down.</p><dl class="cs-meta case-meta"><div><dt>Timeline</dt><dd>October 2026, three-hour design jam at Conflux with Amazon and Reading Partners</dd></div><div><dt>Methods</dt><dd>Research review, affinity diagramming, journey mapping, Crazy 8s, storyboards, prototyping</dd></div></dl><p class="btns"><a class="btn" href="https://tiny-moxie-74cfd8.netlify.app/#/">Try Lantern Library</a></p></header><div class="cs-cover free navy"><img src="images/hero-landing.jpg" width="1400" height="875" alt="Lantern Library landing page with a small firefly, illustrated book covers and the line Find the book your kid can’t put down"></div></div>
+
+<div class="wrap case">
+<nav class="case-nav" aria-label="On this page"><ol>
+  <li><a href="#process">Design Process</a></li>
+  <li><a href="#question">Design Question</a></li>
+  <li><a href="#research">Research and Affinity Diagramming</a></li>
+  <li><a href="#ideation">Ideation</a></li>
+  <li><a href="#prototype">Prototype</a></li>
+  <li><a href="#requirements">Design Requirements</a></li>
+  <li><a href="#solution">Solution</a></li>
+</ol></nav>
+<div class="case-body">
+
+<section id="process"><h2>Design Process</h2>
+  <p class="lead">Amazon and Reading Partners brought students together around falling literacy, and the parents who want to help their kids read. Our team had seven people and three hours.</p>
+  <ol class="steps">
+    <li><h3>Review</h3><p>Read existing research on kids, parents and reading.</p></li>
+    <li><h3>Group</h3><p>Sorted what we learned on sticky notes.</p></li>
+    <li><h3>Map</h3><p>Drew a parent’s journey in five stages.</p></li>
+    <li><h3>Ideate</h3><p>Came up with 64 ideas using Crazy 8s, plus sketches and storyboards.</p></li>
+    <li><h3>Plan</h3><p>Wrote the whole solution out by hand, step by step.</p></li>
+    <li><h3>Prototype</h3><p>Made a web prototype and a card game you can hold.</p></li>
+  </ol>
+</section>
+
+<section id="question"><h2>Design Question</h2>
+  <p class="lead">Many parents want to support their child’s reading. They can’t always tell where their child stands, or how to keep them motivated.</p>
+  <blockquote class="cs-callout"><p>How might we help parents become <mark>empowering reading buddies</mark>?</p></blockquote>
+  <h3 class="sub">The problem statement we wrote</h3>
+  <p>We wrote it from a parent’s point of view:</p>
+  <p>“As a parent, I am trying to support my child’s reading goals but they struggle with being self-driven because there is a lack of incentive for the child and clarity of where they’re at for the parents, which makes me feel overwhelmed.”</p>
+</section>
+
+<section id="research"><h2>Research and Affinity Diagramming</h2>
+  <p class="lead">Three hours left no time for a survey or new interviews, so we worked from research that already existed.</p>
+  <div class="pair">
+    <div><h3>Affinity diagram</h3><p>We put what we read on sticky notes and grouped them to see what kept coming up.</p></div>
+    <div><h3>Journey map</h3><p>We mapped a parent’s journey in five stages. It kept our ideas tied to real family life, and not to a single screen.</p></div>
+  </div>
+  <h3 class="sub">What we carried forward</h3>
+  <ul class="versions">
+    <li><b>Motivation</b><p>Some kids don’t feel like reading on their own.</p></li>
+    <li><b>Clarity</b><p>Parents can’t always see where their child stands.</p></li>
+    <li><b>Access</b><p>Not every family has new technology or money for subscriptions.</p></li>
+    <li><b>Closeness</b><p>Parents want to help without turning into the teacher.</p></li>
+  </ul>
+</section>
+
+<section id="ideation"><h2>Ideation</h2>
+  <p class="lead">Crazy 8s gave us 64 ideas. We brought them down to two that work together.</p>
+  <div class="pair">
+    <div><h3>Lantern Library</h3><p>A free program run through the school library. It helps a family find the right book.</p></div>
+    <div><h3>FLEX</h3><p>A card game that works with any book. It gives the family something to do once the book is open.</p></div>
+  </div>
+  <h3 class="sub">Our plan for Lantern Library</h3>
+  <ol class="reqs">
+    <li><p>Get to know the child</p><span>The child picks interests, and a parent adds a reading score.</span></li>
+    <li><p>Suggest three books</p><span>Each one should interest and challenge the child.</span></li>
+    <li><p>Pick one up at school</p><span>The book comes from the school library, so it’s free.</span></li>
+    <li><p>Show who else is reading it</p><span>Kids see the names of others with the same book.</span></li>
+    <li><p>Give parents a packet</p><span>Prompts, conversation starters and activities they can print.</span></li>
+    <li><p>Bring it back to the library</p><span>The child makes a drawing to hang there.</span></li>
+  </ol>
+</section>
+
+<section id="prototype"><h2>Prototype</h2>
+  <p class="lead">We made both halves: a website a family can click through, and a card game for the table.</p>
+  <h3 class="sub">Lantern Library</h3>
+  <p>A parent and child sit down together for about five minutes. A firefly named Glow asks the questions and can read them out loud.</p>
+  <figure class="sub"><img src="images/picks.jpg" width="1500" height="937" loading="lazy" alt="Lantern Library screen reading Maya, I found 3 books just for you, with three illustrated books and the middle one chosen"><figcaption>Three books, each with a reason. The child makes the final choice.</figcaption></figure>
+  <ul class="screens">
+    <li><img class="phone" src="images/interests.jpg" width="600" height="1200" loading="lazy" alt="Phone screen asking What do you love to read about, with picture tiles for animals, dinosaurs, space and more"><h3>Pick what you love</h3><p>Big pictures, so kids who can’t read yet can answer too.</p></li>
+    <li><img class="phone" src="images/books.jpg" width="600" height="1200" loading="lazy" alt="Phone screen asking Have you read any of these, with illustrated book covers and hearts on two of them"><h3>Heart the good ones</h3><p>Books they already liked help shape the picks.</p></li>
+    <li><img class="phone" src="images/score.jpg" width="600" height="1200" loading="lazy" alt="Phone screen for grown-ups showing a sample school reading report and the score 640L"><h3>Add a reading score</h3><p>The parent adds a school report and checks the number.</p></li>
+    <li><img class="phone" src="images/packet.jpg" width="600" height="1200" loading="lazy" alt="Phone screen titled Parent packet with a download button, a reading plan, discussion questions and activities"><h3>Get a parent packet</h3><p>A reading plan, questions to ask and activities, ready to print.</p></li>
+    <li><img class="phone" src="images/chat.jpg" width="600" height="1200" loading="lazy" alt="Phone screen with a book chat where a school librarian and a parent have posted messages"><h3>Talk to other parents</h3><p>Families with the same book swap tips, and the librarian joins in.</p></li>
+    <li><img class="phone" src="images/progress.jpg" width="600" height="1200" loading="lazy" alt="Phone screen showing a child’s reading level over time as a line chart"><h3>See them grow</h3><p>Reading level over time, and every book they finish.</p></li>
+  </ul>
+  <p class="soft">The family, school, scores and messages are made up for the prototype. The covers were drawn for it too, and aren’t the publishers’ art.</p>
+  <p class="btns"><a class="btn" href="https://tiny-moxie-74cfd8.netlify.app/#/">Try Lantern Library</a></p>
+  <h3 class="sub">FLEX</h3>
+  <p>FLEX is a reading comprehension game played with real cards and a hand-drawn rule book. There’s no screen, so any family can play. It has four parts:</p>
+  <ul class="versions">
+    <li><b>Charades</b><p>Act out a character, the ending, a scary moment or the problem in the story.</p></li>
+    <li><b>Vocabulary</b><p>Guess a new word and use it, with erasable markers.</p></li>
+    <li><b>Pictionary</b><p>Draw where the story takes place.</p></li>
+    <li><b>Heart</b><p>Share what you learned from the hero, or your favorite character and why.</p></li>
+  </ul>
+  <p>There’s also a sticker card for collecting mini stickers.</p>
+</section>
+
+<section id="requirements"><h2>Design Requirements</h2>
+  <p class="lead">Our research told us what the solution had to do. Here is where each need shows up.</p>
+  <ol class="reqs">
+    <li><p>Free</p><span>Books come from the school library. There’s no subscription.</span></li>
+    <li><p>Works offline</p><span>The packet prints out, and FLEX is only cards.</span></li>
+    <li><p>Led by the child</p><span>Kids say what they love and choose their own book.</span></li>
+    <li><p>Clear for parents</p><span>A reading score and a progress page show where the child stands.</span></li>
+    <li><p>Feels like play</p><span>Questions and games let a parent join in without teaching a lesson.</span></li>
+  </ol>
+</section>
+
+<section id="solution"><h2>Solution</h2>
+  <p class="lead"><strong>Lantern Library</strong> finds the book. <strong>FLEX</strong> turns it into time together.</p>
+  <h3 class="sub">Where it stands</h3>
+  <p>Both are first versions, and neither has been tested with families yet. Two parts of our plan aren’t in the prototype: showing kids who else is reading their book, and the drawing that hangs in the library.</p>
+  <p>The next step would be to sit with a few parents and kids while they choose a book and play a round of FLEX.</p>
+  <p>Try it yourself at <a href="https://tiny-moxie-74cfd8.netlify.app/#/">Lantern Library</a>.</p>
+</section>
+
+</div>
+</div>
+
 <section class="wrap cs-block" aria-labelledby="more"><h2 id="more">More work</h2><div class="next"><a href="../ballot-ready-wa/index.html"><h3>Voters’ Pamphlet Redesign</h3><span>Only what’s on your ballot</span></a><a href="../drumheller-wishes/index.html"><h3>Toss a Wish</h3><span>An AR coin toss at Drumheller Fountain</span></a><a href="../too-good-to-go/index.html"><h3>Too Good To Go</h3><span>Three HCI theories, one dinner</span></a></div></section>
 </main>
 <footer class="foot" id="contact">
@@ -45,6 +156,7 @@
     </ul>
   </div>
 </footer>
+<script src="../../assets/case.js?v=1" defer></script>
 
 </body>
 </html>
