@@ -1,132 +1,50 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Lantern Library and FLEX | Surabhi Rajbhandari</title>
-    <link rel="icon" href="../../images/lotus-flower.png" type="image/png">
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Montserrat:wght@300;400&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../case-study.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lantern Library and FLEX | Surabhi Rajbhandari</title>
+<meta name="description" content="Case study: a school-library book matching tool and an offline card game that help parents read with their kids.">
+<meta property="og:title" content="Lantern Library and FLEX | Surabhi Rajbhandari">
+<meta property="og:description" content="Case study: a school-library book matching tool and an offline card game that help parents read with their kids.">
+<meta property="og:image" content="https://surabhirajbhandari.github.io/assets/preview.jpg">
+<meta property="og:url" content="https://surabhirajbhandari.github.io/projects/lantern-library/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../images/lotus-flower.png" type="image/png">
+<link rel="preload" href="../../assets/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css">
 </head>
 <body>
-<main class="cs-page">
-    <p class="cs-back"><a href="../../index.html#projects">← Back to portfolio</a></p>
-
-    <header>
-        <div class="cs-hero-media">
-            <img src="images/hero-landing.jpg" alt="Lantern Library landing page with the line Find the book your kid can't put down and illustrated book covers">
-        </div>
-        <p class="cs-kicker">Conflux · Amazon × Reading Partners</p>
-        <h1 class="cs-h1">Lantern Library and FLEX</h1>
-        <p class="cs-tagline">Find the book your kid can't put down.</p>
-    </header>
-
-    <section class="cs-tldr">
-        <p class="cs-section-label">TL;DR</p>
-        <p>At Conflux, a short design event with Amazon and Reading Partners, our team worked on family literacy: how to help parents become empowering reading buddies, under the real constraint that not every family has new technology or money for subscriptions. In a three-hour sprint we reviewed research, generated 64 ideas with Crazy 8s, and built two companion pieces: Lantern Library, a free school-library web prototype that suggests three well-matched books, and FLEX, a physical comprehension card game that can work offline.</p>
-        <p>I am named on the team and appear in a team photo with the FLEX poster and the prototype. This page describes the team's work.</p>
-    </section>
-
-    <dl class="cs-meta">
-        <div>
-            <dt>Timeline</dt>
-            <dd>Conflux design event, Seattle; year not confirmed in the sources (likely 2026)</dd>
-        </div>
-        <div>
-            <dt>Team</dt>
-            <dd>Ke Sun, Jolie Chavoya, Hana Kang, Bianca Dizdar, Surabhi Rajbhandari, Jennifer Nguyen, and Tiffany Shi (seven names). A project write-up also describes “6 students and 2 Amazon employees.” How those counts map onto the named list is not confirmed.</dd>
-        </div>
-        <div>
-            <dt>Methods</dt>
-            <dd>Research review, problem framing, sticky-note affinity mapping, Crazy 8s, storyboards, a five-stage parent journey map, a handwritten solution flow, web prototype, physical card game</dd>
-        </div>
-        <div>
-            <dt>Tools</dt>
-            <dd>Live web prototype (Netlify); FLEX cards and a hand-drawn rule book</dd>
-        </div>
-    </dl>
-
-    <section class="cs-block">
-        <p class="cs-section-label">Background</p>
-        <h2 class="cs-h2">A three-hour sprint on family literacy</h2>
-        <p>Amazon partnered with Reading Partners and students to look at declining literacy and at parents who want to help their children read. The event was a three-hour design sprint, not a quarter-long studio, which is why the research is a review plus on-the-spot synthesis rather than a new interview study.</p>
-    </section>
-
-    <section class="cs-block">
-        <p class="cs-section-label">Problem</p>
-        <h2 class="cs-h2">Parents want to help, without becoming the teacher</h2>
-        <p>The problem statement the team wrote was: “As a parent, I am trying to support my child's reading goals but they struggle with being self-driven because there is a lack of incentive for the child and clarity of where they're at for the parents, which makes me feel overwhelmed.”</p>
-        <p>Constraints named in the source material: not every family has new tech or money for subscriptions; some kids are unmotivated; and the parent–child relationship should be protected — parents want to help without taking on the role of teacher.</p>
-    </section>
-
-    <section class="cs-block">
-        <p class="cs-section-label">Research</p>
-        <h2 class="cs-h2">What we could learn inside the room</h2>
-        <p>We reviewed existing research at the start of the event and used sticky-note affinity mapping to hold onto it. There is no documented participant sample or independent survey from this sprint, so this page does not invent one. What the team carried forward were the constraints above and a parent journey map with five stages, used to keep the later ideas attached to a real sequence of family life rather than to a single screen.</p>
-    </section>
-
-    <section class="cs-block">
-        <p class="cs-section-label">Process</p>
-        <h2 class="cs-h2">Sixty-four ideas, then one program and one game</h2>
-        <ol class="cs-steps">
-            <li class="cs-step">
-                <span class="cs-step-num">01</span>
-                <h3>Generate widely, then write the flow</h3>
-                <p>Crazy 8s produced 64 solutions, alongside sketches and storyboards. A handwritten solution flow described onboarding, book suggestions, parent prompts, and a library-based drawing activity.</p>
-            </li>
-            <li class="cs-step">
-                <span class="cs-step-num">02</span>
-                <h3>Design a free program that can survive without a new gadget</h3>
-                <p>Lantern Library is framed as a free program run through the school library. After onboarding — the child picks interests, a parent uploads a reading score, and they are matched by area or county — the system suggests three books meant to interest and challenge the child, picked up at the school library. The child can see names of kids reading the same book. Parents get a downloadable package: prompts, conversation starters, comprehension activities, a chat with parents whose children are on the same book, and book-by-book progress tracking. A drawing activity is meant to be hung in the library. Printable materials are part of the design so the system can work offline.</p>
-            </li>
-            <li class="cs-step">
-                <span class="cs-step-num">03</span>
-                <h3>Give the family something to do with the book in their hands</h3>
-                <p>FLEX is a comprehension card game with a hand-drawn rule book. Its sections are Charades (act out a character, an ending, a scary moment, or the problem), Vocabulary (guess and use a new word, with erasable markers), Pictionary (draw the setting), and Heart (what you learned from the protagonist; a favorite character and why). There is also a sticker card for collecting mini stickers.</p>
-            </li>
-        </ol>
-    </section>
-
-    <section class="cs-block">
-        <p class="cs-section-label">Final Product</p>
-        <h2 class="cs-h2">A live prototype and a game you can put on a table</h2>
-        <p>The Lantern Library prototype is live. The landing line is “Find the book your kid can't put down,” with a short explanation of the five-minute couch flow and a “How it works” sequence. FLEX lives as physical cards and a rule book, documented in event photos.</p>
-        <figure class="cs-figure">
-            <img src="images/hero-card.jpg" alt="Tighter view of the Lantern Library landing page and illustrated book covers">
-            <figcaption>The live landing page, the same screen used on the homepage card.</figcaption>
-        </figure>
-        <p><a class="cs-btn" href="https://tiny-moxie-74cfd8.netlify.app/#/" target="_blank" rel="noopener noreferrer">Open the Lantern Library prototype</a></p>
-    </section>
-
-    <section class="cs-block">
-        <p class="cs-section-label">Impact</p>
-        <h2 class="cs-h2">Two artifacts from one sprint</h2>
-        <p>The outcome of the event is the paired system: a digital prototype for matching and supporting families, and an offline game that protects the parent–child relationship by making reading time feel like play. There is no published usage metric in the sources we have.</p>
-    </section>
-
-    <section class="cs-block">
-        <p class="cs-section-label">Up next</p>
-        <div class="cs-upnext">
-            <a class="cs-next" href="../ballot-ready-wa/">
-                <img src="../ballot-ready-wa/images/hero-card.jpg" alt="">
-                <span class="cs-next-kicker">Next project</span>
-                <span class="cs-next-title">Voters' Pamphlet Redesign</span>
-                <span class="cs-next-meta">Ballot Ready WA · University of Washington</span>
-            </a>
-            <a class="cs-next" href="../drumheller-wishes/">
-                <img src="../drumheller-wishes/images/hero-card.jpg" alt="">
-                <span class="cs-next-kicker">Also</span>
-                <span class="cs-next-title">Toss a Wish</span>
-                <span class="cs-next-meta">HCDE 518 · Autumn 2026</span>
-            </a>
-            <a class="cs-next" href="../too-good-to-go/">
-                <img src="../too-good-to-go/images/card-cover.jpg" alt="">
-                <span class="cs-next-kicker">Also</span>
-                <span class="cs-next-title">Too Good To Go: Beyond the Interface</span>
-                <span class="cs-next-meta">HCDE 501 · Autumn 2026</span>
-            </a>
-        </div>
-    </section>
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap">
+  <nav class="bar" aria-label="Main">
+    <a class="me" href="../../index.html">Surabhi Rajbhandari</a>
+    <ul>
+      <li><a href="../../index.html#projects">Projects</a></li>
+      <li><a href="../../index.html#about">About</a></li>
+      <li><a href="../../images/SurabhiR_Resume.pdf">Resume</a></li>
+    </ul>
+  </nav>
+</header>
+<main id="main">
+<div class="wrap"><header class="cs-head"><h1>Lantern Library and FLEX</h1><p class="cs-tagline">Find the book your kid can’t put down.</p><dl class="cs-meta"><div><dt>My role</dt><dd>Team member. This page describes our shared work.</dd></div><div><dt>Team</dt><dd>Ke Sun, Jolie Chavoya, Hana Kang, Bianca Dizdar, Surabhi Rajbhandari, Jennifer Nguyen and Tiffany Shi</dd></div><div><dt>Timeline</dt><dd>Three-hour sprint at Conflux, with Amazon and Reading Partners</dd></div><div><dt>Methods</dt><dd>Research review, affinity mapping, Crazy 8s, journey map, web prototype, card game</dd></div></dl></header><div class="cs-cover free navy"><img class="" src="images/hero-landing.jpg" width="1400" height="875" alt="Lantern Library landing page with illustrated book covers"></div></div>
+<section class="wrap cs-block"><div class="cs-col"><h2>Parents want to help without becoming the teacher</h2><p>Many parents want to support their child’s reading, but can’t tell where their child stands or how to keep them motivated. Not every family has new technology or money for subscriptions, either.</p><div class="cs-callout"><p>How might we help parents become empowering reading buddies?</p></div></div></section>
+<section class="wrap cs-block"><div class="cs-col"><h2>64 ideas in three hours</h2><p>With no time for new interviews, we worked from existing research. We grouped what we learned on sticky notes and mapped a parent’s journey in five stages. Crazy 8s gave us 64 ideas, which became two pieces that work together.</p><ol class="cs-steps"><li class="cs-step"><h3>Lantern Library: the right book</h3><p>Kids pick their interests and a parent adds a reading score. The tool suggests three books to pick up at the school library, and shows who else is reading them. Parents get conversation starters and activities they can print.</p></li><li class="cs-step"><h3>FLEX: something to do with it</h3><p>A card game about any book, played at the table with no screen. Kids act out a scene, draw the setting, guess new words and talk about what they learned from the hero.</p></li></ol></div></section>
+<section class="wrap cs-block"><div class="cs-col"><h2>What came out of it</h2><p>We finished with a live web prototype and a physical card game with a hand-drawn rule book. Neither has been tested with families yet.</p><p class="btns"><a class="btn" href="https://tiny-moxie-74cfd8.netlify.app/#/">Try Lantern Library</a></p></div></section>
+<section class="wrap cs-block" aria-labelledby="more"><h2 id="more">More work</h2><div class="next"><a href="../ballot-ready-wa/index.html"><h3>Voters’ Pamphlet Redesign</h3><span>Only what’s on your ballot</span></a><a href="../drumheller-wishes/index.html"><h3>Toss a Wish</h3><span>An AR coin toss at Drumheller Fountain</span></a><a href="../too-good-to-go/index.html"><h3>Too Good To Go</h3><span>Three HCI theories, one dinner</span></a></div></section>
 </main>
+<footer class="foot" id="contact">
+  <div class="wrap">
+    <h2>Looking for a Summer 2027 product design, UX or PM intern?</h2>
+    <a class="mail" href="mailto:surabhirajbhandari567@gmail.com">surabhirajbhandari567@gmail.com</a>
+    <ul>
+      <li><a href="https://www.linkedin.com/in/surabhi-rajbhandari">LinkedIn</a></li>
+      <li><a href="https://github.com/surabhirajbhandari">GitHub</a></li>
+      <li><a href="../../images/SurabhiR_Resume.pdf">Resume (PDF)</a></li>
+    </ul>
+  </div>
+</footer>
+
 </body>
 </html>
