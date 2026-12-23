@@ -300,8 +300,8 @@
 <dialog class="brief" id="brief-ayurai" aria-labelledby="ayurai-t"><div class="brief-top"><p class="mono">Machine learning project</p><button type="button" class="shut">Close</button></div>
   <div class="brief-in" tabindex="0"><h2 id="ayurai-t">AyurAI</h2>
   <img src="assets/eng-ayurai.jpg" width="1280" height="720" loading="lazy" alt="Diagram of the AyurAI neural network: 25 traits go through layers of 128 and 64 units and come out as one of three body types, Vata, Pitta or Kapha">
-  <dl><div><dt>Made for</dt><dd>A machine learning project on Ayurvedic practices</dd></div><div><dt>Data</dt><dd>5,000 rows, each with 25 traits and one of three body types</dd></div></dl>
-  <p>Ayurveda, a traditional Indian system of medicine, describes three body types, or doshas: Vata, Pitta and Kapha. AyurAI learns to tell them apart from everyday traits such as skin, hair, sleep and mood. It is not medical advice.</p>
+  <dl><div><dt>Made for</dt><dd>A machine learning project on Ayurvedic practices</dd></div><div><dt>Result</dt><dd>Predicts the right type for 89.3% of 1,000 test rows, though it finds Vata only half the time</dd></div></dl>
+  <p>Ayurveda, a traditional Indian system of medicine, describes three body types, or doshas: Vata, Pitta and Kapha. AyurAI learned to tell them apart from 5,000 rows of data, each with 25 everyday traits such as skin, hair, sleep and mood. It is not medical advice.</p>
   <h3>What I did</h3><ul><li>Cleaned the data and encoded the traits and body types so a model could learn from them.</li><li>Built a neural network in TensorFlow with two hidden layers, using dropout to limit overfitting.</li><li>Kept 20% of the data aside for testing, and checked the results with a confusion matrix and a classification report.</li><li>Made a quiz app in Streamlit with 25 questions, a predicted body type, and food and wellness tips.</li></ul>
   <h3>Tools</h3><p class="mono">Python, TensorFlow, Keras, scikit-learn, pandas, Streamlit, Seaborn, Matplotlib</p>
   <div class="acts"><a href="https://github.com/surabhirajbhandari/AyuAI">View code on GitHub</a></div></div></dialog>
