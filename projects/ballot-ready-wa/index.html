@@ -1,134 +1,158 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Voters' Pamphlet Redesign | Surabhi Rajbhandari</title>
-    <link rel="icon" href="../../images/lotus-flower.png" type="image/png">
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Montserrat:wght@300;400&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../case-study.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voters’ Pamphlet Redesign | Surabhi Rajbhandari</title>
+<meta name="description" content="Case study: a mobile guide that turns Washington’s voters’ pamphlet into one short, plain-English ballot.">
+<meta property="og:title" content="Voters’ Pamphlet Redesign | Surabhi Rajbhandari">
+<meta property="og:description" content="Case study: a mobile guide that turns Washington’s voters’ pamphlet into one short, plain-English ballot.">
+<meta property="og:image" content="https://surabhirajbhandari.github.io/assets/preview.jpg">
+<meta property="og:url" content="https://surabhirajbhandari.github.io/projects/ballot-ready-wa/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../images/lotus-flower.png" type="image/png">
+<link rel="preload" href="../../assets/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/case.css?v=5">
 </head>
 <body>
-<main class="cs-page">
-    <p class="cs-back"><a href="../../index.html#projects">← Back to portfolio</a></p>
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap">
+  <nav class="bar" aria-label="Main">
+    <a class="me" href="../../index.html">Surabhi Rajbhandari</a>
+    <ul>
+      <li><a href="../../index.html#projects">Projects</a></li>
+      <li><a href="../../index.html#about">About</a></li>
+      <li><a href="../../images/SurabhiR_Resume.pdf">Resume</a></li>
+    </ul>
+  </nav>
+</header>
+<main id="main">
+<div class="wrap"><header class="cs-head"><h1>Voters’ Pamphlet Redesign</h1><p class="cs-tagline">See only what’s on your ballot.</p><dl class="cs-meta case-meta"><div><dt>Timeline</dt><dd>October 30, 2026, Design Jam for Civics at University of Washington</dd></div><div><dt>Methods</dt><dd>Expert panel, peer interviews, How Might We notes, affinity diagramming, guiding values, prototyping</dd></div></dl><p class="btns"><a class="btn" href="https://surabhirajbhandari.github.io/ballot-ready-wa/">Try the live site</a></p></header><div class="cs-cover free leaf"><img class="phone" src="images/hero-landing.jpg" width="860" height="1864" alt="Ballot Ready WA screen with a map of Washington and a zip code field"></div></div>
 
-    <header>
-        <div class="cs-hero-media">
-            <img src="images/hero-landing.jpg" alt="Ballot Ready WA landing screen with a map of Washington and a zip code field">
-        </div>
-        <p class="cs-kicker">University of Washington</p>
-        <h1 class="cs-h1">Voters' Pamphlet Redesign</h1>
-        <p class="cs-tagline">See only what's on your ballot.</p>
-    </header>
+<div class="wrap case">
+<nav class="case-nav" aria-label="On this page"><ol>
+  <li><a href="#process">Design Process</a></li>
+  <li><a href="#question">Design Question</a></li>
+  <li><a href="#research">Qualitative Research</a></li>
+  <li><a href="#affinity">Affinity Diagramming</a></li>
+  <li><a href="#prototype">Prototype</a></li>
+  <li><a href="#requirements">Design Requirements</a></li>
+  <li><a href="#solution">Solution</a></li>
+</ol></nav>
+<div class="case-body">
 
-    <section class="cs-tldr">
-        <p class="cs-section-label">TL;DR</p>
-        <p>The official Washington voters' pamphlet can feel like “just a giant book”: hard to visualize, hard to navigate, not personal enough, and little changed over time, with candidate information that overwhelms first-time and young voters. Our team of five asked how to make that guide more digestible, and designed two artifacts: a redesigned digital pamphlet cover with a QR code, and Ballot Ready WA, a clickable mobile mockup that builds a ballot from a zip code and explains items in plain English.</p>
-        <p>This page describes the team's work and the prototype in front of us.</p>
-    </section>
+<section id="process"><h2>Design Process</h2>
+  <p class="lead">This was a one-day design jam. 42 UW students worked in eight teams on one topic: how to help more young people vote. Our team had five people.</p>
+  <ol class="steps">
+    <li><h3>Listen</h3><p>Started with a panel on polarization and what gets in the way of young voters.</p></li>
+    <li><h3>Interview</h3><p>Interviewed students from other fields, then formed mixed teams.</p></li>
+    <li><h3>Ideate</h3><p>Wrote 15 “How might we” notes and looked for what they shared.</p></li>
+    <li><h3>Define</h3><p>Chose the state voters’ pamphlet and wrote one design question.</p></li>
+    <li><h3>Prototype</h3><p>Made a new pamphlet cover and the phone guide it opens.</p></li>
+    <li><h3>Share</h3><p>Showed our poster and prototype to the other teams.</p></li>
+  </ol>
+  <figure class="sub"><img src="images/table.webp" width="1500" height="1125" loading="lazy" alt="Our poster on an easel beside a table with two laptops, one showing the pamphlet covers and one showing the phone guide"><figcaption>Our table at the end of the day</figcaption></figure>
+  <p>The Department of Human Centered Design and Engineering hosted the day with UW’s Civic Health Initiative. <a href="https://www.hcde.washington.edu/news/article/2026-12-07/uw-students-use-human-centered-design-reimagine-youth-voting">Read the UW story about the event</a>.</p>
+</section>
 
-    <dl class="cs-meta">
-        <div>
-            <dt>Timeline</dt>
-            <dd>University of Washington; likely 2026. Course or event name not confirmed.</dd>
-        </div>
-        <div>
-            <dt>Team</dt>
-            <dd>Five people; names are not in the materials reviewed</dd>
-        </div>
-        <div>
-            <dt>Methods</dt>
-            <dd>How-Might-We ideation, guiding values, clickable mobile mockup</dd>
-        </div>
-        <div>
-            <dt>Tools</dt>
-            <dd>Mobile web prototype (“Ballot Ready WA”); redesigned pamphlet cover with QR code</dd>
-        </div>
-    </dl>
+<section id="question"><h2>Design Question</h2>
+  <p class="lead">Washington’s voters’ pamphlet explains what’s on the ballot. It’s meant to help, but it can be a lot to take in when you’re new to voting.</p>
+  <blockquote class="cs-callout"><p>How do we transform the Washington state voters’ pamphlet to be <mark>more digestible</mark> for <mark>young voters</mark>?</p></blockquote>
+  <h3 class="sub">What we saw as the problem today</h3>
+  <ol class="reqs">
+    <li><p>Just a giant book</p></li>
+    <li><p>Hard to visualize</p></li>
+    <li><p>Hard to navigate</p></li>
+    <li><p>Not personalized enough</p></li>
+    <li><p>Candidate information feels overwhelming</p></li>
+    <li><p>The same format for a long time</p></li>
+  </ol>
+</section>
 
-    <section class="cs-block">
-        <p class="cs-section-label">Background</p>
-        <h2 class="cs-h2">A pamphlet that hasn't caught up with first-time voters</h2>
-        <p>Washington's voters' pamphlet is the civic document that is supposed to explain what is on a ballot. For young voters, the team's framing was that it still behaves like a long book: dense, general, and slow to change. This project sat in that civic-design gap — not replacing VoteWA, but rethinking how the guide could meet someone who is new to a ballot.</p>
-    </section>
+<section id="research"><h2>Qualitative Research</h2>
+  <p class="lead">We had one day, so we learned by listening. There was no time for a survey.</p>
+  <div class="pair">
+    <div><h3>Expert panel</h3><p>An author who advises Braver Angels and a speaker from the Washington Bus Education Fund talked about polarization and the barriers young voters face.</p></div>
+    <div><h3>Peer interviews</h3><p>Students interviewed people from other fields. The room included design, public policy, information science, psychology and philosophy.</p></div>
+  </div>
+  <h3 class="sub">Barriers that came up during the day</h3>
+  <ul class="versions">
+    <li><b>Trust</b><p>It’s hard to find information you can rely on.</p></li>
+    <li><b>Distance</b><p>Political decisions feel far away from everyday life.</p></li>
+    <li><b>Learning</b><p>There are few chances to learn how voting and government work.</p></li>
+    <li><b>Impact</b><p>People aren’t sure that one vote matters.</p></li>
+  </ul>
+</section>
 
-    <section class="cs-block">
-        <p class="cs-section-label">Problem</p>
-        <h2 class="cs-h2">A giant book, when you only needed your page</h2>
-        <p>The problem wall, from the team's poster, named several failures at once: the pamphlet is hard to visualize, hard to navigate, not personalized enough, and overwhelming in its candidate information, and the format hasn't changed in a long time.</p>
-        <aside class="cs-callout">
-            <p>How do we transform the WA state voters' pamphlet guide to be more digestible for young voters?</p>
-        </aside>
-    </section>
+<section id="affinity"><h2>Affinity Diagramming</h2>
+  <p class="lead">We wrote “How might we” notes and put all 15 on one poster. Three values ran through them.</p>
+  <div class="two">
+    <figure><img src="images/notes.webp" width="490" height="895" loading="lazy" alt="Fifteen colorful sticky notes in two columns under the handwritten heading How it started"><figcaption>Our “How might we” notes</figcaption></figure>
+    <div>
+      <h3>Educate</h3><p>Make politics, issues and policies easier for young voters to understand, and simplify the jargon.</p>
+      <h3>Feeling</h3><p>Take away the shame or embarrassment of being new or uninformed.</p>
+      <h3>Impact, motivation and action</h3><p>Help young voters feel that their vote makes a difference, even if politics doesn’t interest them.</p>
+      <h3>What guided us</h3><p>From there we kept two words in mind. <mark>Digestible</mark> means easy to understand. <mark>Palatable</mark> means nice to read and look at. We wanted both.</p>
+    </div>
+  </div>
+</section>
 
-    <section class="cs-block">
-        <p class="cs-section-label">Research</p>
-        <h2 class="cs-h2">Values first, in the room we were in</h2>
-        <p>Documented process is a wall of How-Might-We notes — on accessibility, engaging young voters, simplifying jargon, and visualizing impact — plus a values conversation. Overarching values were Educate, Feeling, and Impact / Motivation / Action. The main guiding tension was digestible versus palatable, with a direction of travel toward “The Youth's Voting Pamphlet.” No interview sample or survey n is documented, so this page does not invent one.</p>
-    </section>
+<section id="prototype"><h2>Prototype</h2>
+  <p class="lead">The idea has two parts: a cover people already recognize, and a phone guide behind it.</p>
+  <h3 class="sub">The cover</h3>
+  <p>We kept the look of the state’s pamphlet and put a QR code where the seal was.</p>
+  <figure><img src="images/covers.webp" width="840" height="410" loading="lazy" alt="Two laptops. The first shows the original pamphlet cover beside our version with a QR code. The second shows the phone guide."><figcaption>The original cover, our version with the QR code, and the guide it opens</figcaption></figure>
+  <h3 class="sub">The guide: Ballot Ready WA</h3>
+  <ul class="screens">
+    <li><img class="phone" src="images/found.webp" width="600" height="1261" loading="lazy" alt="Phone screen with a pin on Seattle and a card reading Found your area, Seattle area, King County"><h3>Type a zip code</h3><p>The map zooms in and finds your districts.</p></li>
+    <li><img class="phone" src="images/ballot.webp" width="600" height="1261" loading="lazy" alt="Phone screen titled Seattle area, King County, with election dates and two sample candidates for one race"><h3>See your ballot</h3><p>Only the races and measures for your area, with the dates that matter.</p></li>
+    <li><img class="phone" src="images/measures.webp" width="600" height="1261" loading="lazy" alt="Phone screen with two sample measures, each with a Yes means box and a No means box"><h3>Know what a vote means</h3><p>Every measure says what yes means and what no means.</p></li>
+    <li><img class="phone" src="images/glossary.webp" width="600" height="1261" loading="lazy" alt="Phone screen with a panel explaining the word levy in plain English"><h3>Tap a word</h3><p>Words like “levy” open a short, plain-English meaning.</p></li>
+    <li><img class="phone" src="images/candidate.webp" width="600" height="1261" loading="lazy" alt="Phone screen for a made-up candidate with past experience and endorsements"><h3>Meet a candidate</h3><p>Past experience, and who is backing them.</p></li>
+    <li><img class="phone" src="images/news.webp" width="600" height="1261" loading="lazy" alt="Phone screen listing six sample headlines about the made-up candidate"><h3>Read around</h3><p>Headlines from different outlets, so you can decide for yourself.</p></li>
+  </ul>
+  <p class="soft">Every name, district, measure and headline is made up for the prototype. It says so on the screen and points people to VoteWA for their real ballot.</p>
+  <p class="btns"><a class="btn" href="https://surabhirajbhandari.github.io/ballot-ready-wa/">Try Ballot Ready WA</a></p>
+</section>
 
-    <section class="cs-block">
-        <p class="cs-section-label">Process</p>
-        <h2 class="cs-h2">Start with a zip code, not with the whole book</h2>
-        <ol class="cs-steps">
-            <li class="cs-step">
-                <span class="cs-step-num">01</span>
-                <h3>Personalize by district, not by more explanation</h3>
-                <p>The prototype asks for a zip code, finds the districts that zip belongs to, and shows only what is on that ballot. Everything else is left out on purpose.</p>
-            </li>
-            <li class="cs-step">
-                <span class="cs-step-num">02</span>
-                <h3>Explain it in plain English, and be honest about the data</h3>
-                <p>Items are explained “in plain English.” A mockup banner states that the names, districts, and measures are sample data only, and points to VoteWA for a real ballot.</p>
-            </li>
-            <li class="cs-step">
-                <span class="cs-step-num">03</span>
-                <h3>Keep the zip on the phone</h3>
-                <p>The privacy framing is that the zip is used only to look up districts and does not leave the phone.</p>
-            </li>
-        </ol>
-    </section>
+<section id="requirements"><h2>Design Requirements</h2>
+  <p class="lead">We wrote five words on our poster for what a youth voting pamphlet should be. Here is where each one shows up.</p>
+  <ol class="reqs">
+    <li><p>Interactive</p><span>You type, tap and explore. The QR code on the cover is the way in.</span></li>
+    <li><p>Digestible</p><span>One ballot at a time, plain words, and 19 voting terms you can tap to understand.</span></li>
+    <li><p>Visual</p><span>A map finds your area, and cards replace dense pages.</span></li>
+    <li><p>Palatable</p><span>Big headings, clear spacing and friendly colors make it nicer to read.</span></li>
+    <li><p>Personalized</p><span>Your zip code decides what you see. Everything else is left out.</span></li>
+  </ol>
+</section>
 
-    <section class="cs-block">
-        <p class="cs-section-label">Final Product</p>
-        <h2 class="cs-h2">A cover you can scan, and a ballot you can actually finish</h2>
-        <p>The redesigned digital cover carries a QR code into the guide. Ballot Ready WA is the clickable mobile flow: a Washington map, a zip field with sample zips to try (including 98195, 99164, 98225, 99201, 98901, 98660), and a “Find my ballot” action that moves into a district-specific ballot view.</p>
-        <figure class="cs-figure">
-            <img src="images/hero-card.jpg" alt="Wide view of the Ballot Ready WA zip-code screen and the Washington map">
-            <figcaption>The zip-code landing, the same screen used on the homepage card.</figcaption>
-        </figure>
-        <p><a class="cs-btn" href="/ballot-ready/">Open Ballot Ready WA</a></p>
-    </section>
+<section id="solution"><h2>Solution</h2>
+  <p class="lead">We called it <strong>The Youth Voting Pamphlet</strong>. Scan the cover, type a zip code, and a giant book becomes one short ballot in plain English.</p>
+  <figure class="sub"><img src="images/team.webp" width="1400" height="933" loading="lazy" alt="Five teammates smiling and pointing at two laptops that show the pamphlet covers and the phone guide"><figcaption>Our team with the finished prototype</figcaption></figure>
+  <h3 class="sub">Where it stands</h3>
+  <p>It’s a working prototype, and it hasn’t been tested with voters yet. The next step would be to watch first-time voters use it and see where they get stuck.</p>
+  <p>Try it yourself at <a href="https://surabhirajbhandari.github.io/ballot-ready-wa/">surabhirajbhandari.github.io/ballot-ready-wa</a>, or <a href="https://github.com/surabhirajbhandari/ballot-ready-wa">see the code on GitHub</a>.</p>
+</section>
 
-    <section class="cs-block">
-        <p class="cs-section-label">Impact</p>
-        <h2 class="cs-h2">A working mockup, with sample data clearly labeled</h2>
-        <p>The outcome is a concrete, tryable alternative to paging through a full pamphlet: one zip, one ballot, plain-language explanations, and an explicit boundary between the mockup and official election information. There is no usage metric in the sources.</p>
-    </section>
+</div>
+</div>
 
-    <section class="cs-block">
-        <p class="cs-section-label">Up next</p>
-        <div class="cs-upnext">
-            <a class="cs-next" href="../drumheller-wishes/">
-                <img src="../drumheller-wishes/images/hero-card.jpg" alt="">
-                <span class="cs-next-kicker">Next project</span>
-                <span class="cs-next-title">Toss a Wish</span>
-                <span class="cs-next-meta">HCDE 518 · Autumn 2026</span>
-            </a>
-            <a class="cs-next" href="../too-good-to-go/">
-                <img src="../too-good-to-go/images/card-cover.jpg" alt="">
-                <span class="cs-next-kicker">Also</span>
-                <span class="cs-next-title">Too Good To Go: Beyond the Interface</span>
-                <span class="cs-next-meta">HCDE 501 · Autumn 2026</span>
-            </a>
-            <a class="cs-next" href="../lantern-library/">
-                <img src="../lantern-library/images/hero-card.jpg" alt="">
-                <span class="cs-next-kicker">Also</span>
-                <span class="cs-next-title">Lantern Library and FLEX</span>
-                <span class="cs-next-meta">Conflux · Amazon × Reading Partners</span>
-            </a>
-        </div>
-    </section>
+<section class="wrap cs-block" aria-labelledby="more"><h2 id="more">More work</h2><div class="next"><a href="../drumheller-wishes/index.html"><h3>Toss a Wish</h3><span>An AR coin toss at Drumheller Fountain</span></a><a href="../too-good-to-go/index.html"><h3>Too Good To Go</h3><span>Three HCI theories, one dinner</span></a><a href="../lantern-library/index.html"><h3>Lantern Library and FLEX</h3><span>Helping parents read with their kids</span></a></div></section>
 </main>
+<footer class="foot" id="contact">
+  <div class="wrap">
+    <h2>Looking for a Summer 2027 product design, UX or PM intern?</h2>
+    <a class="mail" href="mailto:surabhirajbhandari567@gmail.com">surabhirajbhandari567@gmail.com</a>
+    <ul>
+      <li><a href="https://www.linkedin.com/in/surabhi-rajbhandari">LinkedIn</a></li>
+      <li><a href="https://github.com/surabhirajbhandari">GitHub</a></li>
+      <li><a href="../../images/SurabhiR_Resume.pdf">Resume (PDF)</a></li>
+    </ul>
+  </div>
+</footer>
+<script src="../../assets/case.js?v=1" defer></script>
+
 </body>
 </html>
