@@ -15,11 +15,12 @@
 <link rel="icon" href="images/lotus-flower.png" type="image/png">
 <link rel="preload" href="assets/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Delius&amp;family=Fondamento:ital@1&amp;family=Lora:wght@500&amp;family=Meow+Script&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Delius&amp;family=Fondamento:ital@1&amp;family=IBM+Plex+Mono&amp;family=Lora:wght@500&amp;family=Meow+Script&amp;display=swap">
 <link rel="stylesheet" href="assets/site.css">
-<link rel="stylesheet" href="assets/scrapbook.css?v=12">
-<link rel="stylesheet" href="assets/folders.css?v=6">
-<link rel="stylesheet" href="assets/pond.css?v=7">
+<link rel="stylesheet" href="assets/scrapbook.css?v=13">
+<link rel="stylesheet" href="assets/folders.css?v=7">
+<link rel="stylesheet" href="assets/pond.css?v=8">
+<link rel="stylesheet" href="assets/work.css?v=1">
 </head>
 <body class="home">
 <a class="skip" href="#main">Skip to content</a>
@@ -71,8 +72,6 @@
     <div class="rings" aria-hidden="true"></div>
   </div></div>
 
-  <div class="pond" aria-hidden="true"><canvas class="still"></canvas><canvas class="live"></canvas></div>
-
   <section class="garden" id="projects" aria-labelledby="work-h">
     <div class="perch one" aria-hidden="true"><canvas class="still"></canvas><canvas class="live"></canvas></div><div class="perch two" aria-hidden="true"><canvas class="still"></canvas><canvas class="live"></canvas></div>
     <svg class="vine" aria-hidden="true"></svg>
@@ -115,64 +114,98 @@
         <div class="go-links"><a href="projects/ballot-ready-wa/index.html" aria-label="Open the case study: Ballot Ready WA">Open the case study</a></div>
       </li>
       </ul></div></div>
-    <div class="file blue-stock" id="engineering" role="tabpanel" aria-labelledby="tab-engineering" tabindex="-1"><div class="sheet-in"><svg class="pressed a" viewBox="0 0 90 110" aria-hidden="true"><use href="#inksprig"/></svg>
-      <p class="jot">Machine learning, hardware and games, from the lab, class and hackathons.</p>
-      <ul class="entries">
-      <li class="entry card">
-        <div class="print"><img class="whole" src="assets/eng-ris.webp" width="640" height="368" loading="lazy" alt="Signal coverage maps before and after adding a smart reflective surface"></div>
-        <h3>AI-Based Reconfigurable Intelligent Surfaces for 6G</h3><p class="sub">Drexel Wireless Systems Lab, Sep 2024 – Apr 2026</p>
-        <p class="what">A reinforcement learning model that steers smart reflective surfaces to fill wireless dead zones. I built the pipelines behind 2M+ simulation data points across 1,000+ receiver locations.</p>
-        <p class="skills">Reinforcement learning &middot; Python &middot; Wireless InSite</p>
-        <div class="go-links"><a href="images/RIS%20Poster.pdf" aria-label="See the poster, PDF: AI-Based Reconfigurable Intelligent Surfaces for 6G">See the poster (PDF)</a><a href="https://github.com/surabhir63/RIS" aria-label="View the code: AI-Based Reconfigurable Intelligent Surfaces for 6G">View the code</a></div>
+    <div class="file blue-stock" id="engineering" role="tabpanel" aria-labelledby="tab-engineering" tabindex="-1"><div class="sheet-in tech">
+      <p class="mono lead">Machine learning, hardware and software, from the lab, class and hackathons.</p>
+      <ul class="specs">
+      <li class="spec">
+        <img class="whole" src="assets/eng-ris.webp" width="640" height="368" loading="lazy" alt="Signal coverage maps before and after adding a smart reflective surface">
+        <div class="spec-h"><h3>AI-Based RIS for 6G Networks</h3><p class="mono">Drexel Wireless Systems Lab, 2024–2026</p></div>
+        <p class="what">A reinforcement learning model that steers smart reflective surfaces to fill wireless dead zones, trained on 2M+ simulation data points.</p>
+        <p class="mono stack">Python &middot; PyTorch &middot; Wireless InSite</p>
+        <div class="acts"><button type="button" data-brief="brief-ris" aria-haspopup="dialog" aria-label="Read more: AI-Based RIS for 6G Networks">Read more</button><a href="https://github.com/surabhir63/RIS" aria-label="View the code: AI-Based RIS for 6G Networks">View code</a></div>
       </li>
-      <li class="entry card">
-        <div class="print"><img src="assets/eng-focura.webp" width="640" height="360" loading="lazy" alt="Focura title card with a friendly robot on a phone"></div>
-        <h3>Focura</h3><p class="sub">Best AI Implementation, DragonHacks 2025</p>
+      <li class="spec">
+        <img src="assets/eng-focura.webp" width="640" height="360" loading="lazy" alt="Focura title card with a friendly robot on a phone">
+        <div class="spec-h"><h3>Focura</h3><p class="mono">Best AI Implementation, DragonHacks 2025</p></div>
         <p class="what">A study companion that notices slouching and phone distraction in real time, then nudges you back. Built in 24 hours.</p>
-        <p class="skills">Python &middot; MediaPipe &middot; LangGraph &middot; Gemini API</p>
-        <div class="go-links"><a href="https://github.com/surabhirajbhandari/dragonhacks" aria-label="View the code: Focura">View the code</a></div>
+        <p class="mono stack">MediaPipe &middot; LangGraph &middot; Gemini API</p>
+        <div class="acts"><button type="button" data-brief="brief-focura" aria-haspopup="dialog" aria-label="Read more: Focura">Read more</button><a href="https://github.com/surabhirajbhandari/dragonhacks" aria-label="View the code: Focura">View code</a></div>
       </li>
-      <li class="entry card">
-        <div class="print"><img src="assets/eng-playground.webp" width="640" height="360" loading="lazy" alt="Office Playground title over a pixel-art office"></div>
-        <h3>HackZurich Office Playground</h3><p class="sub">Top 15, HackZurich 2022</p>
-        <p class="what">A Unity game that teaches workplace safety. Second place in Merkle’s Workplace Innovation category.</p>
-        <p class="skills">Unity &middot; Game development</p>
-        <div class="go-links"><a href="https://github.com/surabhir63/HackZurich2022-OfficePlayground" aria-label="View the code: HackZurich Office Playground">View the code</a></div>
+      <li class="spec">
+        <img src="assets/eng-playground.webp" width="640" height="360" loading="lazy" alt="Office Playground title over a pixel-art office">
+        <div class="spec-h"><h3>HackZurich Office Playground</h3><p class="mono">Top 15, HackZurich 2022</p></div>
+        <p class="what">A Unity game that turns the office into a playground for learning workplace safety together.</p>
+        <p class="mono stack">Unity &middot; C# &middot; ShaderLab</p>
+        <div class="acts"><button type="button" data-brief="brief-playground" aria-haspopup="dialog" aria-label="Read more: HackZurich Office Playground">Read more</button><a href="https://github.com/surabhir63/HackZurich2022-OfficePlayground" aria-label="View the code: HackZurich Office Playground">View code</a></div>
       </li>
-      <li class="entry card">
-        <div class="print"><img src="assets/eng-smart-car.jpg" width="1000" height="562" loading="lazy" alt="3D model of a four-wheeled car with an Arduino board, battery and motor on its base"></div>
-        <h3>Arduino Smart Car</h3><p class="sub">Drexel, first year to junior year</p>
-        <p class="what">A small electric car that slows and stops for obstacles, and only starts for an authorized card. It grew out of a first-year car steered by tilting a gloved hand.</p>
-        <p class="skills">C++ &middot; Ultrasonic sensing &middot; RFID &middot; MATLAB</p>
-        <div class="go-links"><a href="https://github.com/surabhirajbhandari/ArduinoSmartCar" aria-label="View the code: Arduino Smart Car">View the code</a></div>
+      <li class="spec">
+        <img src="assets/eng-smart-car.jpg" width="1000" height="562" loading="lazy" alt="3D model of a four-wheeled car with an Arduino board, battery and motor on its base">
+        <div class="spec-h"><h3>Arduino Smart Car</h3><p class="mono">Drexel, first year to junior year</p></div>
+        <p class="what">A small electric car that slows and stops for obstacles, and only starts for an authorized card.</p>
+        <p class="mono stack">C++ &middot; Arduino &middot; MATLAB</p>
+        <div class="acts"><button type="button" data-brief="brief-car" aria-haspopup="dialog" aria-label="Read more: Arduino Smart Car">Read more</button><a href="https://github.com/surabhirajbhandari/ArduinoSmartCar" aria-label="View the code: Arduino Smart Car">View code</a></div>
       </li>
-      <li class="entry card">
-        <div class="print"><img src="assets/eng-computer-systems.jpg" width="1000" height="565" loading="lazy" alt="Illustration of an adder, ALU, memory unit, assembler and virtual machine translator wired together"></div>
-        <h3>Computer Systems &amp; Architecture</h3><p class="sub">Computer Organization, Drexel</p>
+      <li class="spec">
+        <img src="assets/eng-computer-systems.jpg" width="1000" height="565" loading="lazy" alt="Illustration of an adder, ALU, memory unit, assembler and virtual machine translator wired together">
+        <div class="spec-h"><h3>Computer Systems &amp; Architecture</h3><p class="mono">Computer Organization, Drexel</p></div>
         <p class="what">A computer built up from the basics: logic circuits, an ALU, memory, an assembler and a virtual machine translator.</p>
-        <p class="skills">Python &middot; Hack Assembly &middot; Hack HDL</p>
-        <div class="go-links"><a href="https://github.com/surabhirajbhandari/Computer_Organization" aria-label="View the code: Computer Systems and Architecture">View the code</a></div>
+        <p class="mono stack">Python &middot; Hack Assembly &middot; Hack HDL</p>
+        <div class="acts"><button type="button" data-brief="brief-systems" aria-haspopup="dialog" aria-label="Read more: Computer Systems &amp; Architecture">Read more</button><a href="https://github.com/surabhirajbhandari/Computer_Organization" aria-label="View the code: Computer Systems &amp; Architecture">View code</a></div>
       </li>
-      <li class="entry card">
-        <div class="print"><img class="whole" src="assets/eng-target-detection.jpg" width="568" height="505" loading="lazy" alt="ROC curves comparing the original data with three signal processing methods. The arithmetic mean scores highest, with an AUC of 0.985"></div>
-        <h3>Computer Vision Target Detection</h3><p class="sub">Statistical data analysis</p>
-        <p class="what">A study of how well a machine vision system spots targets in noisy data. Signal processing raised its AUC from 0.906 to 0.985.</p>
-        <p class="skills">MATLAB &middot; ROC analysis &middot; Signal processing</p>
-        <div class="go-links"><a href="https://github.com/surabhirajbhandari/ComputerVisionDataAnalysis" aria-label="View the code: Computer Vision Target Detection">View the code</a></div>
+      <li class="spec">
+        <img class="whole" src="assets/eng-target-detection.jpg" width="568" height="505" loading="lazy" alt="ROC curves comparing the original data with three signal processing methods. The arithmetic mean scores highest, with an AUC of 0.985">
+        <div class="spec-h"><h3>Computer Vision Target Detection</h3><p class="mono">Statistical data analysis</p></div>
+        <p class="what">A study of how well a machine vision system spots targets in noisy data, and how signal processing improves it.</p>
+        <p class="mono stack">MATLAB &middot; ROC analysis &middot; Statistics</p>
+        <div class="acts"><button type="button" data-brief="brief-target" aria-haspopup="dialog" aria-label="Read more: Computer Vision Target Detection">Read more</button><a href="https://github.com/surabhirajbhandari/ComputerVisionDataAnalysis" aria-label="View the code: Computer Vision Target Detection">View code</a></div>
       </li>
       </ul></div></div>
     </div>
     </div>
   </section>
 
-  <div class="book paper" id="work">
-    <section class="split" aria-labelledby="about-h"><h2 id="about-h">My roots</h2><div class="about">
-      <p>I studied computer engineering at Drexel and worked on the build side of products: machine learning for wireless research, pricing dashboards at Wawa, and user stories at Cencora. Those roles taught me how products get built and measured.</p>
-      <p>HCDE is teaching me to start earlier, with the people who use them.</p>
-    </div></section>
-    <section class="split" aria-labelledby="exp"><h2 id="exp">Experience</h2><ul class="rows"><li><h3>Data Analytics Engineer, Wawa</h3><span class="when">Apr – Sep 2024</span><ul class="pts"><li>Built MicroStrategy dashboards covering 900+ stores and about 2,000 products.</li><li>Used regression and hypothesis testing in R to study how prices affect sales across 30+ product categories.</li><li>Checked and reconciled 3M+ pricing records from SAP, stores and online with SQL, so teams worked from the same numbers.</li></ul></li><li><h3>Product Analyst, iPipeline</h3><span class="when">Apr – Sep 2023</span><ul class="pts"><li>Built Power BI dashboards that track delivery and quality across 15+ software products.</li><li>Automated how defect, release and QA data is collected from Jira, and brought it into one place.</li><li>Tuned a machine learning model that reads insurance forms, raising accuracy from about 85% to 90%.</li></ul></li><li><h3>Business Systems Architect, Cencora</h3><span class="when">Apr – Aug 2022</span><ul class="pts"><li>Turned business needs for a warehouse portal into technical requirements and documented workflows.</li><li>Wrote and prioritized 100+ user stories covering sign-in, user roles, inventory and orders.</li><li>Tested APIs in Postman and ran test cases in Azure DevOps, then documented what broke and why.</li></ul></li></ul></section>
-    <section class="split" aria-labelledby="edu"><h2 id="edu">Education</h2><ul class="rows"><li><h3>University of Washington</h3><span class="when">Expected June 2028</span><p>M.S. Human Centered Design and Engineering, Seattle</p></li><li><h3>Drexel University</h3><span class="when">June 2025</span><p>B.S. Computer Engineering, minor in Data Science, Philadelphia</p></li></ul></section>
+  <div class="plain" id="work">
+    <section aria-labelledby="exp"><h2 id="exp">Experience</h2>
+      <ol class="jobs">
+      <li class="job"><img class="mark drexel" src="assets/logo-drexel.png" width="480" height="151" loading="lazy" alt="">
+        <div class="job-h"><h3>Machine Learning Engineer</h3><p class="co">Drexel Wireless Systems Laboratory</p></div><p class="when">Sep 2024 – Apr 2026</p>
+        <ul><li>Conducted in-depth research on an NSF-funded Reconfigurable Intelligent Surface (RIS) project to improve wireless performance in 6G networks.</li><li>Led AI development, working cross-functionally to turn complex wireless communication challenges into testable AI workflows and evaluation metrics.</li><li>Developed reinforcement learning algorithms (Deep Q-learning and Multi-Armed Bandit) that adjust the RIS in real time, reaching 95% accuracy in maximizing signal power across 1,000+ receiver locations.</li><li>Automated RIS simulations in Wireless InSite with Python, generating large-scale signal data for AI training.</li><li>Built scalable Python ETL pipelines that turn 2M+ simulation data points into structured datasets, with domain-specific rewards for model training.</li><li>Presented the results to faculty and peers, highlighting the role of RIS in next-generation wireless systems.</li></ul>
+        <p class="used"><b>Skills used</b> Python, Wireless InSite, Machine Learning, Reinforcement Learning, Deep Q-Network, Data Engineering, Research</p></li>
+      <li class="job"><img class="mark wawa" src="assets/logo-wawa.png" width="300" height="138" loading="lazy" alt="">
+        <div class="job-h"><h3>Data Analytics Engineer</h3><p class="co">Wawa</p></div><p class="when">Apr 2024 – Sep 2024</p>
+        <ul><li>Built SQL pipelines in Snowflake so 3M+ pricing and sales records from SAP, POS and eCommerce stayed consistent through a legacy migration.</li><li>Made MicroStrategy dashboards of sales and customer behavior across 900+ stores, with hourly views and benchmarks, so pricing and promotion decisions had a shared picture.</li><li>Modeled regional price elasticity in R, giving the team a basis for Wawa’s Localized Geographic Price Zones.</li><li>Traced product, transaction and customer-data issues across source, staging and Snowflake so other teams could trust the reports.</li><li>Resolved SAP–POS price mismatches for 1,000+ SKUs so in-store prices stayed consistent.</li></ul>
+        <p class="used"><b>Skills used</b> Snowflake, SQL, R, MicroStrategy, Exploratory Data Analysis, Data Engineering, Data Mining, Data Modeling</p></li>
+      <li class="job"><img class="mark ipipeline" src="assets/logo-ipipeline.png" width="350" height="200" loading="lazy" alt="">
+        <div class="job-h"><h3>Product Analyst</h3><p class="co">iPipeline</p></div><p class="when">Apr 2023 – Sep 2023</p>
+        <ul><li>Developed a KNN-based machine learning classifier that reads 20+ data fields from insurance forms with 90% accuracy, reducing manual processing time on iPipeline’s iGo platform.</li><li>Built interactive Power BI dashboards with DAX and Power Query to track software quality across 15+ SaaS products, flagging risks early and improving project delivery by 30%.</li><li>Automated the flow of Jira data into Power BI with JQL and REST APIs, modeled as a star schema that powers a weighted Quality Index across delivery, defects and production.</li></ul>
+        <p class="used"><b>Skills used</b> Python, Machine Learning, KNN, scikit-learn, Power BI, DAX, Data Visualization, Data Modeling, Jira API</p></li>
+      <li class="job"><img class="mark cencora" src="assets/logo-cencora.jpg" width="480" height="312" loading="lazy" alt="">
+        <div class="job-h"><h3>Business Systems Architect</h3><p class="co">Cencora</p></div><p class="when">Apr 2022 – Aug 2022</p>
+        <ul><li>Worked with business stakeholders to turn the vision for an Azure warehouse portal into specifications and the workflows people would actually use.</li><li>Managed the product backlog in Agile, writing and prioritizing 100+ user stories with acceptance criteria for sign-in, role-based access and core warehouse workflows.</li><li>Wrote test cases in Azure DevOps and checked the APIs in Postman, so create, read, update and delete actions, errors and the data behind them stayed in sync.</li></ul>
+        <p class="used"><b>Skills used</b> Agile, SQL, Azure, Azure DevOps, Excel, Visio, Product Management, End-to-end Testing</p></li>
+      </ol></section>
+    <section aria-labelledby="edu"><h2 id="edu">Education</h2>
+      <ul class="schools">
+      <li class="school"><h3>University of Washington</h3><p class="co">M.S. Human Centered Design and Engineering</p><p class="when">Seattle, expected June 2028</p>
+        <p class="used"><b>Coursework</b> User Centered Design (HCDE 518)</p></li>
+      <li class="school"><h3>Drexel University</h3><p class="co">B.S. Computer Engineering, minor in Data Science</p><p class="when">Philadelphia, June 2025</p>
+        <p class="used"><b>Coursework</b> Data Structures and Algorithms, Advanced Programming for Engineers, Computer Architecture and Organization, VLSI Design, Internet Architecture and Protocols, Business Statistics, Data Science</p></li>
+      </ul></section>
   </div>
+
+  <section class="plain" id="skills" aria-labelledby="skills-h"><h2 id="skills-h">Skills</h2>
+      <ul class="kits">
+      <li class="kit"><h3>UX Research</h3><ul><li>User research</li><li>Surveys</li><li>Field observation</li><li>Usability testing (think-aloud)</li><li>Affinity diagramming</li><li>Scenarios and storyboarding</li><li>Design requirements</li></ul></li>
+      <li class="kit"><h3>Design &amp; Prototyping</h3><ul><li>Interaction design</li><li>Wireframing</li><li>Lo-fi to interactive prototyping</li><li>Figma and FigJam</li><li>Paper sketches and walkthroughs</li><li>Live web prototypes</li><li>HCI theory</li></ul></li>
+      <li class="kit"><h3>Product Management</h3><ul><li>Product backlog</li><li>User stories</li><li>Agile and Scrum</li><li>Jira</li><li>Confluence and Notion</li><li>Visio</li><li>Unit testing and UAT</li></ul></li>
+      <li class="kit"><h3>Programming</h3><ul><li>Python</li><li>SQL</li><li>R</li><li>JavaScript and Node.js</li><li>HTML and CSS</li><li>C and C++</li><li>MATLAB and VHDL</li></ul></li>
+      <li class="kit"><h3>Data &amp; Dashboards</h3><ul><li>Power BI</li><li>Tableau</li><li>MicroStrategy</li><li>Excel</li><li>DAX and Power Query</li><li>Pandas and NumPy</li><li>Matplotlib and Seaborn</li></ul></li>
+      <li class="kit"><h3>Machine Learning</h3><ul><li>PyTorch</li><li>TensorFlow and Keras</li><li>scikit-learn</li><li>XGBoost</li><li>Reinforcement learning</li><li>Stable-Baselines3</li><li>OpenAI, Gemini, Claude APIs</li></ul></li>
+      <li class="kit"><h3>Cloud &amp; Databases</h3><ul><li>Snowflake</li><li>Databricks</li><li>Azure</li><li>AWS</li><li>PostgreSQL</li><li>MySQL</li><li>Oracle</li></ul></li>
+      <li class="kit"><h3>Tools</h3><ul><li>Claude Code and Cursor</li><li>Git and GitHub</li><li>VS Code</li><li>Jupyter and Google Colab</li><li>Replit</li><li>Postman</li><li>Unity</li></ul></li>
+      <li class="kit"><h3>Hardware</h3><ul><li>Cadence Virtuoso</li><li>Altium Designer</li><li>NI Multisim</li><li>LTspice</li><li>ModelSim</li><li>Wireless InSite</li><li>Arduino IDE</li></ul></li>
+      </ul>
+  </section>
 
   <section class="page" id="side-quests" aria-labelledby="beyond-h">
     <h2 id="beyond-h">Beyond Class</h2>
@@ -224,21 +257,70 @@
 <path d="M0 350C300 290 560 356 860 344S1270 318 1440 336V420H0Z" fill="#7c8f35"/>
 <g transform="translate(90 392) scale(1)"><g class="tulip" style="--t:#e9789f;--k:-2.4s"><use href="#tulip"/></g></g><g transform="translate(150 404) scale(0.8)"><g class="tulip" style="--t:#f2d675;--k:-1.2s"><use href="#tulip"/></g></g><g transform="translate(210 388) scale(1.1)"><g class="tulip" style="--t:#c4304f;--k:0.0s"><use href="#tulip"/></g></g><g transform="translate(330 398) scale(0.85)"><g class="tulip" style="--t:#fff;--k:-0.4s"><use href="#tulip"/></g></g><g transform="translate(392 404) scale(1)"><g class="tulip" style="--t:#e9789f;--k:0.0s"><use href="#tulip"/></g></g><g transform="translate(560 404) scale(0.8)"><g class="tulip" style="--t:#c4304f;--k:0.0s"><use href="#tulip"/></g></g><g transform="translate(640 398) scale(1.05)"><g class="tulip" style="--t:#f2d675;--k:-1.2s"><use href="#tulip"/></g></g><g transform="translate(800 404) scale(0.9)"><g class="tulip" style="--t:#e9789f;--k:-0.8s"><use href="#tulip"/></g></g><g transform="translate(890 396) scale(1.05)"><g class="tulip" style="--t:#fff;--k:-0.4s"><use href="#tulip"/></g></g><g transform="translate(976 402) scale(0.8)"><g class="tulip" style="--t:#c4304f;--k:-1.2s"><use href="#tulip"/></g></g><g transform="translate(1290 396) scale(1.05)"><g class="tulip" style="--t:#e9789f;--k:-0.8s"><use href="#tulip"/></g></g><g transform="translate(1346 404) scale(0.8)"><g class="tulip" style="--t:#f2d675;--k:-0.8s"><use href="#tulip"/></g></g><g transform="translate(1396 392) scale(1)"><g class="tulip" style="--t:#c4304f;--k:-1.2s"><use href="#tulip"/></g></g></svg><div class="letter" aria-hidden="true"><svg viewBox="0 0 60 42"><path d="M2 2h56v38H2Z" fill="#fffaf0" stroke="#64122b" stroke-width="2"/><path d="M2 2l28 22L58 2" fill="none" stroke="#64122b" stroke-width="2"/><path d="M30 20c-5-6-11 1 0 8 11-7 5-14 0-8Z" fill="#c4304f"/></svg></div></div>
 </footer>
+<dialog class="brief" id="brief-ris" aria-labelledby="ris-t"><div class="brief-top"><p class="mono">Drexel Wireless Systems Lab, Sep 2024 – Apr 2026</p><button type="button" class="shut">Close</button></div>
+  <div class="brief-in" tabindex="0"><h2 id="ris-t">AI-Based Reconfigurable Intelligent Surfaces for 6G</h2>
+  <img class="whole" src="assets/eng-ris.webp" width="640" height="368" loading="lazy" alt="Signal coverage maps before and after adding a smart reflective surface">
+  <dl><div><dt>Made for</dt><dd>Senior design with the Drexel Wireless Systems Laboratory, supported by the National Science Foundation</dd></div><div><dt>Result</dt><dd>95% accuracy in maximizing signal power across 1,000+ receiver locations</dd></div></dl>
+  <p>Reconfigurable Intelligent Surfaces (RIS) are smart surfaces made of tiny antennas that can be adjusted to reflect wireless signals in useful directions. This project uses AI to control them for next-generation wireless communication. The work was mainly simulation-based, using ray tracing and AI to test how RIS can reduce dead zones and boost signal strength.</p><p>As the Machine Learning Engineer on the team, I led the development of a reinforcement learning system that finds the best RIS setting for complex indoor spaces.</p>
+  <h3>What I did</h3><ul><li>Generated simulation data and automated experiments with Python scripts in Wireless InSite, across RIS angles from −170° to 170° and many receiver positions.</li><li>Built and trained a Deep Q-Network (DQN) that predicts the best reflection angle from the receiver’s location and signal feedback.</li><li>Designed a custom reward function, state encoding and policy exploration. The agent is rewarded or penalized by how much its chosen angle improves received signal power.</li><li>Reached a mean absolute error of 5.3° and an R² of 0.979, ahead of Random Forest and K-Nearest Neighbors baselines.</li><li>Deployed the model on a Google Coral Edge TPU for efficient, real-time inference on a low-power device.</li><li>Worked on bringing the trained model into the DragonRadio SDR setup, to measure how real-time RIS changes affect channel quality.</li></ul><h3>Outcome</h3><p>The project combines AI, embedded systems and radio-frequency engineering into a scalable prototype for smart indoor connectivity in 6G networks.</p>
+  <h3>Tools</h3><p class="mono">Python, NumPy, Pandas, Matplotlib, Seaborn, PyTorch, Stable-Baselines3, scikit-learn, Deep Q-Network, Wireless InSite, Google Coral TPU, DragonRadio SDR</p>
+  <div class="acts"><a href="https://github.com/surabhir63/RIS">View code on GitHub</a><a href="images/RIS%20Poster.pdf">See the poster (PDF)</a></div></div></dialog>
+<dialog class="brief" id="brief-focura" aria-labelledby="focura-t"><div class="brief-top"><p class="mono">Best AI Implementation, DragonHacks 2025</p><button type="button" class="shut">Close</button></div>
+  <div class="brief-in" tabindex="0"><h2 id="focura-t">Focura</h2>
+  <img src="assets/eng-focura.webp" width="640" height="360" loading="lazy" alt="Focura title card with a friendly robot on a phone">
+  <dl><div><dt>Made for</dt><dd>DragonHacks 2025, a 24-hour hackathon at Drexel</dd></div><div><dt>Result</dt><dd>Won Best AI Implementation</dd></div></dl>
+  <p>Focura is an AI-powered productivity and wellness app for healthier, more focused study and work sessions. It uses real-time computer vision to detect posture issues and distraction, then gently nudges people back into alignment and focus.</p>
+  <h3>What went into it</h3><ul><li>Detects slouching, neck tilt and phone distraction in real time, and sends nudges that keep people upright, focused and engaged.</li><li>Runs an end-to-end AI workflow: MediaPipe tracks posture, LangGraph handles state and logic, and the Gemini API writes personalized ergonomic guidance, study prompts and motivation.</li><li>Brings Pomodoro timers, break scheduling and hydration reminders into one system for better focus and less fatigue.</li><li>Uses flows designed around habit building, with feedback that interrupts as little as possible and posture indicators that are easy to read.</li></ul>
+  <h3>Tools</h3><p class="mono">Python, MediaPipe, OpenCV, LangGraph, Gemini API, computer vision, HCI</p>
+  <div class="acts"><a href="https://github.com/surabhirajbhandari/dragonhacks">View code on GitHub</a></div></div></dialog>
+<dialog class="brief" id="brief-playground" aria-labelledby="playground-t"><div class="brief-top"><p class="mono">Top 15, HackZurich 2022</p><button type="button" class="shut">Close</button></div>
+  <div class="brief-in" tabindex="0"><h2 id="playground-t">HackZurich Office Playground</h2>
+  <img src="assets/eng-playground.webp" width="640" height="360" loading="lazy" alt="Office Playground title over a pixel-art office">
+  <dl><div><dt>Made for</dt><dd>HackZurich 2022, Merkle’s Workplace Innovation category</dd></div><div><dt>Result</dt><dd>Second place in the category and Top 15 overall</dd></div></dl>
+  <p>Office Playground is an interactive Unity game that turns the office into a shared, safety-focused digital playground. We built it during HackZurich 2022 to teach workplace safety through play.</p>
+  <h3>What’s in the game</h3><ul><li>Characters that walk through a 2D office.</li><li>Tasks that start when you come close, and hazards detected in real time.</li><li>Visibility that changes to simulate emergencies such as fires or blocked exits.</li><li>A task list with progress feedback.</li><li>Co-op mini games like tic-tac-toe, for teamwork and friendly competition.</li></ul>
+  <h3>Tools</h3><p class="mono">Unity, C#, ShaderLab, HLSL, Git, Visual Studio</p>
+  <div class="acts"><a href="https://github.com/surabhir63/HackZurich2022-OfficePlayground">View code on GitHub</a></div></div></dialog>
+<dialog class="brief" id="brief-car" aria-labelledby="car-t"><div class="brief-top"><p class="mono">Drexel, first year to junior year</p><button type="button" class="shut">Close</button></div>
+  <div class="brief-in" tabindex="0"><h2 id="car-t">Arduino Smart Car</h2>
+  <img src="assets/eng-smart-car.jpg" width="1000" height="562" loading="lazy" alt="3D model of a four-wheeled car with an Arduino board, battery and motor on its base">
+  <dl><div><dt>Made for</dt><dd>Drexel University, in two parts: first year and junior year</dd></div><div><dt>Result</dt><dd>From steering by hand gesture to a car that avoids collisions by itself</dd></div></dl>
+  <p>This project grew in two steps, from a gesture-driven car in my first year to a full smart car test bed in junior year. It shows how my work in embedded systems and real-time control developed.</p>
+  <h3>First year: a car steered by a glove</h3><ul><li>Made a gyroscope-controlled glove that reads hand gestures to steer, speed up or stop the car. Tilting forward accelerates, tilting back stops, and tilting sideways turns.</li><li>Designed a 3D-printed car with servo steering and Arduino control logic.</li><li>Turned accelerometer data into motion commands with a measured response time of about 0.2 seconds.</li><li>Tested and calibrated the sensors through live serial monitoring, so angles were read accurately.</li></ul><h3>Junior year: a smart vehicle</h3><ul><li>Built an Arduino-based vehicle system in C++ with PlatformIO and Arduino libraries, with remote control and adaptive speed.</li><li>Measured distance to obstacles with an HC-SR04 ultrasonic sensor and adjusted motor speed through PWM.</li><li>Designed collision avoidance in tiers: full speed beyond 50 cm, slower below 35 cm, and a complete stop under 15 cm.</li><li>Programmed a buzzer and LEDs that warn as obstacles get closer.</li><li>Added RFID authentication with an MFRC522 module, so only authorized cards can start the car.</li><li>Streamed distance, temperature and motor speed from the Arduino to a live MATLAB dashboard.</li></ul>
+  <h3>Tools</h3><p class="mono">Arduino, C++, PlatformIO, accelerometer, ultrasonic sensor, IR remote, RFID, MATLAB GUI</p>
+  <div class="acts"><a href="https://github.com/surabhirajbhandari/ArduinoSmartCar">View code on GitHub</a></div></div></dialog>
+<dialog class="brief" id="brief-systems" aria-labelledby="systems-t"><div class="brief-top"><p class="mono">Computer Organization, Drexel</p><button type="button" class="shut">Close</button></div>
+  <div class="brief-in" tabindex="0"><h2 id="systems-t">Computer Systems &amp; Architecture</h2>
+  <img src="assets/eng-computer-systems.jpg" width="1000" height="565" loading="lazy" alt="Illustration of an adder, ALU, memory unit, assembler and virtual machine translator wired together">
+  <dl><div><dt>Made for</dt><dd>Computer Organization course, Drexel University</dd></div><div><dt>Result</dt><dd>An ALU, RAM, assembler and virtual machine translator</dd></div></dl>
+  <p>A series of hands-on projects on how a modern computer works inside, starting with single logic circuits and ending with a virtual machine translator.</p>
+  <h3>What I built</h3><ul><li><b>Digital logic:</b> adder circuits and counters, designed and simulated.</li><li><b>Arithmetic logic unit (ALU):</b> the part of a processor that performs arithmetic and logical operations.</li><li><b>Memory:</b> RAM modules with dynamic read and write logic and address decoding.</li><li><b>Hack computer:</b> a simulation of a minimalist hardware model, to see how the CPU, memory and control logic run machine-level instructions together.</li><li><b>Assembler:</b> translates Hack assembly instructions into binary machine code.</li><li><b>Virtual machine translator:</b> a two-part program that converts stack-based commands into Hack assembly, including memory segments, arithmetic, branching and function calls.</li></ul><h3>Outcome</h3><p>Through these projects I learned how computers work at the hardware level, and practiced low-level programming, logic simulation, memory management and compiler design.</p>
+  <h3>Tools</h3><p class="mono">Python, Hack Assembly, Hack HDL (Nand2Tetris)</p>
+  <div class="acts"><a href="https://github.com/surabhirajbhandari/Computer_Organization">View code on GitHub</a></div></div></dialog>
+<dialog class="brief" id="brief-target" aria-labelledby="target-t"><div class="brief-top"><p class="mono">Statistical data analysis</p><button type="button" class="shut">Close</button></div>
+  <div class="brief-in" tabindex="0"><h2 id="target-t">Computer Vision Target Detection</h2>
+  <img class="whole" src="assets/eng-target-detection.jpg" width="568" height="505" loading="lazy" alt="ROC curves comparing the original data with three signal processing methods. The arithmetic mean scores highest, with an AUC of 0.985">
+  <dl><div><dt>Made for</dt><dd>A statistical study of a machine vision system in noisy environments</dd></div><div><dt>Result</dt><dd>AUC raised from 0.906 to 0.985, and errors cut from 21 to 7 out of 130</dd></div></dl>
+  <p>I designed a statistical framework to evaluate and improve how a machine vision system detects targets in noisy environments. The focus was telling “target present” data from “target absent” data.</p>
+  <h3>What I did</h3><ul><li>Ran ROC analysis to find the best detection threshold and measure performance with AUC.</li><li>Modeled the data with hypothesis testing. Chi-squared tests showed a Gamma distribution fits best when the target is absent, and a Rician distribution when it is present.</li><li>Used parametric and non-parametric bootstrapping to check that the results hold and to estimate confidence intervals.</li><li>Improved accuracy with arithmetic mean, geometric mean and maximum-value filtering.</li><li>Raised AUC from 0.906 to 0.985, reduced errors from 21 to 7 out of 130, and increased positive predictive value to 0.934.</li></ul>
+  <h3>Tools</h3><p class="mono">MATLAB, ROC analysis, bootstrapping, hypothesis testing, probability density functions (Nakagami, Rician, Gamma, Lognormal, Weibull), Bayes’ rule, signal processing</p>
+  <div class="acts"><a href="https://github.com/surabhirajbhandari/ComputerVisionDataAnalysis">View code on GitHub</a></div></div></dialog>
 <nav class="dock" aria-label="Main"><ul>
   <li><a href="#about"><i class="mini"><img src="assets/me-smile.webp" width="520" height="520" alt=""></i><span>Profile</span></a></li>
   <li><a href="#work"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M23 20v-5q0-5 5-5h8q5 0 5 5v5" fill="none" stroke="#6d4a36" stroke-width="4" stroke-linecap="round"/><path d="M7 25q0-6 6-6h38q6 0 6 6v24q0 6-6 6H13q-6 0-6-6Z" fill="#c98f63"/><path d="M7 26q0-7 6-7h38q6 0 6 7v6Q46 41 32 41T7 32Z" fill="#e0ac7f"/><path d="M7 32Q18 41 32 41T57 32" fill="none" stroke="#a56f47" stroke-width="1.6" stroke-dasharray="3 3"/><path d="M32 47c-9-6-7-13-3-13 2 0 3 2 3 3 0-1 1-3 3-3 4 0 6 7-3 13Z" fill="#f3bccb" stroke="#b3476c" stroke-width="1.4"/></svg><span>Work</span></a></li>
+  <li><a href="#skills"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M20 34 13 11l3-5 5 3 7 23Z" fill="#f2d675"/><path d="m13 11 3-5 5 3Z" fill="#6d4a36"/><path d="M28 34V13h8v21Z" fill="#c98f63"/><path d="M28 13q-2-7 4-10 6 3 4 10Z" fill="#c4304f"/><path d="M28 13h8v4h-8Z" fill="#e9e2d6"/><path d="M38 34 45 8l8 2-7 25Z" fill="#a9b957"/><path d="m44.500 13 4 1M43.200 18l3 .8M41.800 23l4 1" stroke="#59622a" stroke-width="1.6" stroke-linecap="round"/><path d="M12 29h40l-4 25q-1 5-6 5H22q-5 0-6-5Z" fill="#8fb8d6"/><path d="M10 28q0-3 3-3h38q3 0 3 3v2q0 3-3 3H13q-3 0-3-3Z" fill="#b5d1e6"/><path d="M32 53c-9-6-7-13-3-13 2 0 3 2 3 3 0-1 1-3 3-3 4 0 6 7-3 13Z" fill="#fffaf0"/></svg><span>Skills</span></a></li>
   <li><a href="#projects"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M6 17q0-5 5-5h13q3 0 5 3l3 4h21q5 0 5 5v24q0 6-6 6H12q-6 0-6-6Z" fill="#dc8fa9"/><rect x="12" y="19" width="39" height="26" rx="2" fill="#fffaf0" transform="rotate(-3 32 32)"/><path d="M17 27h24M17 32h17" stroke="#b5d1e6" stroke-width="2.4" stroke-linecap="round" transform="rotate(-3 32 32)"/><path d="M4 32q0-4 4-4h48q4 0 4 4l-3 17q-1 6-7 6H14q-6 0-7-6Z" fill="#f3bccb"/><path d="M4.500 31.500q.5-3 3.500-3h48q3 0 3.500 3" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1.6"/></svg><span>Projects</span></a></li>
   <li><a href="#side-quests"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M7 15 24 9l16 6 17-6v40l-17 6-16-6-17 6Z" fill="#f6e3b4"/><path d="M24 9v40l-17 6V15ZM40 15l17-6v40l-17 6Z" fill="#ead092"/><path d="M12 44q7-13 14-10t10-6 9-7" fill="none" stroke="#7a5a35" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="1 5"/><path d="M48 26c-9-6-7-13-3-13 2 0 3 2 3 3 0-1 1-3 3-3 4 0 6 7-3 13Z" fill="#c4304f"/><path d="M13 27c4-4 7-1 5 3M33 43c2-4 6-3 6 1" fill="none" stroke="#8fa04c" stroke-width="2.4" stroke-linecap="round"/></svg><span>Side quests</span></a></li>
 </ul></nav>
 <canvas class="magic" aria-hidden="true"></canvas>
 <button class="hush" type="button" hidden aria-label="Pause animation"><span>Pause animation</span></button>
 <script src="assets/site.js"></script>
-<script src="assets/folders.js?v=3"></script>
+<script src="assets/folders.js?v=4"></script>
 <script src="assets/scrapbook.js?v=5"></script>
 <script src="assets/notebook.js?v=5" onerror="document.documentElement.classList.remove('opening')"></script>
-<script src="assets/lotus.js?v=6"></script>
+<script src="assets/lotus.js?v=7"></script>
 <script src="assets/ripple.js?v=1"></script>
-<script src="assets/magic.js?v=7"></script>
+<script src="assets/magic.js?v=8"></script>
 <script src="assets/dock.js?v=1"></script>
 </body>
 </html>
