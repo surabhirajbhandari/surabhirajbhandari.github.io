@@ -1,4 +1,4 @@
-/* Long case study: section menu, process steps, survey charts, sketches. Used by Toss a Wish and Voters’ Pamphlet. */
+/* Long case study: section menu, process steps, survey charts, sketches. Used by Toss a Wish, Voters’ Pamphlet and Lantern Library. */
 .case-meta{grid-template-columns:repeat(2,minmax(0,1fr));max-width:900px}
 .case{display:grid;grid-template-columns:minmax(0,1fr)}
 .case-nav{position:sticky;top:0;z-index:3;background:#fdf6e6;margin-inline:calc(var(--gut)*-1);border-bottom:1px solid var(--line);margin-top:32px}
@@ -63,6 +63,21 @@
 .screens .phone{width:100%;border-color:#1d1f3f}
 .screens h3{margin-top:16px}.screens p{margin-top:4px;font-size:16px;line-height:1.45}
 
+/* FLEX cards (Lantern Library) */
+.deck{--ink:#17161b;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2.4vw,28px);margin-top:36px;padding:clamp(20px,4vw,48px);border-radius:16px;background:#262a5c}
+.deck li{display:flex;flex-direction:column;align-items:center;aspect-ratio:5/6.9;overflow:hidden;container-type:inline-size;background:#fff;color:var(--ink);border:4px solid var(--ink);border-radius:18px;box-shadow:0 0 0 5px #fff,0 10px 22px #0b0d2e66;text-align:center;font-family:"Mali","Schibsted Grotesk",sans-serif;font-weight:600;rotate:-1deg;transition:rotate .25s,translate .25s}
+.deck li:nth-child(even){rotate:1.2deg}.deck li:nth-child(3n){rotate:-.4deg}
+.deck li:hover{rotate:0deg;translate:0 -6px}
+.deck span{margin-top:6cqi;padding:0 .6em;font-size:max(12px,6.6cqi);line-height:1.5;border-radius:4px;background:#8fe356}
+.deck .vocabulary span{background:#7fcbf2}.deck .pictionary span{background:#e4f53a}.deck .heart span{background:var(--ink);color:#fff}.deck .sticker span{background:#f3a9cd}
+.deck p{margin:3.5cqi 5cqi 0;font-size:max(14px,10.8cqi);line-height:1.18;text-wrap:balance}
+.deck b{display:block;font-size:1.45em;font-weight:600;line-height:1;text-transform:uppercase}
+.deck svg{display:block;width:100%;margin-top:auto;fill:none;stroke:var(--ink);stroke-width:10;stroke-linecap:round;stroke-linejoin:round}
+.deck .heart p{font-size:max(13px,9.4cqi)}
+@media(max-width:900px){.deck{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:560px){.deck{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;padding:22px 18px}.deck li{border-width:3px;border-radius:14px;box-shadow:0 0 0 4px #fff,0 8px 16px #0b0d2e66}}
+@media(prefers-reduced-motion:reduce){.deck li{transition:none}}
+
 @media(min-width:1100px){
 .case{grid-template-columns:200px minmax(0,1fr);gap:clamp(40px,5vw,72px)}
 .case-nav{align-self:start;top:32px;margin:clamp(64px,8vw,104px) 0 0;background:none;border:0}
@@ -78,5 +93,6 @@
 }
 @media(max-width:520px){.field{grid-template-columns:repeat(2,minmax(0,1fr))}.field figure:first-child{grid-column:1/-1}.field figure:first-child img{aspect-ratio:4/3}.versions li{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:no-preference){@supports(animation-timeline:view()){
-.case-body figure,.steps li,.story li,.screens li,.reqs li{animation:lift linear both;animation-timeline:view();animation-range:entry 0% entry 45%}
+/* not .reqs li: Safari stacks animated items of a two-column list into one column, over the next heading */
+.case-body figure,.steps li,.story li,.screens li{animation:lift linear both;animation-timeline:view();animation-range:entry 0% entry 45%}
 }}
