@@ -14,7 +14,9 @@
 <link rel="icon" href="../../images/lotus-flower.png" type="image/png">
 <link rel="preload" href="../../assets/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../assets/site.css">
-<link rel="stylesheet" href="../../assets/case.css?v=5">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mali:wght@600&amp;display=swap">
+<link rel="stylesheet" href="../../assets/case.css?v=6">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -29,7 +31,7 @@
   </nav>
 </header>
 <main id="main">
-<div class="wrap"><header class="cs-head"><h1>Lantern Library and FLEX</h1><p class="cs-tagline">Find the book your kid can’t put down.</p><dl class="cs-meta case-meta"><div><dt>Timeline</dt><dd>October 2026, three-hour design jam at Conflux with Amazon and Reading Partners</dd></div><div><dt>Methods</dt><dd>Research review, affinity diagramming, journey mapping, Crazy 8s, storyboards, prototyping</dd></div></dl><p class="btns"><a class="btn" href="https://tiny-moxie-74cfd8.netlify.app/#/">Try Lantern Library</a></p></header><div class="cs-cover free navy"><img src="images/hero-landing.jpg" width="1400" height="875" alt="Lantern Library landing page with a small firefly, illustrated book covers and the line Find the book your kid can’t put down"></div></div>
+<div class="wrap"><header class="cs-head"><h1>Lantern Library and FLEX</h1><p class="cs-tagline">Find the book your kid can’t put down.</p><dl class="cs-meta case-meta"><div><dt>Timeline</dt><dd>October 2026, three-hour design jam at Conflux with Amazon and Reading Partners</dd></div><div><dt>Methods</dt><dd>Research review, affinity diagramming, problem framing, Crazy 8s, storyboards, prototyping</dd></div></dl><p class="btns"><a class="btn" href="https://tiny-moxie-74cfd8.netlify.app/#/">Try Lantern Library</a></p></header><div class="cs-cover free navy"><img src="images/hero-landing.jpg" width="1400" height="875" alt="Lantern Library landing page with a small firefly, illustrated book covers and the line Find the book your kid can’t put down"></div></div>
 
 <div class="wrap case">
 <nav class="case-nav" aria-label="On this page"><ol>
@@ -44,30 +46,43 @@
 <div class="case-body">
 
 <section id="process"><h2>Design Process</h2>
-  <p class="lead">Amazon and Reading Partners brought students together around falling literacy, and the parents who want to help their kids read. Our team had seven people and three hours.</p>
+  <p class="lead">Amazon and Reading Partners brought students together around falling literacy, and the parents who want to help their kids read. Our team was six students and two Amazon employees, and we had three hours.</p>
   <ol class="steps">
-    <li><h3>Review</h3><p>Read existing research on kids, parents and reading.</p></li>
-    <li><h3>Group</h3><p>Sorted what we learned on sticky notes.</p></li>
-    <li><h3>Map</h3><p>Drew a parent’s journey in five stages.</p></li>
+    <li><h3>Review</h3><p>Went through research on how families read at home.</p></li>
+    <li><h3>Group</h3><p>Wrote problems on sticky notes and sorted them.</p></li>
+    <li><h3>Frame</h3><p>Put one problem into words, as a parent would say it.</p></li>
     <li><h3>Ideate</h3><p>Came up with 64 ideas using Crazy 8s, plus sketches and storyboards.</p></li>
     <li><h3>Plan</h3><p>Wrote the whole solution out by hand, step by step.</p></li>
-    <li><h3>Prototype</h3><p>Made a web prototype and a card game you can hold.</p></li>
+    <li><h3>Prototype</h3><p>Made a web prototype, and a card game on paper.</p></li>
   </ol>
+  <figure class="sub"><img src="images/team.jpg" width="1400" height="1064" loading="lazy" alt="Seven teammates standing side by side on a stage, under a large screen that reads Conflux, Breaking the Parallel"><figcaption>Seven of the eight of us at Conflux</figcaption></figure>
 </section>
 
 <section id="question"><h2>Design Question</h2>
   <p class="lead">Many parents want to support their child’s reading. They can’t always tell where their child stands, or how to keep them motivated.</p>
   <blockquote class="cs-callout"><p>How might we help parents become <mark>empowering reading buddies</mark>?</p></blockquote>
   <h3 class="sub">The problem statement we wrote</h3>
-  <p>We wrote it from a parent’s point of view:</p>
-  <p>“As a parent, I am trying to support my child’s reading goals but they struggle with being self-driven because there is a lack of incentive for the child and clarity of where they’re at for the parents, which makes me feel overwhelmed.”</p>
+  <div class="pair">
+    <div><p>We wrote it from a parent’s point of view:</p><p>“As a parent, I am trying to support my child’s reading goals but they struggle with being self-driven because there is a lack of incentive for the child and clarity of where they’re at for the parents, which makes me feel overwhelmed.”</p></div>
+    <figure><img src="images/problem.jpg" width="770" height="430" loading="lazy" alt="The problem statement handwritten on white paper, lying on a table with sticky notes and pens"><figcaption>The statement on our table</figcaption></figure>
+  </div>
 </section>
 
 <section id="research"><h2>Research and Affinity Diagramming</h2>
-  <p class="lead">Three hours left no time for a survey or new interviews, so we worked from research that already existed.</p>
+  <p class="lead">Three hours left no time for a survey or new interviews. We worked from research shared at the event, based on interviews with four families.</p>
+  <h3 class="sub">What the research found</h3>
+  <ul class="versions">
+    <li><b>Support</b><p>Parents want help in the moment, while they’re reading. They aren’t asking for a lesson on how to teach it.</p></li>
+    <li><b>Doubt</b><p>When a child gets stuck, parents have ways to help. They just aren’t sure they’re doing it right.</p></li>
+    <li><b>Cost</b><p>Free advice is often too general, and tutoring or paid apps cost more than they can afford.</p></li>
+  </ul>
+  <h3 class="sub">A parent’s journey</h3>
+  <p>The research also followed parents through five stages: noticing their child needs support, looking for advice, choosing what to use, reading together, and building a routine. The child isn’t involved until the third stage, when it’s time to pick books. That is where Lantern Library starts.</p>
+  <figure class="sub"><img src="images/journey.jpg" width="1374" height="760" loading="lazy" alt="Slide titled The five key stages parents move through, with rows for how each stage feels, what the child and parent do, where it breaks down and where a solution could help"><figcaption>The journey map shown at the event. This is the organizers’ research, not ours.</figcaption></figure>
+  <h3 class="sub">Our affinity diagram</h3>
   <div class="pair">
-    <div><h3>Affinity diagram</h3><p>We put what we read on sticky notes and grouped them to see what kept coming up.</p></div>
-    <div><h3>Journey map</h3><p>We mapped a parent’s journey in five stages. It kept our ideas tied to real family life, and not to a single screen.</p></div>
+    <div><p>We wrote down frustrations and challenges on sticky notes, then grouped the similar ones to see what kept coming up. From there we picked one problem to work on.</p></div>
+    <figure><img src="images/sticky-notes.jpg" width="960" height="700" loading="lazy" alt="Pink, yellow and teal sticky notes with handwriting, spread across a table between paper, pens and markers"><figcaption>Partway through sorting</figcaption></figure>
   </div>
   <h3 class="sub">What we carried forward</h3>
   <ul class="versions">
@@ -80,6 +95,8 @@
 
 <section id="ideation"><h2>Ideation</h2>
   <p class="lead">Crazy 8s gave us 64 ideas. We brought them down to two that work together.</p>
+  <figure class="sub"><img src="images/crazy-8s.jpg" width="1500" height="596" loading="lazy" alt="Two sheets of paper folded into eight boxes. One has written ideas such as a reading club and a board game after each book. The other has drawings of a progress path, a parent and child reading, and friends sharing a book."><figcaption>Two of our Crazy 8s sheets</figcaption></figure>
+  <p>Parts of both ideas are already in these sheets: friends reading the same book, progress a child can unlock, and a game to play after each book.</p>
   <div class="pair">
     <div><h3>Lantern Library</h3><p>A free program run through the school library. It helps a family find the right book.</p></div>
     <div><h3>FLEX</h3><p>A card game that works with any book. It gives the family something to do once the book is open.</p></div>
@@ -96,7 +113,7 @@
 </section>
 
 <section id="prototype"><h2>Prototype</h2>
-  <p class="lead">We made both halves: a website a family can click through, and a card game for the table.</p>
+  <p class="lead">We made both halves: a website a family can click through, and a card game for the table, first drawn on paper.</p>
   <h3 class="sub">Lantern Library</h3>
   <p>A parent and child sit down together for about five minutes. A firefly named Glow asks the questions and can read them out loud.</p>
   <figure class="sub"><img src="images/picks.jpg" width="1500" height="937" loading="lazy" alt="Lantern Library screen reading Maya, I found 3 books just for you, with three illustrated books and the middle one chosen"><figcaption>Three books, each with a reason. The child makes the final choice.</figcaption></figure>
@@ -111,29 +128,47 @@
   <p class="soft">The family, school, scores and messages are made up for the prototype. The covers were drawn for it too, and aren’t the publishers’ art.</p>
   <p class="btns"><a class="btn" href="https://tiny-moxie-74cfd8.netlify.app/#/">Try Lantern Library</a></p>
   <h3 class="sub">FLEX</h3>
-  <p>FLEX is a reading comprehension game played with real cards and a hand-drawn rule book. There’s no screen, so any family can play. It has four parts:</p>
+  <p>FLEX is a reading comprehension card game that works with any book. There’s no screen, so any family can play. We drew the rule book and the first cards by hand at the event.</p>
   <ul class="versions">
-    <li><b>Charades</b><p>Act out a character, the ending, a scary moment or the problem in the story.</p></li>
-    <li><b>Vocabulary</b><p>Guess a new word and use it, with erasable markers.</p></li>
-    <li><b>Pictionary</b><p>Draw where the story takes place.</p></li>
+    <li><b>Charades</b><p>Act out a character, the ending, the scariest moment, the problem or a friendship.</p></li>
+    <li><b>Vocabulary</b><p>The parent picks a new word from the book. The child guesses it, then uses it in a sentence.</p></li>
+    <li><b>Pictionary</b><p>The child draws a place from the story, and the parent guesses what it is.</p></li>
     <li><b>Heart</b><p>Share what you learned from the hero, or your favorite character and why.</p></li>
   </ul>
-  <p>There’s also a sticker card for collecting mini stickers.</p>
+  <figure class="sub"><img src="images/rule-book.jpg" width="1500" height="924" loading="lazy" alt="Handwritten sheet titled Rule Book and Designs, FLEX card game, with rules for Charades, Vocabulary, Pictionary and Heart, a sticker card, and six small cards drawn in marker"><figcaption>Our rule book, with the first six cards</figcaption></figure>
+  <h3 class="sub">The cards</h3>
+  <p>Each color is a part of the game. The six cards from our sheet are traced from the original drawings. The other six were drawn after the event, from the rules we wrote.</p>
+  <ul class="deck" aria-label="FLEX cards">
+    <li class="charades"><span>Charades</span><p>Mimic the protagonist</p><svg viewBox="139 268 330 254" aria-hidden="true"><path d="M194 540L188 420C188 392 204 379 222 377C205 355 196 336 196 315C197 290 224 277 250 278C275 280 288 304 293 330C296 350 294 366 298 380L323 418C346 400 361 382 370 358C366 345 374 341 386 338C400 330 411 332 416 345C423 361 418 373 404 373L391 371C389 395 385 415 375 432C360 456 345 466 330 466C312 466 303 452 298 440L310 540Z" fill="#dcf20a"/><path d="M298 440L310 540M221 440L227 540M219 333L221 318Q232 315 239 323M255 320L260 303Q269 306 273 315M234 356L268 334L270 360Q262 372 252 371Q241 370 234 356ZM305 299L325 279M310 317L340 307M314 337L343 341"/></svg></li>
+    <li class="charades"><span>Charades</span><p>Mimic the antagonist</p><svg viewBox="116 785 330 257" aria-hidden="true"><path d="M225 795C217 816 222 846 250 850L264 838C245 838 230 820 225 795ZM339 795C344 805 351 820 350 838C346 855 330 859 316 859L310 842C330 840 342 825 339 795Z" fill="#6ed22e"/><path d="M205 1060L203 930C205 915 215 910 230 907L255 903C240 885 238 870 243 855C250 838 265 828 285 828C305 828 318 845 322 860C326 880 325 895 327 908L370 906C382 908 386 925 390 950L404 1060Z" fill="#6ed22e"/><path d="M261 853L281 877M312 859L293 873M276 897Q292 921 308 895M256 955C260 985 275 995 298 997L346 1008M360 942L302 981Q288 1000 294 1012Q312 1016 344 1011M373 969Q362 970 358 985L346 1008M238 1022Q250 1038 270 1036L334 1026M375 815Q378 835 362 837M387 806Q388 825 411 821M370 850Q390 848 392 862M402 862Q403 842 420 838M173 883Q173 902 148 898M190 890Q180 910 201 906M141 924Q160 922 160 945M170 950Q178 931 190 927"/><circle cx="265" cy="879" r="5.5" fill="#17161b" stroke="none"/><circle cx="309" cy="880" r="5.5" fill="#17161b" stroke="none"/></svg></li>
+    <li class="charades"><span>Charades</span><p><b>Act</b> out the ending</p><svg viewBox="556 300 310 220" aria-hidden="true"><path d="M860 536L783 463L812 458C824 446 823 434 818 420C812 405 803 396 801 383L815 376C826 368 822 352 805 353L792 353L758 375L789 427C785 441 770 438 762 430L728 401Q715 398 706 401C695 385 688 370 668 353C655 345 640 347 632 355C620 372 618 385 622 400C630 420 650 437 668 441L662 451L684 488L622 455L592 474C581 484 586 498 598 499C612 495 630 484 641 494C655 505 662 536 675 536L706 536Q704 505 708 496Q725 490 768 536Z" fill="#6ed22e"/><path d="M641 381L645 408M632 394L660 394M664 361L666 389M654 373L681 377M671 422Q671 405 683 404"/></svg></li>
+    <li class="charades"><span>Charades</span><p><b>Act</b> out the scariest moment!</p><svg viewBox="1024 272 356 256" aria-hidden="true"><path d="M1044 545C1036 460 1034 430 1036 417C1040 403 1055 400 1067 401C1050 376 1042 365 1043 345C1045 330 1055 325 1066 326C1086 328 1098 345 1100 362C1104 380 1101 391 1110 400C1130 408 1140 425 1146 450L1165 545Z" fill="#dcf20a"/><path d="M1063 455L1073 545M1116 455L1131 545M1050 353L1069 350M1081 353L1098 350M1070 381Q1085 383 1095 377"/><circle cx="1059" cy="360" r="6" fill="#17161b" stroke="none"/><circle cx="1088" cy="360" r="6" fill="#17161b" stroke="none"/><path d="M1124 357L1142 351L1163 341C1174 350 1182 366 1190 377L1207 400C1212 390 1224 386 1238 385C1222 365 1208 345 1212 330C1218 310 1235 305 1246 305C1270 306 1282 330 1284 350L1288 376C1310 380 1325 392 1331 406C1346 440 1361 470 1400 545L1400 560L1222 545C1231 510 1229 485 1228 463L1206 457L1165 375Q1152 361 1124 357Z" fill="#6ed22e"/><path d="M1121 320L1117 286L1130 296L1136 311C1151 311 1160 322 1158 333C1156 346 1142 350 1128 348C1112 344 1110 328 1121 320Z" fill="#6ed22e"/><path d="M1207 400L1222 424M1312 448L1350 545M1223 321L1239 331M1262 315L1248 330"/><circle cx="1233" cy="340" r="4.5" fill="#17161b" stroke="none"/><circle cx="1257" cy="332" r="4.5" fill="#17161b" stroke="none"/><g stroke-width="7"><path d="M1230 361L1246 389L1252 358ZM1258 357L1272 381L1277 353Z" fill="#fff"/></g></svg></li>
+    <li class="charades"><span>Charades</span><p><b>Act</b> out the problem</p><svg viewBox="604 770 350 258" aria-hidden="true"><path d="M743 1045L743 970C735 985 730 1010 712 1013C700 1013 690 995 680 980C668 962 660 940 650 925L632 922C620 915 614 900 624 893L648 903L665 905L710 960C704 935 703 915 712 907C718 901 726 902 732 902C718 880 715 860 725 845C735 826 750 820 762 820C780 825 790 845 795 870L795 895C810 893 822 898 828 910C832 930 840 950 850 950C865 935 880 920 885 905L888 885L935 883L942 900L935 905L912 910C910 935 895 965 870 985C850 998 838 994 830 985L855 1045Z" fill="#4db2e6"/><path d="M806 947L830 985M727 850Q735 861 748 853M758 837L778 848M752 896L770 895"/><circle cx="738" cy="873" r="5" fill="#17161b" stroke="none"/><circle cx="765" cy="862" r="5" fill="#17161b" stroke="none"/></svg></li>
+    <li class="charades"><span>Charades</span><p><b>Act</b> out a friendship</p><svg viewBox="25 12 340 248" aria-hidden="true"><path d="M44 275L46 192C49 174 62 165 80 164C65 146 60 128 64 110C70 90 90 81 108 85C128 91 136 112 136 132C137 145 135 153 139 163C156 160 166 140 172 118C168 103 175 92 188 92L195 95L194 122C191 162 176 200 151 205L156 275Z" fill="#dcf20a"/><path d="M151 205L144 190M80 215L84 275M77 118Q84 106 92 117M105 115Q112 103 120 114M84 131Q101 154 118 129Z"/><g transform="matrix(-1 0 0 1 390 0)"><path d="M44 275L46 192C49 174 62 165 80 164C65 146 60 128 64 110C70 90 90 81 108 85C128 91 136 112 136 132C137 145 135 153 139 163C156 160 166 140 172 118C168 103 175 92 188 92L195 95L194 122C191 162 176 200 151 205L156 275Z" fill="#4db2e6"/><path d="M151 205L144 190M80 215L84 275M86 133Q101 148 116 131"/><circle cx="86" cy="114" r="5" fill="#17161b" stroke="none"/><circle cx="113" cy="112" r="5" fill="#17161b" stroke="none"/></g><path d="M195 70C180 58 171 47 174 36C178 26 191 27 195 38C199 27 212 26 216 36C219 47 210 58 195 70Z" fill="#6ed22e"/></svg></li>
+    <li class="vocabulary"><span>Vocabulary</span><p><b>Guess</b> a new word from the book</p><svg viewBox="20 6 350 254" aria-hidden="true"><path d="M122 226L118 275H274L270 226Z" fill="#4db2e6"/><path d="M150 134C131 108 130 80 142 61C154 40 178 33 197 35C225 38 243 62 246 90C247 108 244 120 239 134Z" fill="#4db2e6"/><path d="M64 128Q195 119 327 126Q332 180 326 230Q195 236 66 231Q60 180 64 128Z" fill="#fff"/><path d="M160 72L180 66M206 64Q216 58 226 66M95 190L296 188"/><circle cx="172" cy="87" r="5.5" fill="#17161b" stroke="none"/><circle cx="216" cy="84" r="5.5" fill="#17161b" stroke="none"/><circle cx="196" cy="106" r="7"/><path d="M84 141C72 137 72 112 88 110C104 108 116 116 115 128C114 141 98 144 84 141ZM306 141C318 137 318 112 302 110C286 108 274 116 275 128C276 141 292 144 306 141Z" fill="#4db2e6"/><path d="M52 58C50 36 86 36 83 58C81 71 68 70 68 84M305 58C303 36 339 36 336 58C334 71 321 70 321 84"/><circle cx="68" cy="99" r="5.5" fill="#17161b" stroke="none"/><circle cx="321" cy="99" r="5.5" fill="#17161b" stroke="none"/></svg></li>
+    <li class="vocabulary"><span>Vocabulary</span><p><b>Use</b> the word in a sentence</p><svg viewBox="24 8 358 252" aria-hidden="true"><path d="M36 275L40 190C44 172 58 164 76 163C60 145 55 126 60 108C67 88 88 80 106 84C127 91 135 112 135 132C136 145 133 154 137 163C152 168 160 180 162 200L168 275Z" fill="#4db2e6"/><path d="M74 215L78 275M128 215L134 275M76 112L77 111M108 109L109 108M92 134L118 126L116 144Q104 152 92 134Z"/><path d="M196 30Q280 20 358 32Q374 40 371 90Q372 136 358 144Q290 152 214 145L176 160L190 132Q180 120 182 84Q182 38 196 30Z" fill="#fff"/><g stroke-width="8"><path d="M208 58H340M304 88H344M208 119H300"/></g><rect x="207" y="74" width="80" height="27" rx="7" fill="#4db2e6" stroke-width="7"/></svg></li>
+    <li class="pictionary"><span>Pictionary</span><p><b>Draw</b> the setting</p><svg viewBox="46 68 350 192" aria-hidden="true"><path d="M64 275L66 132H82V146H98V132H114V146H130V132H146L145 168H158V182H174V168H190V182H206V168H222L221 132H237V146H253V132H269V146H285V132H301L304 275Z" fill="#dcf20a"/><path d="M145 168L144 275M222 168L224 275M106 132V84L136 97L108 108M260 132V84L290 97L262 108M164 275V236C164 210 203 210 203 236V275M97 190V204M115 190V204M252 190V204M270 190V204"/><path d="M284 262L300 224L352 128L380 143L326 238L300 260Z" fill="#6ed22e"/><path d="M300 224L326 238M340 150L368 165"/></svg></li>
+    <li class="heart"><span>Heart</span><p>What’s one thing you learned from the protagonist?</p><svg viewBox="1100 822 272 181" aria-hidden="true"><path d="M1196 1015C1185 970 1175 940 1170 920Q1178 908 1197 905C1180 885 1172 870 1175 857C1180 842 1190 840 1203 840C1225 845 1240 865 1242 880C1243 890 1240 897 1240 900L1262 908C1280 920 1285 950 1292 980L1301 1015Z" fill="#dcf20a"/><path d="M1201 935L1210 957L1226 920L1214 899Q1214 892 1224 893L1240 900C1250 915 1248 940 1240 965C1235 980 1225 990 1217 1015M1260 957L1267 1015M1205 885Q1213 879 1221 884"/><circle cx="1194" cy="870" r="3.6" fill="#17161b" stroke="none"/><circle cx="1217" cy="864" r="3.6" fill="#17161b" stroke="none"/></svg></li>
+    <li class="heart"><span>Heart</span><p>Who was your favorite character? Why?</p><svg viewBox="14 8 362 252" aria-hidden="true"><g transform="translate(72 0)"><path d="M-46 275L-45 205C-43 186 -34 179 -18 176C-32 160 -35 143 -29 128C-22 110 -4 106 8 109C27 115 34 134 33 152C33 164 29 171 26 176C42 181 49 194 50 210L52 275Z" fill="#dcf20a"/><path d="M-14 156Q0 170 14 154"/><circle cx="-13" cy="137" r="5" fill="#17161b" stroke="none"/><circle cx="11" cy="135" r="5" fill="#17161b" stroke="none"/></g><g transform="translate(318 0)"><path d="M-46 275L-45 205C-43 186 -34 179 -18 176C-32 160 -35 143 -29 128C-22 110 -4 106 8 109C27 115 34 134 33 152C33 164 29 171 26 176C42 181 49 194 50 210L52 275Z" fill="#4db2e6"/><path d="M-10 160L12 158"/><circle cx="-13" cy="140" r="5" fill="#17161b" stroke="none"/><circle cx="11" cy="138" r="5" fill="#17161b" stroke="none"/></g><g transform="translate(195 0)"><path d="M-24 118C-46 112 -48 88 -40 78C-38 96 -28 104 -12 108ZM22 118C46 112 48 88 40 78C38 96 28 102 12 108Z" fill="#6ed22e"/><path d="M-46 275L-45 205C-43 186 -34 179 -18 176C-32 160 -35 143 -29 128C-22 110 -4 106 8 109C27 115 34 134 33 152C33 164 29 171 26 176C42 181 49 194 50 210L52 275Z" fill="#6ed22e"/><path d="M-20 128L-5 138M20 126L6 137M-13 156Q1 172 15 154"/><circle cx="-12" cy="146" r="5" fill="#17161b" stroke="none"/><circle cx="12" cy="144" r="5" fill="#17161b" stroke="none"/></g><path d="M195 66C178 53 168 41 171 29C176 18 191 19 195 31C199 19 214 18 219 29C222 41 212 53 195 66Z" fill="#17161b"/></svg></li>
+    <li class="sticker"><span>Sticker card</span><p>Collect mini stickers</p><svg viewBox="18 40 354 240" aria-hidden="true"><circle cx="195" cy="215" r="38" stroke-width="5" stroke-dasharray="9 12"/><circle cx="305" cy="215" r="38" stroke-width="5" stroke-dasharray="9 12"/><circle cx="305" cy="105" r="38" stroke-width="5" stroke-dasharray="9 12"/><path d="M85 62L98 92L130 95L106 116L114 148L85 131L56 148L64 116L40 95L72 92Z" fill="#dcf20a"/><path d="M195 142C166 120 152 101 157 82C165 64 189 67 195 86C201 67 225 64 233 82C238 101 224 120 195 142Z" fill="#6ed22e"/><path d="M85 192C74 182 58 181 44 185V240C58 236 74 238 85 248C96 238 112 236 126 240V185C112 181 96 182 85 192ZM85 192V248" fill="#4db2e6"/></svg></li>
+  </ul>
 </section>
 
 <section id="requirements"><h2>Design Requirements</h2>
-  <p class="lead">Our research told us what the solution had to do. Here is where each need shows up.</p>
+  <p class="lead">The event gave every team six conditions to aim for. Here is where each one shows up in ours.</p>
   <ol class="reqs">
-    <li><p>Free</p><span>Books come from the school library. There’s no subscription.</span></li>
-    <li><p>Works offline</p><span>The packet prints out, and FLEX is only cards.</span></li>
-    <li><p>Led by the child</p><span>Kids say what they love and choose their own book.</span></li>
-    <li><p>Clear for parents</p><span>A reading score and a progress page show where the child stands.</span></li>
-    <li><p>Feels like play</p><span>Questions and games let a parent join in without teaching a lesson.</span></li>
+    <li><p>Costs nothing</p><span>Books come from the school library. There’s no subscription.</span></li>
+    <li><p>Gives parents clear feedback</p><span>A progress page shows every book their child finishes.</span></li>
+    <li><p>Comes through the school</p><span>Families pick books up there, and the school librarian joins the chat.</span></li>
+    <li><p>Makes reading level visible</p><span>The parent adds a school report, and sees the level change over time.</span></li>
+    <li><p>Mixes online and offline</p><span>The website finds the book. The packet prints out, and FLEX needs no screen.</span></li>
+    <li><p>Feels engaging, not like homework</p><span>Kids choose their own book, and a parent can play along without teaching a lesson.</span></li>
   </ol>
 </section>
 
 <section id="solution"><h2>Solution</h2>
   <p class="lead"><strong>Lantern Library</strong> finds the book. <strong>FLEX</strong> turns it into time together.</p>
+  <figure class="sub"><img src="images/team-prototype.jpg" width="1400" height="1050" loading="lazy" alt="Seven teammates smiling in an event hall. One holds a laptop showing the Lantern Library home page, and two others hold up the FLEX rule book."><figcaption>Lantern Library on the laptop, and the FLEX rule book behind it</figcaption></figure>
   <h3 class="sub">Where it stands</h3>
   <p>Both are first versions, and neither has been tested with families yet. Two parts of our plan aren’t in the prototype: showing kids who else is reading their book, and the drawing that hangs in the library.</p>
   <p>The next step would be to sit with a few parents and kids while they choose a book and play a round of FLEX.</p>
