@@ -110,3 +110,7 @@ main{overflow-x:clip}
 .garden{position:relative}@media(min-width:900px){.garden .wrapin{padding-left:130px}}
 /* tablets: the page would be taller than the screen, so the collage sits on the grid paper as a print */
 @media(min-width:600px) and (max-width:1199px){.stage{--lid:780px}.collage{width:min(100cqw - 80px,80cqh - 76px);outline-width:9px;rotate:-1.2deg}.right{padding-inline:clamp(40px,9vw,110px)}.right>p{max-width:none}}
+
+/* The folded page extends invisibly over the intro on stacked layouts. */
+.opening .copy{pointer-events:none}
+.opening .copy .unlatch{pointer-events:auto}

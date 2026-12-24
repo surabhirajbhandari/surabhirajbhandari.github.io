@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480">
+<defs>
+ <path id="leaf" d="M0 0Q-20-15 0-38Q19-19 0 0M0-3L1-27L-2-10Z" fill-rule="evenodd"/>
+ <g id="sprig">
+  <path d="M0 0Q-3-24 0-59Q4-23 0 0"/>
+  <use href="#leaf" y="-49"/>
+  <use href="#leaf" y="-37" transform="rotate(-49 0 -37)"/>
+  <use href="#leaf" y="-30" transform="rotate(57 0 -30)"/>
+  <use href="#leaf" y="-12" transform="rotate(-69 0 -12) scale(.83)"/>
+ </g>
+ <g id="side">
+  <path d="M242 309C231 249 206 232 149 222Q100 218 76 172Q109 208 150 208C193 208 221 219 246 248Z"/>
+  <path d="M245 269C235 218 184 195 174 157Q166 125 190 99C165 160 218 173 248 218Z"/>
+  <path d="M185 218Q134 201 134 143Q143 197 204 213ZM134 218Q101 248 64 239Q110 238 121 214ZM200 236Q151 268 109 264Q140 273 187 252Q204 245 221 267Z"/>
+  <use href="#sprig" transform="translate(139 170) rotate(-30) scale(.92)"/>
+  <use href="#sprig" transform="translate(175 134) rotate(14) scale(.86)"/>
+  <use href="#sprig" transform="translate(101 200) rotate(-44) scale(.76)"/>
+  <use href="#sprig" transform="translate(98 237) rotate(-79) scale(.69)"/>
+  <use href="#sprig" transform="translate(135 264) rotate(-96) scale(.96)"/>
+  <use href="#leaf" transform="translate(152 260) rotate(-138)"/>
+  <use href="#leaf" transform="translate(172 247) rotate(-70) scale(.85)"/>
+  <use href="#leaf" transform="translate(200 184) rotate(12) scale(1.1)"/>
+  <use href="#leaf" transform="translate(135 144) rotate(8)"/>
+  <use href="#leaf" transform="translate(161 187) rotate(4) scale(.78)"/>
+  <use href="#leaf" transform="translate(102 229) rotate(-80) scale(.76)"/>
+  <path d="M246 281C201 347 151 289 84 327C130 307 188 355 234 323Q207 346 175 348T111 372Q131 357 159 359Q139 370 139 388Q147 365 185 359Q170 374 167 414Q174 376 204 364Q197 381 200 407Q209 367 238 350Z"/>
+  <path d="M174 321Q129 333 102 354Q127 342 150 339L136 355L164 337L203 324ZM153 318Q134 301 102 300Q131 307 138 320ZM191 364Q156 376 156 398Q166 380 191 373Z"/>
+ </g>
+ <g id="seal">
+  <g fill="none" stroke="currentColor">
+   <circle cx="240" cy="240" r="228" stroke-width="5"/>
+   <circle cx="240" cy="240" r="220" stroke-width="1.8"/>
+  </g>
+  <use href="#side"/><use href="#side" transform="translate(480 0) scale(-1 1)"/>
+  <use href="#sprig" transform="translate(240 133) scale(1.12)"/>
+  <path d="M240 99C213 160 274 184 227 229C208 257 254 288 205 326C243 307 256 289 245 255C231 211 284 209 240 99M232 310C263 273 217 236 264 194C243 234 282 268 249 320L240 436L227 373L213 415Q217 366 232 341L226 318Z"/>
+  <path d="M242 338Q269 362 276 414Q254 380 238 372Z"/>
+ </g>
+</defs>
+<use href="#seal" color="#ffdf9c" fill="#ffdf9c" opacity=".72" y="2.5"/>
+<use href="#seal" color="#432212" fill="#432212" opacity=".89"/>
+</svg>

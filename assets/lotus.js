@@ -67,10 +67,20 @@
       g.fillStyle = d > 0 ? '#ffe37a' : '#f7c545'; g.beginPath(); g.ellipse(x, y, S * .019, S * .03, 0, 0, TAU); g.fill();
     });
   };
-  const flower = (g, x, y, S, open) => {
+  // Transparent Blender frames in eight columns, following the existing bloom clock.
+  const heroFrames = new Image();
+  heroFrames.src = new URL('hero-bloom.webp', document.currentScript.src).href;
+  const flower = (g, x, y, S, open, frames) => {
     g.save(); g.translate(x, y);
     const heat = clamp(open * 1.6) * (1 - .55 * clamp((open - .75) / .25)), halo = g.createRadialGradient(0, -S * .2, 0, 0, -S * .2, S * 1.5);
     halo.addColorStop(0, `rgba(255,120,190,${.55 * heat})`); halo.addColorStop(1, 'rgba(255,120,190,0)'); g.fillStyle = halo; g.fillRect(-S * 1.6, -S * 1.8, S * 3.2, S * 3.2);
+    if (frames?.naturalWidth) {
+      const frame = Math.round(open * 47);
+      g.drawImage(frames, frame % 8 * 640, Math.floor(frame / 8) * 480, 640, 480,
+        -1.2 * S, -1.068 * S, 2.4 * S, 1.8 * S);
+      g.restore();
+      return;
+    }
     let centre = false;
     // Once open, the green outer leaves lie flat underneath.
     if (open > .45) for (const p of PETALS) if (p.ring.green) petal(g, p, open, S);
@@ -128,9 +138,15 @@
       D = Math.min(2, devicePixelRatio || 1); fit(live); plan = layout(W, H); cache = [];
       if (back && paint) { paint(fit(back), W, H, plan, seeded(7), over && fit(over)); box.dispatchEvent(new Event('painted')); } path = plan.path ? route(plan.path) : null; return true;
     };
+    const frames = box === hero ? heroFrames : null;
+    // A slow load can finish after Pause or the reduced-motion still was drawn.
+    frames?.addEventListener('load', () => {
+      cache = [];
+      if (plan && state !== 'run') still(state === 'bud' ? 0 : 1);
+    }, { once: true });
     const bloom = (f, i, open) => {
-      if (open < 1) return flower(g, f.x, f.y, f.s, open);
-      if (!cache[i]) { const c = document.createElement('canvas'), w = f.s * 3.4; c.width = c.height = w * D; const q = c.getContext('2d'); q.scale(D, D); flower(q, w / 2, w / 2, f.s, 1); cache[i] = c; }
+      if (open < 1) return flower(g, f.x, f.y, f.s, open, frames);
+      if (!cache[i]) { const c = document.createElement('canvas'), w = f.s * 3.4; c.width = c.height = w * D; const q = c.getContext('2d'); q.scale(D, D); flower(q, w / 2, w / 2, f.s, 1, frames); cache[i] = c; }
       const w = f.s * 3.4; g.drawImage(cache[i], f.x - w / 2, f.y - w / 2, w, w);
     };
     const still = open => { g.clearRect(0, 0, W, H); plan.flowers.forEach((f, i) => bloom(f, i, open)); };
