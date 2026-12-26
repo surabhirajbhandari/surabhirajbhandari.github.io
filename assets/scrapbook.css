@@ -1,7 +1,7 @@
-/* Homepage only: scrapbook desk, folders, vine and mushroom house */
+/* Homepage only: scrapbook desk, folders, vine and the end of the page */
 @font-face{font-family:"Fleur De Leah";src:url(fleur-de-leah.woff2) format("woff2");font-display:swap}
-.home{--wine:#64122b;--pink:#f5b5cb;--moss:#7c8738;--mossd:#59622a;--paper:#fdf6e6;--sky:#bfe0f2;--butter:#f2d675;--accent:#a01f56;--soft:#5e4b4c;--line:#e2d3bf;--ink:#3a1420;background:var(--moss);color:var(--ink)}
-.home h2{font-family:"Fleur De Leah",cursive;font-weight:400;font-size:clamp(46px,6vw,78px);line-height:1;letter-spacing:0;color:var(--wine)}
+.home{--wine:#64122b;--pink:#f5b5cb;--moss:#7c8738;--mossd:#59622a;--sage:#9caf88;--paper:#fdf6e6;--sky:#e1e9d4;--butter:#f2d675;--accent:#a01f56;--soft:#5e4b4c;--line:#e2d3bf;--ink:#3a1420;background:var(--sage);color:var(--ink)}
+.home h2{color:var(--wine)}
 .home .bar{color:var(--paper)}.home .bar a:hover{color:var(--pink)}.home .bar :focus-visible{outline-color:var(--paper)}
 .paper{background:var(--paper);box-shadow:0 2px 3px #3a14201f,0 14px 30px #3a142029}
 /* opening spread */
@@ -15,8 +15,6 @@
 .scrap{position:absolute;margin:0;background:#fff;padding:10px 10px 12px;box-shadow:0 2px 3px #3a142026,0 10px 22px #3a142033;transform:rotate(var(--r));transition:box-shadow .2s;user-select:none}
 .scrap img{width:100%;aspect-ratio:var(--a,1);object-fit:cover;pointer-events:none}
 .scrap figcaption{margin:8px 0 0;font-size:14px;line-height:1.2;color:var(--soft);text-align:center}
-.tape::before{content:"";position:absolute;left:50%;top:-14px;width:92px;height:27px;transform:translateX(-50%) rotate(-3deg);background:repeating-linear-gradient(90deg,#dfe7a8 0 8px,#f7f5d2 8px 16px);opacity:.93}
-.tape.b::before{background:repeating-linear-gradient(90deg,#c9405f 0 7px,#f9dfe5 7px 14px)}
 @media(hover:hover) and (pointer:fine){.scrap{cursor:grab;touch-action:none}.scrap.held{cursor:grabbing;box-shadow:0 24px 44px #3a142055}}
 .fig{position:absolute;overflow:visible;pointer-events:none}
 .mine{position:relative;transform:rotate(1deg)}.mine>img{width:100%;border-radius:clamp(8px,1.4vw,18px);box-shadow:0 3px 5px #3a142033,0 18px 38px #3a142040}
@@ -27,13 +25,12 @@
 .tack{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:34px clamp(14px,2vw,26px);margin-top:44px;align-items:start}.tack .scrap{position:relative;width:100%}
 .tack .big{grid-column:span 2;grid-row:span 2}.tack .say{grid-column:span 2;padding:clamp(22px,2.6vw,34px);transform:rotate(.8deg)}.say h3{color:var(--wine);font-size:26px}
 .tack .sea{grid-column:span 2}.page>p{margin-top:28px;max-width:none}
-/* meadow */
-.home .foot{position:relative;background:var(--sky);color:var(--wine);padding-block:clamp(56px,7vw,96px) 0;overflow:hidden}
+/* the end of the page */
+.home .foot{position:relative;margin-top:0;background:var(--sky);color:var(--wine);padding-block:clamp(128px,14vw,196px) 150px;overflow:hidden}
 .home .foot h2{color:var(--wine);max-width:15ch;line-height:1.02}.home .foot p{margin-top:20px;font-size:clamp(18px,1.8vw,22px);max-width:32ch;line-height:1.45}.home .foot a:hover{color:var(--accent)}.home .foot :focus-visible{outline-color:var(--wine)}
-.home .foot .wrap{position:relative;z-index:1}.meadow{display:block;width:100%;height:clamp(230px,30vw,420px);margin-top:-40px}
-.scene{position:relative}
+.home .foot .wrap{position:relative;z-index:1}
 @media(max-width:899px){.vine{display:none}.mine{order:-1}.spread{grid-template-columns:1fr;padding-bottom:24px;min-height:0}}
-@media(max-width:760px){.tack{grid-template-columns:repeat(2,minmax(0,1fr))}.tack .say{grid-column:1/-1}.meadow{margin-top:0;height:270px}.tack .sea{grid-column:1/-1}}
+@media(max-width:760px){.tack{grid-template-columns:repeat(2,minmax(0,1fr))}.tack .say{grid-column:1/-1}.tack .sea{grid-column:1/-1}}
 /* ---------- motion ---------- */
 .magic{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:30}
 .hush{position:fixed;right:16px;display:flex;align-items:center;gap:9px;bottom:16px;z-index:31;min-height:44px;padding:0 18px;border:0;border-radius:22px;background:var(--paper);color:var(--wine);font:inherit;font-size:14px;font-weight:600;cursor:pointer;box-shadow:0 4px 14px #3a142040}.hush[hidden]{display:none}.hush::before{content:"";width:10px;height:12px;border:solid currentColor;border-width:0 3px}.quiet .hush::before{width:0;height:0;border-width:6px 0 6px 10px;border-color:transparent transparent transparent currentColor}.hush:hover{background:var(--wine);color:#fff}
@@ -48,18 +45,8 @@
 .anim .scrap.in::before{animation:tape .35s calc(var(--d,0)*120ms + 600ms) backwards}@keyframes tape{from{opacity:0;scale:1.8 1.4}}
 .scrap{transition:box-shadow .2s,rotate .35s cubic-bezier(.3,2,.5,1)}
 @media(hover:hover){.scrap:not(.held):hover{rotate:3deg}}
-/* living meadow */
-.clouds{animation:drift 26s ease-in-out infinite alternate}@keyframes drift{from{translate:-40px 0}to{translate:190px 0}}
-.tulip{transform-box:fill-box;transform-origin:50% 100%;animation:sway 3.2s var(--k) ease-in-out infinite alternate}@keyframes sway{from{rotate:-6deg}to{rotate:6deg}}
-.smoke circle{animation:puff 4.5s linear infinite;opacity:0}.smoke circle:nth-child(2){animation-delay:-1.5s}.smoke circle:nth-child(3){animation-delay:-3s}@keyframes puff{0%{opacity:0;translate:0 0}20%{opacity:.9}100%{opacity:0;translate:26px -70px}}
-.home .foot,.home .foot h2,.home .foot p,.home .foot a{transition:background-color 1.4s,color 1.4s}.stars{opacity:0;transition:opacity 1.6s}.meadow>path{transition:fill 1.4s}
-.house{cursor:pointer}.door{transform-box:fill-box;transform-origin:0 50%;transition:transform .8s cubic-bezier(.4,0,.2,1)}
-.knock{display:flex;width:max-content;margin-top:24px;border:0;font:inherit;font-weight:600;cursor:pointer;background:var(--wine)}
-.letter{position:absolute;right:16%;bottom:12%;width:62px;opacity:0;pointer-events:none}.dusk .letter{animation:post 2.6s .6s cubic-bezier(.2,.8,.3,1) both}@keyframes post{0%{opacity:0;scale:.2}15%{opacity:1}60%{opacity:1;translate:-130px -190px;scale:1.25;rotate:-14deg}100%{opacity:1;translate:-150px -150px;scale:1.1;rotate:-6deg}}
-.home .dusk{background:#3a3468}.home .dusk h2,.home .dusk p,.home .dusk a{color:#fff3dc}.home .dusk a:hover{color:#f5b5cb}.dusk .btn{background:#fff3dc;color:var(--wine)}.dusk .btn:hover{background:#f5b5cb;color:var(--wine)}.dusk .stars{opacity:1}.dusk .clouds{opacity:.25}.dusk .door{transform:scaleX(.16)}.dusk .house circle[cx="66"]{fill:#ffe36e;filter:drop-shadow(0 0 12px #ffe36e)}.dusk .glow{filter:drop-shadow(0 0 16px #ffd75e)}.dusk .meadow>path:first-of-type{fill:#6d7a45}.dusk .meadow>path:last-of-type{fill:#4d5a2b}
 .quiet *,.quiet *::before{animation-play-state:paused!important}.quiet .flap{display:none}.quiet .see{opacity:1!important;animation:none!important}.quiet .hello,.quiet .mine,.quiet .hello h1 span{animation:none!important}
-@media(max-width:899px){.letter{right:20%;width:46px}}
-@media(max-width:760px){.dusk .letter{animation-name:post2}@keyframes post2{0%{opacity:0;scale:.2}100%{opacity:1;translate:-30px -190px;rotate:-8deg}}.hush{right:10px;bottom:10px;width:44px;padding:0;justify-content:center}.hush span{display:none}}
+@media(max-width:760px){.hush{right:10px;bottom:10px;width:44px;padding:0;justify-content:center}.hush span{display:none}}
 
 /* ---------- the spiral notebook that opens ---------- */
 .stage{--grid:linear-gradient(#e3e7ee 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,#e3e7ee 1px,transparent 1px) 0 0/24px 24px,#fffefb;--check:linear-gradient(90deg,#ee9db466 50%,transparent 50%) 0 0/32px 32px,linear-gradient(#ee9db466 50%,transparent 50%) 0 0/32px 32px,#fff4f6;perspective:2200px;padding-top:16px;position:relative;z-index:3}
@@ -77,9 +64,11 @@
 /* on the turning page the locket is flat and shut, which is all anyone sees of it and keeps the turn quick */
 .sheet .locket{perspective:none}.sheet .lid{transform:none!important;transform-style:flat}.sheet .lid img{transform:none;backface-visibility:visible}.sheet .inside{display:none}
 /* the turning sheet, built by notebook.js and removed once it lands */
-/* the cover: worn leather, a carved lotus, and a paper tag */
+/* the cover: worn leather with a carving */
 .front{position:absolute;inset:0;display:none;background:url(cover-leather.webp) 0 0/100% 100%;container-type:size}.front .label{width:min(82cqw,64cqh)}.front img{display:block;width:100%;height:auto}
-.tag{position:absolute;right:4cqw;top:max(26px,4.5cqh);padding:1.15em .9em .7em;background:radial-gradient(circle at 50% .62em,#5b3a1e .2em,transparent .24em),#f3e3bf;color:#4a2a14;font:italic clamp(15.5px,3.7cqw,25px)/1.12 "Fondamento",serif;text-align:center;rotate:5deg;clip-path:polygon(22% 0,50% 3%,79% 0,100% 20%,97% 48%,100% 76%,98% 100%,70% 97%,44% 100%,20% 97%,1% 100%,4% 70%,0 46%,2% 21%)}.tag b{font-weight:400}.tag .tap{display:none}@media(hover:none){.tag .click{display:none}.tag .tap{display:inline}}
+/* where to go next, at the end of the bio */
+.right .onward{display:flex;flex-wrap:wrap;gap:8px;max-width:none;margin-top:20px}.onward .btn{flex:1 1 auto;justify-content:center;min-height:46px;padding:0 13px;border:1.5px solid #a5173f;font-size:15.5px;white-space:nowrap;transition:background-color .2s,color .2s}.right .btn.line{background:#fffdf5;color:#8c1337}.right .btn.line:hover{background:#a5173f;color:#fff}
+@media(min-width:1200px) and (max-width:1339px){.right .onward{gap:6px}.onward .btn{padding:0 8px;font-size:15px}}
 .unlatch{position:absolute;left:50%;top:-20px;width:calc(50% + 20px);height:calc(100% + 40px);display:none;border:0;padding:0;background:none;cursor:pointer;transform:translateZ(60px)}.opening .set .unlatch{display:block}.unlatch:focus-visible{outline:3px solid #fff6e4;outline-offset:4px;border-radius:8px}.right:focus{outline:none}
 .sheet{pointer-events:none;position:absolute;left:50%;top:-20px;transform-style:preserve-3d}.slice{position:absolute;left:0;top:0;transform-origin:0 0;transform-style:preserve-3d;will-change:transform}
 .face{position:absolute;overflow:hidden;backface-visibility:hidden}.aft{transform:rotateY(180deg)}.pane{position:absolute;overflow:hidden}
@@ -92,10 +81,9 @@
 .photos::after,.right::before{content:"";position:absolute;top:0;bottom:0;width:46px;pointer-events:none}.photos::after{right:0;background:linear-gradient(270deg,#8a5a6a38,transparent)}.right::before{left:0;background:linear-gradient(90deg,#8a5a6a38,transparent)}
 .right{position:relative;transform:translateZ(-3px);background:#fffdf5;border-radius:0 12px 12px 0;padding:clamp(26px,2.8vw,40px) clamp(24px,3.4vw,50px) clamp(26px,2.8vw,40px) clamp(46px,5vw,74px);display:flex;flex-direction:column;justify-content:center}
 .rings{position:absolute;left:50%;top:14px;bottom:14px;width:58px;transform:translateX(-50%) translateZ(3px);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='58' height='36'%3E%3Cdefs%3E%3ClinearGradient id='a' x2='0' y2='1'%3E%3Cstop stop-color='%23fff3d0'/%3E%3Cstop offset='.45' stop-color='%23cfa055'/%3E%3Cstop offset='1' stop-color='%23765020'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='8' cy='20' r='5' fill='%233d2413' opacity='.55'/%3E%3Ccircle cx='50' cy='20' r='5' fill='%233d2413' opacity='.55'/%3E%3Crect x='6' y='10' width='46' height='9' rx='4.5' fill='url(%23a)'/%3E%3C/svg%3E") center/58px 36px repeat-y;pointer-events:none}
-.right blockquote{position:relative;margin:0 0 20px;padding:18px 22px 16px;background:#fdeef2;color:#8c1337;font:400 clamp(25px,2.1vw,31px)/1.2 var(--script);text-align:center;text-wrap:balance;-webkit-text-stroke:.3px currentColor;rotate:-.7deg;box-shadow:0 2px 6px #3a142024}.right blockquote::before{content:"";position:absolute;left:50%;top:-11px;width:84px;height:22px;transform:translateX(-50%) rotate(-2deg);background:repeating-linear-gradient(90deg,#dfe7a8 0 8px,#f7f5d2 8px 16px);opacity:.93}
+.right blockquote{position:relative;margin:0 0 20px;padding:18px 22px 16px;background:#fbeef0;color:#6b1730;font:italic 500 clamp(23px,1.9vw,28px)/1.32 var(--serif);text-align:center;text-wrap:balance;rotate:-.7deg;box-shadow:0 2px 6px #3a142024}
 .right>p{margin-top:12px;font-size:clamp(16.5px,1.2vw,17.5px);line-height:1.52;max-width:46ch}
 .right p.seek{margin-top:16px;padding-top:12px;border-top:1.5px solid #c4405f80}.seek b{color:#a5173f;font-weight:650}.right .btn{background:#a5173f}.right .btn:hover{background:var(--wine)}
-.star{position:absolute;pointer-events:none;overflow:visible;filter:drop-shadow(0 2px 2px #7a5a0040)}
 .mypage{width:100%;margin-top:32px;border-radius:14px;rotate:-.6deg;box-shadow:0 14px 30px #3a142040}.mypage+.tack{margin-top:56px}
 @media(min-width:1200px){.stage{--wide:min(100vw - 72px,1340px);width:var(--wide);margin-left:calc((100% - var(--wide))/2)}.right>p{max-width:none}}
 @media(max-width:1199px){.stage{perspective:1500px;--lid:calc((100vw - 2*var(--gut) - 24px)*1.25 + 48px)}.collage{width:calc(100cqw - 24px);margin:0 0 24px;outline-width:5px;box-shadow:0 4px 10px 5px #3a142033}.copy{grid-template-columns:minmax(0,1fr)}.copy{max-width:800px;margin-inline:auto}.copy::before{inset:-13px}
@@ -111,6 +99,8 @@ main{overflow-x:clip}
 /* tablets: the page would be taller than the screen, so the collage sits on the grid paper as a print */
 @media(min-width:600px) and (max-width:1199px){.stage{--lid:780px}.collage{width:min(100cqw - 80px,80cqh - 76px);outline-width:9px;rotate:-1.2deg}.right{padding-inline:clamp(40px,9vw,110px)}.right>p{max-width:none}}
 
-/* The folded page extends invisibly over the intro on stacked layouts. */
-.opening .copy{pointer-events:none}
-.opening .copy .unlatch{pointer-events:auto}
+/* While shut, the hidden pages still reach over the intro and the projects on stacked layouts, so only the cover takes clicks */
+.opening .stage{pointer-events:none}.opening .copy .unlatch{pointer-events:auto}
+/* The pages lie a little behind the notebook's own box in 3D, and in Chrome that box would catch every click meant for them */
+.copy{pointer-events:none}html:not(.opening) .copy>:is(.left,.right){pointer-events:auto}
+@media(prefers-reduced-motion:reduce){.vine .leaf,.vine .flower{transition:none}}

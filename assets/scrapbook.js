@@ -1,13 +1,15 @@
-// Photos can be picked up and moved with a mouse. The vine grows down beside the projects as you scroll.
+// Photos and loose stickers can be picked up and moved with a mouse, and put back with one button. The vine grows down beside the projects as you scroll.
 {
   if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
-    let top = 5;
-    document.querySelectorAll('.scrap').forEach(scrap => {
-      let x = 0, y = 0, start = null;
-      scrap.addEventListener('pointerdown', e => { start = [e.clientX - x, e.clientY - y]; scrap.setPointerCapture(e.pointerId); scrap.classList.add('held'); scrap.style.zIndex = ++top; });
-      scrap.addEventListener('pointermove', e => { if (!start) return; x = e.clientX - start[0]; y = e.clientY - start[1]; scrap.style.translate = `${x}px ${y}px`; });
-      ['pointerup', 'pointercancel'].forEach(t => scrap.addEventListener(t, () => { start = null; scrap.classList.remove('held'); }));
+    const tidy = document.querySelector('.tidy'), pieces = []; let top = 5;
+    document.querySelectorAll('.scrap, .loose').forEach(piece => {
+      let x = 0, y = 0, start = null; const lie = () => { piece.style.translate = x || y ? `${x}px ${y}px` : ''; };
+      piece.addEventListener('pointerdown', e => { if (e.button) return; e.preventDefault(); start = [e.clientX - x, e.clientY - y]; piece.setPointerCapture(e.pointerId); piece.classList.remove('back'); piece.classList.add('held'); piece.style.zIndex = ++top; });
+      piece.addEventListener('pointermove', e => { if (!start) return; x = e.clientX - start[0]; y = e.clientY - start[1]; lie(); tidy.hidden = false; });
+      ['pointerup', 'pointercancel'].forEach(t => piece.addEventListener(t, () => { start = null; piece.classList.remove('held'); }));
+      pieces.push(() => { x = y = 0; piece.classList.add('back'); lie(); });
     });
+    tidy.addEventListener('click', () => { pieces.forEach(home => home()); tidy.hidden = true; });
   }
   const garden = document.querySelector('.garden'), vine = garden.querySelector('.vine'), NS = 'http://www.w3.org/2000/svg';
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;

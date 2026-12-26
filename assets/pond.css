@@ -1,74 +1,104 @@
 /* Home intro, lotuses, bottom icon bar and the Beyond Class scrapbook. Flowers are drawn by lotus.js */
-.home{--serif:"Lora",Georgia,serif;--script:"Meow Script","Sacramento",cursive;--hand:"Delius","Schibsted Grotesk",sans-serif}
-html{scroll-padding:32px 0 128px}
+/* one serif for every title and note, the plain sans for reading, and the pixel letters only where there is something to play with */
+.home{--serif:"Noto Serif Display","Bodoni 72",Georgia,serif;--dip:clamp(200px,100svh - 500px,420px)}/* --dip: how far the notebook reaches up into the intro */
+html{scroll-padding-bottom:128px}
 .still,.live,.ripple,.pads{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.home h2,.right h2{font-family:var(--script);letter-spacing:0}
+/* section titles */
+.home h2{font:500 clamp(40px,4.7vw,64px)/1.06 var(--serif);letter-spacing:-.015em}
 
 /* intro */
-.hero{position:relative;display:grid;min-height:max(560px,100vh);min-height:max(560px,100svh);padding:76px var(--gut) 150px;background:linear-gradient(#2c3a1c,#4b5b2b 55%,var(--moss));color:#fff6e4;overflow:hidden;isolation:isolate}
+.hero{position:relative;display:grid;min-height:max(560px,100vh);min-height:max(560px,100svh);padding:56px var(--gut) var(--dip);background:linear-gradient(#2c3a1c,#4b5b2b 55%,#7c8738);color:#fff6e4;overflow:hidden;isolation:isolate}
 .hero canvas{z-index:-1}
-.top{position:absolute;top:12px;left:0;right:0;display:flex;align-items:center;justify-content:space-between;gap:8px 20px;padding:0 var(--gut)}.top ul{display:flex;gap:clamp(12px,2.6vw,32px)}.top a{display:inline-flex;align-items:center;min-height:44px;color:#fff6e4;text-decoration:none;font-weight:600}.top li a:hover{color:#ffc4d6;text-decoration:underline}
-/* her own lotus drawing: the petals unfold one by one, then it glints. It plays again on hover */
-.top .logo{gap:10px;font:500 clamp(21px,1.9vw,26px)/1.15 var(--serif)}.logo:hover{color:#ffc4f5}.logo svg{flex:none;width:58px;overflow:visible;fill:#ffa6ff}.logo .ring{stroke:#ffa6ff;stroke-width:1.6}
-.logo .petal{transform-origin:102px 122px}.logo .glints path{fill:#fff;opacity:0;transform-box:fill-box;transform-origin:50% 50%}
-.anim .logo .petal{animation:unfold .8s calc(.25s + var(--n)*.13s) cubic-bezier(.3,1.5,.5,1) backwards}.anim .logo .glints path{animation:glint .9s 1.15s ease-in-out}.anim .logo .glints path:nth-child(2){animation-delay:1.35s}.anim .logo .glints path:nth-child(3){animation-delay:1.5s}
-@media(hover:hover){.anim .logo:hover .petal{animation-name:unfold2;animation-delay:calc(var(--n)*.09s)}.anim .logo:hover .glints path{animation-name:glint2;animation-delay:.6s}}
-@keyframes unfold{from{transform:rotate(var(--r)) scale(0)}}@keyframes unfold2{from{transform:rotate(var(--r)) scale(.2)}}@keyframes glint{from,to{opacity:0;scale:.2;rotate:-40deg}50%{opacity:1;scale:1.25}}@keyframes glint2{from,to{opacity:0;scale:.2;rotate:-40deg}50%{opacity:1;scale:1.25}}
+/* the water keeps fading behind the notebook until it is sage */
+.hero+.wrap{position:relative;display:flow-root}.hero+.wrap::before{content:"";position:absolute;z-index:-1;top:-2px;left:calc(50% - 50vw);width:100vw;height:clamp(460px,95vh,960px);background:linear-gradient(#7c8738,#87934f 26%,#93a26e 58%,var(--sage))}
 .hero :focus-visible{outline-color:#ffd3df}
-.hello-in{width:100%;max-width:1160px;margin:auto;text-align:center}
-.seat{display:block;width:clamp(230px,27vw,350px);aspect-ratio:1.36;margin:0 auto clamp(14px,1.8vw,24px)}
+.hello-in{align-self:end;width:100%;max-width:1160px;margin:0 auto;text-align:center}
+.seat{display:block;width:clamp(230px,min(27vw,33svh),350px);aspect-ratio:1.36;margin:0 auto clamp(10px,1.4vw,20px)}
 .hello-in h1{font:500 clamp(29px,3.7vw,49px)/1.2 var(--serif);letter-spacing:-.015em;text-wrap:balance;text-shadow:0 2px 18px #1b270e99}
-.hello-in .hi{display:block;margin-bottom:.2em;padding:.08em .1em 0;font:400 clamp(44px,min(14.2vw,42px + 4.4vw),104px)/1 "Fleur De Leah",cursive;letter-spacing:0;color:#ffd3ec}
-.hello-in p{margin:16px auto 0;max-width:74ch;font:500 clamp(17.5px,1.45vw,20px)/1.5 var(--serif);text-wrap:balance;text-shadow:0 1px 10px #1b270e99}
+.hello-in .hi{display:block;margin-bottom:.2em;padding:.08em .1em 0;font:400 clamp(44px,min(14.2vw,42px + 4.4vw,12svh),104px)/1 "Fleur De Leah",cursive;letter-spacing:0;color:#ffd3ec}
+.hello-in p{margin:12px auto 0;max-width:74ch;font:600 clamp(19px,1.55vw,22px)/1.45 var(--serif);text-wrap:balance;text-shadow:0 1px 10px #1b270e99}
 .hello-in p span{display:block;margin-top:.2em}
-.turn{display:inline-flex;align-items:center;gap:10px;min-height:48px;margin-top:24px;padding:0 24px;border-radius:26px 22px 28px 20px;background:#fffaf0;color:#7c1a3c;font:500 18px/1 var(--serif);text-decoration:none;box-shadow:0 6px 18px #1b270e59;transition:translate .25s,background-color .2s}.turn::after{content:"";width:9px;height:9px;margin-top:-5px;border:solid currentColor;border-width:0 2px 2px 0;rotate:45deg}.turn:hover{translate:0 -3px;background:#f9d3de;color:#7c1a3c}
 
-/* the notebook waits, closed, until you reach it */
-.stage{margin-top:clamp(40px,5vw,72px)}
-.right h2{font-weight:400;font-size:clamp(42px,4.3vw,60px);line-height:1.15;color:#a5173f}
-
-/* lotuses beside the project folders */
-.garden .perch{position:absolute;z-index:4;display:none;width:300px;height:230px;pointer-events:none}
-@media(min-width:1100px){.garden .perch{display:block}.perch.one{right:-128px;top:34%}.perch.two{right:-120px;top:76%}}
+/* the notebook lies shut in the intro, right under the words, and grows as it opens. --shut goes from 1 to 0 */
+.stage{--small:.42;margin-top:calc(26px - var(--dip));scroll-margin-top:0}
+.opening .stage{scale:calc(1 - var(--shut,1)*(1 - var(--small)));rotate:calc(var(--shut,1)*-3deg);transform-origin:50% 0;opacity:0;transition:opacity .7s,translate .35s cubic-bezier(.3,1.4,.5,1)}.opening .stage:has(.set){opacity:1}
+/* a paper tab that says what a click does */
+.unlatch span{position:absolute;left:calc(100% - 8px);top:13%;padding:.5em .8em .55em 1em;border-radius:0 .5em .5em 0;background:#fffaf0;color:#7c1a3c;font:600 calc(19px/var(--small))/1 var(--serif);white-space:nowrap;box-shadow:0 .2em .5em #1b270e59;transition:opacity .2s}.turning .unlatch span{opacity:0}
+@media(hover:hover){.opening .stage:not(.turning):has(.unlatch:hover){translate:0 -8px}.unlatch:hover span{background:#f9d3de}}
+@media(max-width:1199px){.stage{--small:.4}}@media(max-width:599px){.stage{--small:.62}.unlatch span{left:auto;right:-30px;top:5%;border-radius:.5em;font-size:calc(17px/var(--small))}}
+.right h2{margin-bottom:2px;font-size:clamp(35px,3.2vw,45px);line-height:1.15;color:#a5173f}
 
 /* icon bar */
-.dock{position:fixed;z-index:29;left:50%;bottom:14px;translate:-50% 0;padding:9px 14px 7px;border-radius:24px 21px 26px 20px;background:#fffaf0;border:2px solid #f0b3c5;box-shadow:0 2px 3px #3a142026,0 12px 30px #3a14204d}
+.dock{position:fixed;z-index:29;left:50%;bottom:14px;translate:-50% 0;padding:9px 14px 7px;border-radius:16px;background:#fffcf4;box-shadow:0 0 0 1px #64122b2e,0 2px 3px #3a142026,0 12px 30px #3a14204d}
 .dock ul{display:flex;gap:clamp(2px,.8vw,10px)}
-.dock a{display:grid;justify-items:center;gap:3px;width:90px;padding:4px 0 3px;border-radius:14px;color:var(--ink);text-decoration:none;font:14.5px/1.35 var(--hand)}
-.dock svg,.mini{width:50px;height:50px;transition:translate .28s cubic-bezier(.3,1.7,.5,1),scale .28s cubic-bezier(.3,1.7,.5,1),rotate .28s;transform-origin:50% 100%;filter:drop-shadow(0 2px 2px #3a142033)}
+.dock a{display:grid;justify-items:center;gap:3px;width:90px;padding:4px 0 3px;border-radius:14px;color:var(--ink);text-decoration:none;font:550 14px/1.35 "Schibsted Grotesk",sans-serif}
+.dock .tints{position:absolute;width:0;height:0}.dock a svg,.mini{width:50px;height:50px;filter:drop-shadow(0 2px 2px #3a142033);transition:translate .28s cubic-bezier(.3,1.7,.5,1),scale .28s cubic-bezier(.3,1.7,.5,1),rotate .28s;transform-origin:50% 100%}.dock a svg{overflow:visible}
 .mini{display:block;padding:4px 4px 9px;background:#fff;rotate:-4deg}.mini img{width:100%;height:100%;object-fit:cover}
-.dock span{padding:0 8px;border-radius:9px 11px 8px 12px;white-space:nowrap}.dock a:hover{color:var(--ink)}.dock a:hover svg,.dock a:hover .mini{translate:0 -7px;scale:1.14}
-.dock [aria-current] span{background:#a5173f;color:#fff}.dock a:focus-visible{outline-color:#a5173f;outline-offset:1px}
-.home .foot .wrap{padding-bottom:20px}.home .meadow{margin-bottom:96px}.home .foot::after{content:"";position:absolute;left:0;right:0;bottom:0;height:97px;background:#7c8f35;transition:background-color 1.4s}.home .dusk::after{background:#4d5a2b}
+.dock span{padding:0 8px;border-radius:6px;white-space:nowrap}.dock a:hover{color:var(--ink)}.dock a:hover svg,.dock a:hover .mini{translate:0 -7px;scale:1.14}
+.dock [aria-current] span{background:#f9dbe3;color:var(--wine)}.dock a:focus-visible{outline-color:#a5173f;outline-offset:1px}
 @media(max-width:1020px){.hush{bottom:128px;width:44px;padding:0;justify-content:center}.hush span{display:none}}
 
-/* Beyond Class: an open scrapbook on pink gingham */
-.home .page{padding-top:clamp(40px,5vw,72px)}
-.page h2{text-align:center}.page .lead{margin:14px auto 0;text-align:center;font:19px/1.5 var(--hand);color:#6b2a44;max-width:44ch}
-.album{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:clamp(28px,4vw,48px);border-radius:14px;background:#fffaf0;box-shadow:0 0 0 9px #a94a68,0 3px 0 12px #8a3853,0 24px 44px #3a142059}
-.leaf-l,.leaf-r{position:relative;display:flex;flex-direction:column;gap:clamp(36px,4vw,56px);padding:clamp(34px,4vw,56px) clamp(18px,3.2vw,46px) clamp(40px,4vw,60px)}
-.leaf-l{background:linear-gradient(270deg,#8a5a6a40,transparent 46px),radial-gradient(#e6cdb7 1.1px,transparent 1.5px) 0 0/20px 20px;border-radius:14px 0 0 14px}
-.leaf-r{justify-content:space-between;background:linear-gradient(90deg,#8a5a6a40,transparent 46px),linear-gradient(#a9bcae40 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,#a9bcae40 1px,transparent 1px) 0 0/24px 24px;border-radius:0 14px 14px 0}
-.memo{position:relative}.memo .scrap{position:relative;width:100%}.memo .scrap img{height:auto}
-.note{position:relative;z-index:2;background:#fff6d6;padding:18px 20px 20px;box-shadow:0 1px 2px #3a142026,0 7px 16px #3a14202b}
-.note.pinkish{background:#fbdde6}.note.blueish{background:#dcebf5}
-.note h3{font:500 clamp(20px,1.8vw,23px)/1.25 "Lora",Georgia,serif;color:var(--wine);letter-spacing:0}.note h3 a{text-decoration-color:#c23a6880;text-decoration-thickness:2px}
-.note p{margin-top:8px;font-size:16px;line-height:1.5}.note .when{margin-top:4px;font:15.5px/1.45 var(--hand);color:#7a3550}
-.hack{padding-right:16%}.hack .scrap{--a:1.64}.hack .note{width:86%;margin:-34px 0 0 32%;rotate:1.2deg}
-.nsa .scrap{--a:2.1}.nsa .note{width:max-content;max-width:88%;margin:-26px 0 0 4%;rotate:-1.6deg}
-.ta{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center}.ta .scrap{--a:.8}.ta .scrap img{object-position:5% 50%}.ta .note{margin:34px 0 0 -24px;rotate:-1deg}
-.hearts-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.hearts-row .scrap{padding:7px 7px 8px}.hearts-row .scrap:nth-child(2){top:16px}.hearts-row figcaption{font:14px/1.3 var(--hand)}.hearts-row .tape::before{width:58px;height:20px;top:-10px}
-.abroad .note{margin:26px 4% 0 8%;rotate:.9deg}
-.bhatti-m{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);align-items:end}.bhatti-m .note{margin:0 0 -18px -26px;rotate:1.4deg}
-.vlog{width:72%;margin:8px 0 0 auto}.vlog .note{rotate:-1.6deg}
+/* Beyond Class: an album on a band of near-white pink, with lace along both edges. The photos can be moved */
+.home .page{--blush:#fdf3f4;margin:clamp(128px,14vw,204px) calc(50% - 50vw) 0;padding:clamp(56px,6vw,92px) max(var(--gut),50vw - 556px) clamp(72px,8vw,120px);border-radius:0;background:var(--blush)}
+.home .page h2{display:flex;align-items:center;justify-content:center;gap:.28em}
+.page .lead{margin:12px auto 0;text-align:center;font:italic 500 23px/1.4 var(--serif);color:#6b2a3c;max-width:44ch}
+.page .move{display:none;align-items:center;justify-content:center;gap:4px 12px;max-width:none;min-height:44px;margin-top:16px;color:#8c3a52;text-align:center}
+.tidy{min-height:44px;padding:0 8px;border:0;background:none;color:var(--wine);font:inherit;text-decoration:underline;text-underline-offset:4px;cursor:pointer}.tidy[hidden]{display:none}
+@media(hover:hover) and (pointer:fine){.page .move{display:flex}}
+.album{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:clamp(30px,3.4vw,48px);color:var(--ink);isolation:isolate;border-radius:10px;box-shadow:0 22px 50px #8a4a5a47,0 2px 6px #8a4a5a26}
+/* two pages on a gold spiral, plain paper on the left and gingham on the right. The lines at the outer edges are the pages underneath */
+.album .side{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:clamp(44px,4.4vw,64px);padding:clamp(44px,4.4vw,64px) clamp(20px,3.6vw,50px)}
+.album .one{padding-right:clamp(40px,4.6vw,66px);border-radius:10px 0 0 10px;background:linear-gradient(270deg,#5b34402e,transparent 44px),#fffcf4;box-shadow:-3px 3px 0 #efe5d2,-6px 6px 0 #dccfb8,0 3px 0 #efe5d2,0 6px 0 #dccfb8}
+.album .two{padding-left:clamp(40px,4.6vw,66px);border-radius:0 10px 10px 0;--c:#d9a0ac3d;background:linear-gradient(90deg,#5b34402e,transparent 44px),linear-gradient(90deg,var(--c) 50%,transparent 50%) 0 0/28px 28px,linear-gradient(var(--c) 50%,transparent 50%) 0 0/28px 28px,#fbf1ee;box-shadow:3px 3px 0 #efe5d2,6px 6px 0 #dccfb8,0 3px 0 #efe5d2,0 6px 0 #dccfb8}
+.coil{position:absolute;z-index:2;left:50%;top:16px;bottom:16px;width:58px;translate:-50% 0;pointer-events:none;--ring:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='58' height='36'%3E%3Cdefs%3E%3ClinearGradient id='a' x2='0' y2='1'%3E%3Cstop stop-color='%23fff3d0'/%3E%3Cstop offset='.45' stop-color='%23cfa055'/%3E%3Cstop offset='1' stop-color='%23765020'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='8' cy='20' r='5' fill='%233d2413' opacity='.55'/%3E%3Ccircle cx='50' cy='20' r='5' fill='%233d2413' opacity='.55'/%3E%3Crect x='6' y='10' width='46' height='9' rx='4.5' fill='url(%23a)'/%3E%3C/svg%3E");background:var(--ring) center/58px 36px round}
+/* gold clips hold the pages, and a photo here and there */
+.album .one::after,.album .two::after,.clipped::before{content:"";position:absolute;z-index:3;width:78px;height:61px;background:url(bits/clip-gold.webp) 0 0/100% 100%;filter:drop-shadow(0 2px 2px #3a142059);pointer-events:none}
+.album .one::after{left:-48px;top:34%;rotate:-90deg}.album .two::after{right:-48px;top:62%;rotate:90deg}.clipped::before{left:50%;top:-42px;translate:-50% 0}
+.memo{position:relative}
+.memo .scrap{position:relative;width:100%;padding:9px;box-shadow:0 1px 2px #3a142040,0 10px 18px -6px #3a142059}.memo .scrap img{height:auto}
+.cap{margin-top:18px}.cap h3,.lines h3{font:600 25px/1.2 var(--serif);letter-spacing:0;color:var(--wine)}.memo h3 a{text-decoration-color:#c98a99;text-decoration-thickness:1.5px;text-underline-offset:5px}
+.cap p{margin-top:8px;line-height:1.55}.cap .when{margin-top:4px;font-size:16px;color:var(--soft)}
+.hack .scrap{--a:1.9}.nsa .scrap{--a:1.62}
+.ta,.vlog{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(18px,2.2vw,30px);align-items:center}.ta .cap,.vlog .cap{margin-top:0}
+.vlog{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)}
+.ta .scrap{--a:.84}.ta .scrap img{object-position:0 50%}
+/* a postcard: the message on the left, the role where the address goes */
+.stamps{position:relative;z-index:5;display:flex;justify-content:center;gap:clamp(4px,.8vw,12px);width:92%;margin:0 auto -34px}
+.memo .stamp{--p:9px;flex:1 1 0;padding:11px 11px 9px;background:#f6ecdc;box-shadow:none;-webkit-mask:radial-gradient(circle,transparent 3px,#000 3.4px) calc(var(--p)/-2) calc(var(--p)/-2)/var(--p) var(--p) round,linear-gradient(#000 0 0) 50%/calc(100% - 2*var(--p)) calc(100% - 2*var(--p)) no-repeat;mask:radial-gradient(circle,transparent 3px,#000 3.4px) calc(var(--p)/-2) calc(var(--p)/-2)/var(--p) var(--p) round,linear-gradient(#000 0 0) 50%/calc(100% - 2*var(--p)) calc(100% - 2*var(--p)) no-repeat}
+.stamps .wide{flex-grow:1.36;--a:1.45}.stamps figcaption{margin-inline:-4px}
+/* a moved stamp stays on top of the cards after it, and the postcard stays under its stamps */
+.postcard:has([style*="z-index"]){z-index:4}
+.stamps{filter:drop-shadow(0 2px 2px #3a14204d)}.stamp figcaption{font:italic 600 19px/1.15 var(--serif);color:#6b2a3c}
+.postcard{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);padding:56px 20px 24px;border-radius:3px;background:#fffaee;box-shadow:0 1px 2px #3a142040,0 12px 20px -8px #3a142066;rotate:.7deg}
+.postcard>p{padding-right:18px;font-size:16.5px;line-height:1.55}.to{padding-left:18px;border-left:1.5px solid #cdb8a4}
+.to .stamp{width:104px;margin:0 0 0 auto;background:#eedfc8}.to .stamp figcaption{font-size:19px}
+.postmark{position:absolute;right:74px;top:66px;width:138px;height:auto;color:#4b5b8a;opacity:.72;rotate:-9deg;pointer-events:none}.postmark text{fill:currentColor;font:600 15px "Schibsted Grotesk",sans-serif}
+/* ruled like an address */
+.lines{margin-top:12px;--l:31px;background:linear-gradient(transparent calc(var(--l) - 1.5px),#cdb8a4 0) 0 0/100% var(--l)}.lines h3{line-height:var(--l);font-size:23px}.lines h3 a{text-decoration-color:transparent}.lines h3 a:hover{text-decoration-color:currentColor}.lines .when{margin:0;font-size:16px;line-height:var(--l);color:var(--soft)}
+/* a pile of photos beside a torn note */
+.bhatti-m{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);align-items:center}
+.pile{position:relative;padding-bottom:64px}.pile .scrap{--a:.86}.memo .pile .under{position:absolute;right:-16px;bottom:-14px;z-index:1;width:56%;--a:1.06;padding:7px}
+/* the jacket hangs in a carved frame, the close-up on a paper clip */
+.memo .framed{padding:0;background:none;box-shadow:none;aspect-ratio:397/418;filter:drop-shadow(0 8px 8px #3a14204d)}.memo .framed img{position:absolute;left:20%;top:19.7%;width:61%;height:64%;object-position:50% 40%}.memo .framed .carved{left:0;top:0;width:100%;height:100%}
+.pile .under::before{content:"";position:absolute;z-index:2;left:14%;top:-26px;width:26px;height:58px;background:url(bits/paperclip.webp) 0 0/100% 100%;rotate:-8deg;filter:drop-shadow(0 1px 1px #3a142059)}
+.torn{position:relative;z-index:0;margin-left:-6px;filter:drop-shadow(0 2px 3px #3a142040)}.torn .cap{margin:0;padding:24px 18px 28px 32px;background:#fffdf7;clip-path:polygon(0 2%,6% 0,17% 1.6%,29% .2%,41% 1.8%,55% .4%,68% 1.9%,82% .3%,93% 1.6%,100% .5%,99% 14%,100% 29%,98.6% 45%,100% 61%,98.8% 78%,100% 97%,91% 98.4%,80% 97.2%,69% 99.4%,57% 97.6%,44% 99.8%,31% 98%,19% 100%,8% 98.2%,0 99.6%,1.2% 82%,0 66%,1.4% 49%,0 33%,1.2% 17%)}
+.torn .cap p:last-child{font-size:16.5px}
+/* the camera behind @subisfilm */
+.album .cam{position:relative;width:100%;aspect-ratio:381/243;rotate:-4deg;filter:drop-shadow(0 8px 9px #3a142059)}.cam img{position:absolute;left:11.2%;top:33%;width:46.6%;height:55.5%;object-fit:cover;pointer-events:none}.cam .body{left:0;top:0;width:100%;height:100%}
+.vlog .cap{padding:20px 16px 22px 20px;background:#fffdf7;border-radius:3px;box-shadow:0 1px 2px #3a142040,0 8px 14px -8px #3a142059;rotate:1deg}
+/* loose stickers to push around */
+.loose{position:absolute;z-index:3;width:clamp(52px,5vw,70px);aspect-ratio:1}.loose>img:only-child{display:block;width:100%;height:100%;object-fit:contain;overflow:visible;pointer-events:none;filter:drop-shadow(0 2px 2px #3a142066)}
+.l1{right:4%;top:-32px;rotate:8deg}.l2{left:2.4%;bottom:-24px;rotate:-12deg}
+@media(hover:hover) and (pointer:fine){.loose{cursor:grab;touch-action:none}.loose.held{cursor:grabbing}}
+.back.scrap,.back.loose{transition:translate .5s cubic-bezier(.3,1.2,.5,1)}
 .anim .memo.see.in .scrap{animation:drop .75s cubic-bezier(.2,1.5,.4,1) backwards}
-@media(max-width:899px){.album{grid-template-columns:minmax(0,1fr)}.leaf-l{border-radius:14px 14px 0 0;background:radial-gradient(#e6cdb7 1.1px,transparent 1.5px) 0 0/20px 20px}.leaf-r{border-radius:0 0 14px 14px;border-top:2px dashed #c98aa0;background:linear-gradient(#a9bcae40 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,#a9bcae40 1px,transparent 1px) 0 0/24px 24px}}
+/* one page above the other, with the rings in between */
+@media(max-width:899px){.album{grid-template-columns:minmax(0,1fr);max-width:640px;margin-inline:auto}.album .side{padding:44px clamp(18px,5vw,48px) 56px}.album .one{border-radius:10px 10px 0 0;background:linear-gradient(0deg,#5b34402e,transparent 40px),#fffcf4;box-shadow:0 0 0 1px #efe5d2}.album .two{padding-top:64px;border-radius:0 0 10px 10px;background:linear-gradient(180deg,#5b34402e,transparent 40px),linear-gradient(90deg,var(--c) 50%,transparent 50%) 0 0/28px 28px,linear-gradient(var(--c) 50%,transparent 50%) 0 0/28px 28px,#fbf1ee;box-shadow:0 3px 0 #efe5d2,0 6px 0 #dccfb8}
+.coil{position:relative;left:0;top:0;bottom:auto;width:auto;height:0;translate:none;background:none}.coil::before{content:"";position:absolute;left:10px;right:10px;top:-29px;height:58px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='58'%3E%3Cdefs%3E%3ClinearGradient id='a'%3E%3Cstop stop-color='%23fff3d0'/%3E%3Cstop offset='.45' stop-color='%23cfa055'/%3E%3Cstop offset='1' stop-color='%23765020'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='20' cy='8' r='5' fill='%233d2413' opacity='.55'/%3E%3Ccircle cx='20' cy='50' r='5' fill='%233d2413' opacity='.55'/%3E%3Crect x='10' y='6' width='9' height='46' rx='4.5' fill='url(%23a)'/%3E%3C/svg%3E") 50% 0/36px 58px round}
+.album .one::after,.album .two::after{display:none}}
 @media(max-width:760px){
-.hero{padding:70px 20px 150px}.top{padding:0 16px}.top .logo{gap:8px;font-size:19px;line-height:1.1}.logo svg{width:50px}.logo span{width:min-content}.top li a{font-size:15px}
-.dock{bottom:8px;padding:6px 6px 5px}.dock ul{gap:0}.dock a{width:clamp(58px,18vw,82px);font-size:12.5px}.dock span{padding:0 3px}.dock svg,.mini{width:42px;height:42px}.hush{bottom:104px}
-.home .page{padding-inline:20px}.album{box-shadow:0 0 0 6px #a94a68,0 18px 34px #3a142059}
-.ta,.bhatti-m{grid-template-columns:minmax(0,1fr)}.ta .scrap{--a:1.58}.ta .note{margin:-22px 0 0 10%}.bhatti-m .scrap{width:80%}.bhatti-m .note{margin:-40px 0 0 12%}.vlog{width:88%}.hack{padding-right:6%}.hack .note{width:90%;margin-left:16%}
+.hero{padding:64px 20px var(--dip)}
+.dock{bottom:8px;padding:6px 6px 5px}.dock ul{gap:0}.dock a{width:clamp(58px,18vw,82px);font-size:12.5px}.dock span{padding:0 3px}.dock a svg,.mini{width:42px;height:42px}.hush{bottom:104px}
 }
-@media(max-width:374px){.top{padding:0 10px}.top ul{gap:9px}.top li a{font-size:14px}.top .logo{gap:7px;font-size:17px}.logo svg{width:42px}}
-.quiet .logo .glints{display:none}.quiet .logo .petal{animation:none}
-@media(max-height:760px){.hero{padding-bottom:132px}.seat{width:min(clamp(150px,27vw,350px),31vh);margin-bottom:10px}.hello-in .hi{font-size:min(14.2vw,11.5vh);margin-bottom:.12em}.hello-in p{margin-top:10px}.turn{margin-top:16px}}
+@media(max-width:480px){.bhatti-m,.ta,.vlog{grid-template-columns:minmax(0,1fr)}.ta .scrap{width:74%}.stamps{width:100%;margin-bottom:-26px}.memo .stamp{padding:9px 8px 7px}.stamps figcaption{font-size:16px}.pile{width:84%}.torn{margin:-8px 0 0}.postcard{grid-template-columns:minmax(0,1fr);padding:44px 20px 24px}.postcard>p{padding:0 0 16px}.to{min-height:0;padding:16px 0 0;border-left:0;border-top:1.5px solid #cdb8a4}.postmark{top:auto;right:70px;bottom:166px}}
+@media(prefers-reduced-motion:reduce){.back.scrap,.back.loose{transition:none}}

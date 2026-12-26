@@ -1,19 +1,14 @@
 // Motion for the homepage: things appear as you scroll, and the cursor leaves a trail of glitter.
 // Nothing here runs for visitors who ask their device for less motion. "Pause animation" stops everything.
 {
-  const root = document.documentElement, footer = document.querySelector('.foot'), knock = footer.querySelector('.knock');
-  const toggleNight = () => {
-    const night = footer.classList.toggle('dusk');
-    knock.setAttribute('aria-pressed', night); knock.textContent = night ? 'Say goodnight' : 'Knock on the door';
-  };
-  knock.addEventListener('click', toggleNight); footer.querySelector('.house').addEventListener('click', toggleNight);
+  const root = document.documentElement;
 
   if (root.classList.contains('anim')) {
     const seen = new IntersectionObserver(entries => entries.forEach(entry => {
       if (!entry.isIntersecting) return;
       entry.target.classList.add('in'); seen.unobserve(entry.target);
     }), { rootMargin: '0px 0px -9% 0px' });
-    document.querySelectorAll('.garden h2, .page h2, .plain h2, .foot h2, .entry, .spec, .memo, .job, .school, .kit').forEach(el => {
+    document.querySelectorAll('.garden h2, .page h2, .board h2, .foot h2, .entry, .spec, .memo, .school, .kit').forEach(el => {
       el.style.setProperty('--d', Math.min(5, [...el.parentElement.children].indexOf(el))); el.classList.add('see'); seen.observe(el);
     });
 
@@ -25,7 +20,7 @@
     // The glitter: a dense ribbon of fine dust behind the cursor, with a few larger stars in it.
     const sparks = [], dust = []; let from = null, tip = null, tipTime = -9;
     const DARK = ['#ffffff', '#ffffff', '#fff6c9', '#ffd9ea'], LIGHT = ['#d6336c', '#e2679a', '#c98a10', '#a5173f', '#e8a417'];
-    const inks = target => target.closest?.('.garden, .right, .left, .page, .plain, .foot:not(.dusk), .dock') ? LIGHT : DARK;
+    const inks = target => target.closest?.('.garden, .right, .left, .page, .board, .foot, .dock, .top.on') ? LIGHT : DARK;
     const bell = () => (Math.random() + Math.random() + Math.random()) / 1.5 - 1;
     const sparkle = (x, y, ink, n = 1, push = 22) => { while (n-- && sparks.length < 120) { const a = rand(0, 6.3), v = rand(.2, 1) * push; sparks.push({ x: x + rand(-5, 5), y: y + rand(-5, 5), vx: Math.cos(a) * v, vy: Math.sin(a) * v + 12, life: 1, s: rand(1.6, 4), c: pick(ink) }); } };
     addEventListener('pointermove', e => {
@@ -45,11 +40,6 @@
       const t = now / 1000, dt = Math.min(.05, t - last); last = t;
       const moved = scrollY - lastScroll; lastScroll = scrollY;
       f.clearRect(0, 0, W, H);
-      if (footer.classList.contains('dusk')) {
-        const r = footer.getBoundingClientRect();
-        for (let i = 0; i < 26; i++) { const x = W * ((i * .137 + .03 * Math.sin(t * .5 + i)) % 1), y = r.bottom - 40 - ((i * 53) % 300) - 22 * Math.sin(t * .8 + i * 1.7), on = .5 + .5 * Math.sin(t * 2 + i * 2.3); f.globalAlpha = on; f.fillStyle = '#fff3a0'; f.shadowColor = '#ffe95c'; f.shadowBlur = 14; f.beginPath(); f.arc(x, y, 2.8, 0, 7); f.fill(); }
-        f.shadowBlur = 0; f.globalAlpha = 1;
-      }
       for (let i = sparks.length; i--;) {
         const s = sparks[i]; s.life -= dt * 1.15; if (s.life <= 0) { sparks.splice(i, 1); continue; }
         s.x += s.vx * dt; s.y += s.vy * dt - moved; f.globalAlpha = s.life; f.fillStyle = s.c; star(s.x, s.y, s.s * (.9 + s.life * 1.3));

@@ -217,14 +217,8 @@
       const f = plan.flowers[0], small = W < 760;
       [[.03, .87, .13, .4, 2], [.16, .95, .1, 2.2, 0], [.97, .84, .14, 2.8, 2], [.83, .94, .1, .9, 0], [.93, .12, .06, 1.4, 2]].forEach(([x, y, r, a, c]) => pad(g, x * W, y * H, r * W * (small ? 1.7 : 1), a, rnd, c));
       pad(g, f.x, f.y + f.s * .2, f.s * 1.12, .5, rnd, 2);
-      // Fades into the green page below, so there is no hard line.
-      const fade = g.createLinearGradient(0, H * .86, 0, H); fade.addColorStop(0, 'rgba(124,135,56,0)'); fade.addColorStop(1, '#7c8738'); g.fillStyle = fade; g.fillRect(0, H * .86, W, H * .14);
+      // Ends in one flat color, the first color of the fade to sage in pond.css, so there is no hard line.
+      const fade = g.createLinearGradient(0, H * .7, 0, H); fade.addColorStop(0, 'rgba(124,135,56,0)'); fade.addColorStop(.55, 'rgba(124,135,56,.42)'); fade.addColorStop(1, '#7c8738'); g.fillStyle = fade; g.fillRect(0, H * .7, W, H * .3);
     }
   });
-
-  document.querySelectorAll('.perch').forEach((box, i) => scene(box, {
-    layout: (W, H) => { const f = { x: W / 2, y: H * .68, s: W * .25, side: i % 2 ? -1 : 1 }; return { flowers: [f], path: loopAround(f, i % 2 ? -1 : 1, [[f.x - (i % 2 ? -1 : 1) * W * .5, f.y + f.s * .4, 0]]) }; },
-    loop: 9, orbit: 1.6, comet: 1.2,
-    paint: (g, W, H, plan, rnd) => pad(g, plan.flowers[0].x, plan.flowers[0].y + plan.flowers[0].s * .2, plan.flowers[0].s * 1.3, .7 + i, rnd, 2)
-  }));
 }

@@ -8,7 +8,7 @@
 .case-nav a{display:flex;align-items:center;min-height:44px;padding:0 12px;white-space:nowrap;text-decoration:none;font-size:15px;color:var(--soft);border-radius:10px}
 .case-nav a:focus-visible{outline-offset:-3px}
 .case-nav a[aria-current]{color:#64122b;font-weight:650;background:var(--tint)}
-.case-body section{padding-top:clamp(64px,8vw,104px);scroll-margin-top:40px}
+.case-body section{padding-top:clamp(64px,8vw,104px);scroll-margin-top:0}
 .case-body section>p{margin-top:18px}
 .case-body .lead{font-size:clamp(19px,1.7vw,22px);line-height:1.5;max-width:58ch}
 .case-body .sub{margin-top:52px;font-size:22px}
@@ -96,3 +96,6 @@
 /* not .reqs li: Safari stacks animated items of a two-column list into one column, over the next heading */
 .case-body figure,.steps li,.story li,.screens li{animation:lift linear both;animation-timeline:view();animation-range:entry 0% entry 45%}
 }}
+/* Toss a Wish cover: the prototype’s own scene, edge to edge */
+.dusk-cover{background:#2d5269}.dusk-cover .fountain{inset:0;width:100%;height:100%;object-fit:cover;object-position:0 50%}
+@media(max-width:760px){.dusk-cover .fountain{inset:0;width:100%;height:100%;object-position:19% 50%}}

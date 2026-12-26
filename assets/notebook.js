@@ -1,24 +1,33 @@
-// The notebook opening: one soft sheet. Its front is the gingham cover, its back is the photo page, and the bio is already underneath.
+// The notebook: it rests in the intro, shut and small, and grows as it opens. A click on the cover opens it, or on Profile
+// in the icon bar, and then it stays open.
+// The turn is one soft sheet. Its front is the cover, its back is the photo page, and the bio is already underneath.
 // The sheet is cut into thin slices that each tilt a little more than the last, so together they bend like paper.
-// The fold lines fan out slightly, which makes the bottom corner lift first. Nothing here changes the finished page.
+// The fold lines fan out slightly, which makes the bottom corner lift first.
 {
-  const TURN = 1500, SLICES = 26, CURL = .56, FAN = 12, REST = 0;
+  const TURN = 1500, SLICES = 26, CURL = .56, FAN = 12;
   const root = document.documentElement, stage = document.querySelector('.stage'), copy = stage.querySelector('.copy');
   const left = copy.querySelector('.left'), right = copy.querySelector('.right'), rad = Math.PI / 180;
   const clamp = n => Math.min(1, Math.max(0, n)), smooth = n => (n = clamp(n)) * n * (3 - 2 * n), mix = (a, b, n) => a + (b - a) * n;
   const make = (name, parent) => { const el = document.createElement('div'); el.className = name; parent.append(el); return el; };
-  let sheet = null, cast = null, flat = null, frame = 0, done = false;
+  const latch = copy.querySelector('.unlatch');
+  const stacked = () => matchMedia('(max-width: 1199px)').matches;
+  const still = () => !root.classList.contains('anim') || root.classList.contains('quiet');
+  let sheet = null, cast = null, flat = null, pose = null, frame = 0, width = innerWidth;
+  let state = root.classList.contains('opening') ? 'shut' : 'open'; // shut, turning or open
+  // The shut book is far smaller than the open one, so the page below moves up to meet it. n = 1 is shut.
+  const tuck = n => {
+    const css = getComputedStyle(stage), small = parseFloat(css.getPropertyValue('--small')) || 1, tall = stage.offsetHeight - (stacked() ? right.offsetHeight - 8 : 0);
+    stage.style.setProperty('--shut', n); stage.style.marginBottom = n ? n * (tall * small - stage.offsetHeight) + 'px' : '';
+  };
 
-  const finish = () => {
-    if (done) return;
-    done = true; cancelAnimationFrame(frame); 
-    sheet?.remove(); cast?.remove(); ['--shift', '--edge', '--tail'].forEach(name => copy.style.removeProperty(name));
-    root.classList.remove('opening'); dispatchEvent(new Event('notebook-open'));
+  const clear = () => {
+    cancelAnimationFrame(frame); sheet?.remove(); cast?.remove(); sheet = cast = flat = pose = null;
+    ['--shift', '--edge', '--tail'].forEach(name => copy.style.removeProperty(name)); tuck(0);
   };
 
   // Returns pose(t): t = 0 is the resting cover, t = 1 is flat open.
   const build = () => {
-    const tall = matchMedia('(max-width: 1199px)').matches, rim = tall ? 13 : 20;
+    const tall = stacked(), rim = tall ? 13 : 20;
     // "along" runs from the rings to the loose edge, "across" runs beside the rings.
     const along = (tall ? left.offsetHeight : left.offsetWidth) + rim, across = (tall ? copy.offsetWidth : copy.offsetHeight) + rim * 2;
     const tail = tall ? Math.max(0, right.offsetHeight - left.offsetHeight) : 0;
@@ -75,6 +84,7 @@
       copy.style.setProperty('--shift', 1 - slide);
       copy.style.setProperty('--edge', mix(8, along - 1, landed * landed * (3 - 2 * landed)) + 'px');
       copy.style.setProperty('--tail', tail * (1 - slide) + 'px');
+      tuck(1 - slide);
       const near = clamp(height / (along * .4));
       cast.style.opacity = (near * .9 * clamp(ridge / 90)).toFixed(3);
       cast.style.transform = tall ? `translateY(${ridge - 70}px) rotate(${-slant}deg)` : `translateX(${ridge - 70}px) rotate(${slant}deg)`;
@@ -82,52 +92,54 @@
     };
   };
 
-  // The notebook lies still and closed until the reader clicks it.
-  if (root.classList.contains('opening')) {
-    const latch = copy.querySelector('.unlatch');
-    let pose = null, asked = false, turning = false, width = innerWidth;
-    const prepare = () => { sheet?.remove(); cast?.remove(); pose = build(); pose(REST); copy.classList.add('set'); right.inert = true; };
-    const turn = () => {
-      if (turning || done || !pose) return;
-      const byKey = latch.matches(':focus-visible');
-      right.inert = false; if (byKey) right.focus({ preventScroll: true });
-      if (root.classList.contains('quiet')) return finish();
-      turning = true; flat.remove(); let start = 0;
-      const tick = now => {
-        if (done) return;
-        start ||= now;
-        const n = clamp((now - start) / TURN);
-        if (n === 1) return finish();
-        pose(mix(REST, 1, smooth(n))); frame = requestAnimationFrame(tick);
-      };
-      frame = requestAnimationFrame(tick);
+  const rest = () => { flat.style.display = ''; pose(0); state = 'shut'; right.inert = true; };
+  const lay = () => { stage.classList.remove('turning'); clear(); root.classList.remove('opening'); right.inert = false; state = 'open'; dispatchEvent(new Event('notebook-open')); };
+  const prepare = () => { clear(); root.classList.add('opening'); copy.classList.add('set'); pose = build(); rest(); };
+  const turn = () => {
+    state = 'turning'; stage.classList.add('turning'); flat.style.display = 'none'; let start = 0;
+    const tick = now => {
+      start ||= now;
+      const n = clamp((now - start) / TURN);
+      if (n === 1) return lay();
+      pose(smooth(n)); frame = requestAnimationFrame(tick);
     };
-    latch.addEventListener('click', turn);
-    const load = () => {
-      if (asked) return; asked = true;
-      const ready = Promise.all([document.fonts?.ready, ...[...copy.querySelectorAll('.photos img, .front img')].map(img => img.decode().catch(() => {}))]);
-      Promise.race([ready, new Promise(go => setTimeout(go, 1500))]).then(() => { if (!done) prepare(); });
-    };
-    // Only a change of width matters: phones also "resize" when their address bar slides away.
-    const refit = () => { if (innerWidth === width) return; width = innerWidth; turning ? finish() : pose && prepare(); };
-    addEventListener('resize', refit); addEventListener('notebook-open', () => { removeEventListener('resize', refit); reach.disconnect(); }, { once: true });
-    const reach = new IntersectionObserver(([entry]) => { if (entry.isIntersecting) load(); }, { rootMargin: '400px' });
-    reach.observe(stage);
-    // Get it ready while the visitor is still on the intro, once the lotus has had its moment.
-    setTimeout(load, 3200);
-    // Pause while it is turning: jump to open. Pause while it is closed: it stays closed until clicked.
-    document.querySelector('.hush').addEventListener('click', () => { if (turning) finish(); });
+    frame = requestAnimationFrame(tick);
+  };
+
+  let wanted = location.hash === '#about';
+  const open = () => {
+    if (state !== 'shut') return;
+    if (!pose) { wanted = true; return; }
+    const byKey = latch.matches(':focus-visible');
+    right.inert = false; if (byKey) right.focus({ preventScroll: true });
+    still() ? lay() : turn();
+  };
+  latch.addEventListener('click', () => {
+    scrollTo({ top: stage.getBoundingClientRect().top + scrollY - (parseFloat(getComputedStyle(root).scrollPaddingTop) || 24), behavior: still() ? 'instant' : 'smooth' }); open();
+  });
+  document.querySelectorAll('a[href="#about"]').forEach(a => a.addEventListener('click', open));
+  // The words on the right page can still change height while the book is shut.
+  new ResizeObserver(() => { if (state === 'shut') tuck(1); }).observe(right);
+  // Only a change of width matters: phones also "resize" when their address bar slides away.
+  addEventListener('resize', () => { if (innerWidth === width) return; width = innerWidth; if (state === 'turning') lay(); else if (state === 'shut') pose ? prepare() : tuck(1); });
+  // Pause while it is turning: jump to the end of the turn.
+  document.querySelector('.hush').addEventListener('click', () => { if (state === 'turning') lay(); });
+
+  if (state === 'shut') {
+    tuck(1);
+    const ready = Promise.all([document.fonts?.ready, ...[...copy.querySelectorAll('.photos img, .front img')].map(img => img.decode().catch(() => {}))]);
+    Promise.race([ready, new Promise(go => setTimeout(go, 1500))]).then(() => { prepare(); if (wanted) open(); });
   }
 }
-// The locket in the collage: shut until the notebook is open and the locket itself is on screen, then the lid swings open once.
+// The locket in the collage: shut until the notebook is open and the locket itself is on screen, then the lid swings open.
 {
   const root = document.documentElement, locket = document.querySelector('.left .locket');
   if (root.classList.contains('anim')) {
     const open = () => { locket.classList.add('open'); seen.disconnect(); };
     const seen = new IntersectionObserver(([entry]) => { if (entry.isIntersecting) setTimeout(open, 450); }, { threshold: 1, rootMargin: '0px 0px -90px' });
-    const watch = () => seen.observe(locket);
-    root.classList.contains('opening') ? addEventListener('notebook-open', watch, { once: true }) : watch();
-    // Pause shows it open straight away, and it stays open afterwards.
+    addEventListener('notebook-open', () => seen.observe(locket), { once: true });
+    if (!root.classList.contains('opening')) seen.observe(locket);
+    // Pause shows it open straight away.
     document.querySelector('.hush').addEventListener('click', open);
   }
 }

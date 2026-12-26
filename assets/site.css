@@ -98,7 +98,7 @@ section{padding-top:var(--gap)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 /* case study pages share the scrapbook colors, but stay plain and easy to read */
 body:not(.home){--ink:#3a1420;--soft:#5e4b4c;--line:#e2d3bf;--tint:#fbdde7;background:#fdf6e6}
-body:not(.home) h1,body:not(.home) h2{color:#64122b}body:not(.home) .foot{background:#64122b}body:not(.home) .foot h2{color:#fff}body:not(.home) .btn{background:#64122b}body:not(.home) .btn:hover{background:var(--accent)}
+body:not(.home) h1,body:not(.home) h2{color:#64122b}body:not(.home) .foot{background:#e1e9d4;color:#3a1420}body:not(.home) .foot h2{font:500 clamp(40px,4.7vw,64px)/1.06 "Noto Serif Display",Georgia,serif}body:not(.home) .foot p{margin-top:16px;font-size:clamp(18px,1.8vw,22px);max-width:32ch;line-height:1.45}body:not(.home) .btn{background:#a5173f}body:not(.home) .btn:hover{background:var(--accent)}
 @media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}
 @supports(animation-timeline:view()){body:not(.home) .cs-block .cs-col,body:not(.home) .flow li,body:not(.home) .finds li,body:not(.home) .cs-insight,body:not(.home) .next a{animation:lift linear both;animation-timeline:view();animation-range:entry 0% entry 55%}}
 @keyframes lift{from{opacity:0;translate:0 50px}}}
