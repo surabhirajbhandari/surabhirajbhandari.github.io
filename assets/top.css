@@ -1,0 +1,23 @@
+/* The top bar, the same on every page: Surabhi, Resume, LinkedIn, Email. It stays while you scroll.
+   Over the water it is clear with light letters (.clear, set by a line under the bar in index.html and by dock.js). Below that it is paper */
+:root{--bar:66px;--name:"Noto Serif Display","Bodoni 72",Georgia,serif}
+html{scroll-padding-top:calc(var(--bar) + 20px)}
+.top{position:fixed;z-index:28;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;gap:8px 20px;height:var(--bar);padding:0 var(--gut);background:#fffcf4;color:#64122b;box-shadow:0 1px 0 #64122b1f,0 6px 18px -8px #3a142033;transition:background .3s,color .3s,box-shadow .3s;view-transition-name:top}
+.top.clear{background:#fffcf400;color:#fff6e4;box-shadow:0 1px 0 #64122b00,0 6px 18px -8px #3a142000}
+.top ul{display:flex;gap:clamp(12px,2.6vw,32px)}
+.top a{display:inline-flex;align-items:center;min-height:44px;color:inherit;text-decoration:none;font-weight:600}.top li a:hover{color:#a5173f;text-decoration:underline}.top.clear li a:hover{color:#ffc4d6}
+.top.clear :focus-visible{outline-color:#ffd3df}
+/* her own lotus drawing: the petals unfold one by one, then it glints. It plays again on hover */
+.top .logo{gap:10px;font:500 clamp(21px,1.9vw,26px)/1.1 var(--name);font-stretch:80%}.top .logo:hover{color:#a5173f}.top.clear .logo:hover{color:#ffc4f5}.logo svg{flex:none;width:54px;overflow:visible;fill:#d4699f;transition:fill .3s}.clear .logo svg{fill:#ffa6ff}.logo .ring{opacity:0}
+.logo .petal{transform-origin:102px 122px}.logo .glints path{fill:#e8a417;opacity:0;transform-box:fill-box;transform-origin:50% 50%}.clear .logo .glints path{fill:#fff}
+@media(prefers-reduced-motion:no-preference){
+.logo .petal{animation:unfold .8s calc(.25s + var(--n)*.13s) cubic-bezier(.3,1.5,.5,1) backwards}.logo .glints path{animation:glint .9s 1.15s ease-in-out}.logo .glints path:nth-child(2){animation-delay:1.35s}.logo .glints path:nth-child(3){animation-delay:1.5s}}
+@media(prefers-reduced-motion:no-preference) and (hover:hover){.logo:hover .petal{animation-name:unfold2;animation-delay:calc(var(--n)*.09s)}.logo:hover .glints path{animation-name:glint2;animation-delay:.6s}}
+@keyframes unfold{from{transform:rotate(var(--r)) scale(0)}}@keyframes unfold2{from{transform:rotate(var(--r)) scale(.2)}}@keyframes glint{from,to{opacity:0;scale:.2;rotate:-40deg}50%{opacity:1;scale:1.25}}@keyframes glint2{from,to{opacity:0;scale:.2;rotate:-40deg}50%{opacity:1;scale:1.25}}
+@media(max-width:760px){:root{--bar:58px}.top{padding:0 16px}.top .logo{gap:8px;font-size:19px;line-height:1.05}.logo svg{width:44px}.logo span{width:min-content}.top li a{font-size:15px}}
+@media(max-width:350px){.top{gap:8px 10px}.top .logo{gap:5px;font-size:15px}.logo svg{width:34px}.top ul{gap:10px}.top li a{font-size:14px}}
+/* case studies */
+body:not(.home){padding-top:var(--bar)}
+.cs-head .back{display:inline-flex;align-items:center;min-height:44px;margin-bottom:6px;color:#8c3a52;font-weight:600;text-decoration-color:#c98a99}
+.case .case-nav{top:var(--bar)}
+@media(min-width:1100px){.case .case-nav{top:calc(var(--bar) + 26px)}}
