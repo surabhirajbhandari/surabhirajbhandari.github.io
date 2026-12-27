@@ -18,8 +18,10 @@
   const draw = () => {
     if (!vine.getClientRects().length || garden.clientHeight === height) return;
     height = garden.clientHeight; vine.replaceChildren(); buds = [];
+    // Waves of about 160px, stretched a little so the vine ends just above the lace.
+    const waves = Math.max(1, Math.round((height - 190) / 160)), wave = (height - 190) / waves;
     let d = 'M52 6', y = 6, side = 1;
-    while (y < height - 170) { d += ` C${52 + side * 52} ${y + 50} ${52 + side * 52} ${y + 110} 52 ${y + 160}`; y += 160; side = -side; }
+    for (let i = 0; i < waves; i++) { d += ` C${52 + side * 52} ${y + wave * .31} ${52 + side * 52} ${y + wave * .69} 52 ${y + wave}`; y += wave; side = -side; }
     stem = add(vine, 'path', { class: 'stem', d }); length = stem.getTotalLength(); stem.style.strokeDasharray = length;
     // Leaves follow the direction of the stem and switch sides. Every fifth one is a lily, pink then white.
     for (let at = 60, i = 0; at < length - 6; at += 58, i++) {

@@ -1,0 +1,83 @@
+/* The end of the homepage: a typewriter with a letter in it. A click opens it big (letter.js).
+   Everything on the machine is measured in parts of its width, --w */
+.tw{--w:min(520px,52svh,92vw);position:relative;isolation:isolate;width:var(--w)}
+.tw-m{position:relative;aspect-ratio:1328/1024;pointer-events:none}.tw-m img{position:absolute;left:0;top:0;width:100%;height:auto;max-width:none}
+.tw-front{z-index:3;-webkit-mask:linear-gradient(#000 92%,#0000 97%);mask:linear-gradient(#000 92%,#0000 97%);filter:drop-shadow(0 .003em 1px #0005)}
+/* the paper goes in behind the front parts; it gets dark where it enters */
+.tw-paper{position:relative;z-index:1;box-sizing:border-box;width:65.8%;margin:0 auto calc(var(--w)*-.253) 16.87%;border-radius:calc(var(--w)*.17) 2px 0 0/calc(var(--w)*.045) 2px 0 0;background:radial-gradient(120% 60% at 20% 0,#fffdf6 0,#fffdf600 70%),#f6efe2;box-shadow:0 1px 1px #3a142026,-10px 8px 22px -8px #2f3a2359}
+.tw-dark{position:absolute;z-index:2;left:16.87%;top:calc(var(--w)*.1);width:65.8%;height:calc(var(--w)*.155);background:linear-gradient(#2d2a2700,#2d2a2738 34%,#2d2a27b8 72%,#2d2a27)}
+.tw-mark{position:absolute;z-index:3;left:50%;top:39.4%;width:7%;margin-left:-3.2%;fill:#7f9069;filter:drop-shadow(0 1px 0 #cfdabd)}.tw-mark svg{display:block;width:100%;height:auto;fill:inherit}
+.tw-keys{position:absolute;inset:0;z-index:3}
+.tw-keys i{position:absolute;width:5.72%;aspect-ratio:1;background:url(letter/key.webp) 0 0/100% 100%;font:700 calc(var(--w)*.0265)/1 "Courier Prime",Courier,monospace;color:#262e1a;text-align:center;padding-top:.36em;box-sizing:border-box;transition:translate .11s,filter .11s}
+.tw-keys .bar{left:32%;top:83.6%;width:36%;aspect-ratio:auto;height:5.4%;border-radius:calc(var(--w)*.012);background:linear-gradient(#a2b18c,#9cab86 58%,#c5d1b4 66%,#93a27e 74%,#76855f)}
+.tw-keys .down{translate:0 13%;filter:brightness(.86);transition-duration:.03s}
+/* a type bar that jumps up to the paper */
+.tw-arm{position:absolute;z-index:2;left:49.7%;top:22%;width:.7%;height:13%;border-radius:2px;background:linear-gradient(#d9d5cd,#8d8a84);transform-origin:50% 100%;scale:1 0}
+.tw-arm.hit{animation:tw-hit .13s}@keyframes tw-hit{45%{scale:1 1}}
+
+/* ---------- on the page ---------- */
+.home .letters{padding-block:clamp(112px,11vw,150px) 132px}.letters .wrap{display:grid;justify-items:center}
+.letters .tw.ready{cursor:pointer}
+.letters .tw-paper{display:grid;align-content:start;justify-items:center;padding:calc(var(--w)*.075) 8% calc(var(--w)*.2);text-align:center;transition:translate .35s}.letters .tw.ready:hover .tw-paper{translate:0 -6px}
+.home .letters h2{max-width:none;font-size:clamp(33px,calc(var(--w)*.092),50px);line-height:1.1}
+.home .letters .tw-line{max-width:none;width:100%;box-sizing:border-box;margin:calc(var(--w)*.028) 0 0;padding:calc(var(--w)*.045) 0 calc(var(--w)*.05);border-top:1px solid #64122b66;min-height:1.4em;font:400 clamp(16px,calc(var(--w)*.036),19px)/1.4 "Courier Prime",Courier,monospace;color:#3a1420}
+.tw-line.on::after,.tw-thanks.on::after{content:"";display:inline-block;width:.09em;height:1.05em;margin-left:.08em;vertical-align:-.16em;background:currentColor;animation:tw-blink 1.1s steps(1) infinite}@keyframes tw-blink{50%{opacity:0}}
+.letters .btn,.lt .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border:0;border-radius:24px;background:#4b532f;font:400 20px/1.2 var(--curly);color:#fff;text-decoration:none;white-space:nowrap;cursor:pointer;transition:background-color .2s,scale .15s}
+.home .letters .btn:hover,.lt .btn:hover{background:#66733f;color:#fff}.letters .btn:active,.lt .btn:active{scale:.97}.home .letters .btn:focus-visible{outline:3px solid #a5173f;outline-offset:3px}
+.letters .tw.away{visibility:hidden}
+
+/* her profiles, on round typewriter keys */
+.so{margin-top:26px;text-align:center}.home .so h3{margin:0;font:400 27px/1.2 var(--curly);color:var(--ink)}
+.so ul{display:flex;flex-wrap:wrap;justify-content:center;gap:10px clamp(6px,2.4vw,26px);margin:14px 0 0;padding:0;list-style:none}.so li[hidden]{display:none}
+.home .so a{display:grid;justify-items:center;gap:11px;min-width:76px;font:500 16px/1.2 "Schibsted Grotesk",sans-serif;color:#3a4222;text-decoration:none}
+.so-key{display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:radial-gradient(circle at 38% 28%,#fffefa,#f6efe0 62%,#e6dac3);box-shadow:0 0 0 3px #8f9b7b,0 0 0 4.5px #6f7c5b,0 7px 0 1px #65724f,0 12px 12px 1px #2f3a2359;color:var(--ink);transition:translate .12s,box-shadow .12s}.so-key svg{display:block;width:26px;height:26px;overflow:visible}
+.home .so a:hover{color:var(--wine)}.so a:hover .so-key{translate:0 2px;box-shadow:0 0 0 3px #8f9b7b,0 0 0 4.5px #6f7c5b,0 5px 0 1px #65724f,0 9px 10px 1px #2f3a2359}.so a:active .so-key{translate:0 6px;box-shadow:0 0 0 3px #8f9b7b,0 0 0 4.5px #6f7c5b,0 1px 0 1px #65724f,0 3px 4px 1px #2f3a2359}
+.so a:focus-visible{outline:3px solid #a5173f;outline-offset:8px;border-radius:10px}@media(prefers-reduced-motion:reduce){.so-key{transition:none}}.quiet .so-key{transition:none}
+
+/* ---------- opened big ---------- */
+html:has(.lt[open]){overflow:hidden}
+.lt{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;overflow:hidden;background:none;color:#3a1420}.lt::backdrop{background:none}
+.lt [hidden]{display:none!important}
+.lt-back{position:absolute;inset:0;background:radial-gradient(90% 70% at 50% 34%,#eff4e6,#dbe5cd)}
+/* the whole machine shows, so its width follows the height of the window. --see: how much of it is above the lower edge */
+.lt{--w:min(700px,75svh);--see:calc(var(--w)*.771 + 10px)}
+.lt .tw{--w:inherit;position:absolute;left:50%;bottom:calc(var(--see) - var(--w)*.771);margin-left:calc(var(--w)/-2);height:calc(100% - var(--see) + var(--w)*.771);transform-origin:0 0}
+.lt .tw-m{position:absolute;left:0;bottom:0;width:100%}/* only the keys catch clicks: the box around them also lies over the paper */
+.lt .tw-keys i{pointer-events:auto;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+.lt-feed{position:absolute;z-index:1;left:0;right:0;top:0;bottom:calc(var(--w)*.518);display:flex;flex-direction:column;overflow:hidden auto;overscroll-behavior:contain;scroll-padding:24px 0 calc(var(--w)*.17);scrollbar-width:none}.lt-feed::-webkit-scrollbar{display:none}
+.lt .tw-paper{flex:none;margin:auto 0 0 16.87%;padding:calc(var(--w)*.05) calc(var(--w)*.05) calc(var(--w)*.15);box-shadow:0 1px 1px #3a142026,-6px 8px 14px -8px #2f3a2359}
+.home .lt h2{max-width:none;margin:0;padding-bottom:12px;border-bottom:1px solid #64122b66;font:400 clamp(32px,calc(var(--w)*.066),44px)/1.1 var(--curly);text-align:center;color:var(--ink)}
+.lt textarea,.lt .tw-thanks{display:block;box-sizing:border-box;width:100%;min-height:9.6em;margin:16px 0 14px;padding:0 2px;border:0;border-radius:3px;resize:none;overflow:hidden;background:none;font:400 18px/1.6 "Courier Prime",Courier,monospace;color:#2f1119;caret-color:#a5173f;white-space:pre-wrap}
+.lt textarea:focus{outline:none}
+.lt-sign{display:flex;align-items:baseline;gap:10px;font:400 17px/1.4 "Courier Prime",Courier,monospace;color:#5e3a43}.lt-sign input{flex:1;min-width:0;min-height:44px;box-sizing:border-box;padding:4px 2px;border:0;border-bottom:1px dashed #64122b80;border-radius:0;background:none;font:inherit;color:#2f1119}.lt-sign input:focus-visible{outline:none;border-bottom:2px solid #a5173f}.lt-sign input[aria-invalid=true]{border-bottom:2px solid #a5173f;background:#fbe3e6}
+.lt-shut{position:absolute;z-index:4;left:20px;top:16px;min-height:44px;padding:0 20px;border:0;border-radius:22px;background:#fffaf0;box-shadow:0 1px 3px #3a142033;font:400 19px/1 var(--curly);color:var(--wine);cursor:pointer}.lt-shut:hover{background:#fbe9ea}.lt :is(.lt-shut,.btn):focus-visible{outline:3px solid #a5173f;outline-offset:3px}
+.lt-side{position:absolute;z-index:4;left:calc(50% + var(--w)/2 + 22px);top:max(84px,calc(50% - 330px));display:grid;gap:22px;justify-items:center}
+.lt-pack{position:relative;display:grid;grid-template-columns:repeat(2,68px);gap:10px 16px;padding:26px 20px 16px;border-radius:5px;background:linear-gradient(118deg,transparent 30%,#fff 44%,transparent 58%),#f9f7f1;box-shadow:0 1px 2px #3a1f0a59,0 14px 22px -10px #3a1f0a66;rotate:1.5deg}
+.lt-pack p{grid-column:1/-1;margin:0;font:400 19px/1.2 var(--curly);text-align:center;color:var(--wine)}
+.lt-pack button{width:68px;height:68px;padding:0;border:0;border-radius:12px;background:none;cursor:grab;touch-action:none}.lt-pack button:focus-visible,.lt-stuck:focus-visible{outline:3px solid #a5173f;outline-offset:2px}.lt-pack button:active{cursor:grabbing}
+.lt-stuck{position:absolute;z-index:2;width:17%;aspect-ratio:1;padding:0;border:0;border-radius:12px;background:none;cursor:grab;touch-action:none}.lt-stuck.held{cursor:grabbing}.lt-stuck img{display:block;width:100%;height:100%;filter:drop-shadow(0 1px 1px #3a1f0a59);pointer-events:none}
+.lt-say{position:absolute;z-index:5;left:50%;bottom:22px;translate:-50% 0;width:max-content;max-width:min(560px,100vw - 32px);box-sizing:border-box;margin:0;padding:12px 20px;border-radius:14px;background:#4b2030;color:#fff;font:500 17px/1.4 "Schibsted Grotesk",sans-serif;text-align:center;box-shadow:0 10px 24px -8px #3a142080}.lt-say:empty{display:none}.lt-say button{min-height:44px;margin:0 0 0 8px;padding:0 6px;border:0;background:none;font:inherit;font-weight:700;color:#fff;text-decoration:underline;text-underline-offset:4px;cursor:pointer}.lt-say button:focus-visible{outline:2px solid #fff}
+.lt.sent .lt-pack{visibility:hidden}
+@media(max-width:1199px){.lt-side{left:auto;right:24px}.lt .tw{margin-left:calc(var(--w)/-2 - 90px)}}
+/* phones and tablets: stickers in a row under the buttons, the sides of the machine run off the screen */
+@media(max-width:899px){.lt{--w:min(700px,68svh,116vw)}.lt .tw{margin-left:calc(var(--w)/-2)}.lt-feed{top:124px}
+.lt-side{left:0;right:0;top:14px;display:block}.lt-side .btn{position:absolute;right:16px;top:0;min-height:44px;font-size:19px}.lt-shut{left:16px;top:14px}
+.lt-pack{position:absolute;top:52px;left:0;right:0;display:flex;justify-content:safe center;gap:12px;padding:3px 16px;border-radius:0;rotate:none;overflow-x:auto;scrollbar-width:none}.lt-pack p{flex:none;align-self:center;font-size:18px;white-space:nowrap}.lt-pack button{flex:none;width:52px;height:52px;touch-action:pan-x}.lt textarea,.lt .tw-thanks{min-height:3.2em;margin:8px 0 4px;font-size:17px}.lt .tw-paper{padding-top:12px}.home .lt h2{padding-bottom:6px;font-size:30px}.lt-shut{top:12px}.lt-side{top:12px}}
+@media(max-width:480px){.home .letters .btn{padding:0 18px;font-size:18px}}
+@media(max-width:899px) and (min-height:780px){.lt textarea,.lt .tw-thanks{min-height:7em}}
+/* laptops with a low window: a shorter sheet */
+@media(min-width:900px) and (max-height:820px){.lt textarea,.lt .tw-thanks{min-height:6.4em;margin:12px 0 8px}}
+/* a phone on its side: no room for the whole keyboard */
+@media(max-height:480px){.lt{--w:min(460px,92vw);--see:42vh}}
+/* the phone's own keyboard is open */
+.lt.low{--see:calc(var(--w)*.3)}.lt.low .lt-pack{display:none}.lt.low .lt-feed{top:66px}
+@media(prefers-reduced-motion:reduce){.tw-line.on::after,.tw-thanks.on::after,.tw-arm.hit{animation:none}.tw-keys i,.letters .tw-paper,.letters .btn,.lt .btn{transition:none}}
+.quiet :is(.tw-line,.tw-thanks).on::after,.quiet .tw-arm.hit{animation:none}.quiet :is(.tw-keys i,.tw-paper,.letters .btn,.lt .btn){transition:none}
+
+/* stickers that peel (peel.js) */
+.peels{position:relative}.peel{position:absolute;left:-50%;top:-50%;width:200%;height:200%;max-width:none;pointer-events:none}.peel-held{position:fixed;z-index:60;left:0;top:0;pointer-events:none}
+
+/* a narrow window that is tall: the typewriter may use the width */
+@media(max-width:600px){.letters .tw{--w:min(62svh,92vw)}}
+/* room for the Pause button and the fairy under her profiles */
+@media(max-width:760px){.home .letters{padding-bottom:166px}}

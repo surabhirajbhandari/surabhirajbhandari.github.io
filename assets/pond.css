@@ -1,29 +1,37 @@
 /* Home intro, lotuses, bottom icon bar and the Beyond Class scrapbook. Flowers are drawn by lotus.js */
 /* one serif for every title and note, the plain sans for reading, and the pixel letters only where there is something to play with */
-.home{--serif:"Noto Serif Display","Bodoni 72",Georgia,serif;--dip:clamp(200px,100svh - 500px,420px)}/* --dip: how far the notebook reaches up into the intro */
-html{scroll-padding-bottom:128px}
+.home{--serif:var(--curly)}
+html{scroll-padding-bottom:128px;}
 .still,.live,.ripple,.pads{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 /* section titles */
-.home h2{font:500 clamp(40px,4.7vw,64px)/1.06 var(--serif);letter-spacing:-.015em}
+.home h2{font:400 clamp(40px,4.7vw,64px)/1.06 var(--serif);letter-spacing:.01em}
 
 /* intro */
-.hero{position:relative;display:grid;min-height:max(560px,100vh);min-height:max(560px,100svh);padding:56px var(--gut) var(--dip);background:linear-gradient(#2c3a1c,#4b5b2b 55%,#7c8738);color:#fff6e4;overflow:hidden;isolation:isolate}
+.hero{position:relative;display:grid;min-height:max(560px,100vh);min-height:max(560px,100svh);padding:calc(var(--bar) + 16px) var(--gut) 132px;background:linear-gradient(#16383a,#2c6059 55%,#558676);color:#fff6e4;overflow:hidden;isolation:isolate}
 .hero canvas{z-index:-1}
 /* the water keeps fading behind the notebook until it is sage */
-.hero+.wrap{position:relative;display:flow-root}.hero+.wrap::before{content:"";position:absolute;z-index:-1;top:-2px;left:calc(50% - 50vw);width:100vw;height:clamp(460px,95vh,960px);background:linear-gradient(#7c8738,#87934f 26%,#93a26e 58%,var(--sage))}
+.hero+.wrap{position:relative;display:flow-root}.hero+.wrap::before{content:"";position:absolute;z-index:-1;top:-2px;left:calc(50% - 50vw);width:100vw;height:clamp(460px,95vh,960px);background:linear-gradient(#558676,#6a957e 28%,#86a587 62%,var(--sage))}
 .hero :focus-visible{outline-color:#ffd3df}
-.hello-in{align-self:end;width:100%;max-width:1160px;margin:0 auto;text-align:center}
-.seat{display:block;width:clamp(230px,min(27vw,33svh),350px);aspect-ratio:1.36;margin:0 auto clamp(10px,1.4vw,20px)}
-.hello-in h1{font:500 clamp(29px,3.7vw,49px)/1.2 var(--serif);letter-spacing:-.015em;text-wrap:balance;text-shadow:0 2px 18px #1b270e99}
-.hello-in .hi{display:block;margin-bottom:.2em;padding:.08em .1em 0;font:400 clamp(44px,min(14.2vw,42px + 4.4vw,12svh),104px)/1 "Fleur De Leah",cursive;letter-spacing:0;color:#ffd3ec}
-.hello-in p{margin:12px auto 0;max-width:74ch;font:600 clamp(19px,1.55vw,22px)/1.45 var(--serif);text-wrap:balance;text-shadow:0 1px 10px #1b270e99}
-.hello-in p span{display:block;margin-top:.2em}
+/* the intro fills the first screen, its words and lotus centered between the top bar and the icon bar. The notebook starts below it */
+.hello-in{align-self:center;width:100%;max-width:1160px;margin:0 auto;text-align:center}
+.seat{display:block;width:clamp(150px,min(62vw,62svh - 262px),370px);aspect-ratio:1.36;margin:0 auto clamp(16px,3.2svh,32px)}
+.hello-in h1{font:400 clamp(24px,min(15px + 2.6vw,5svh),45px)/1.15 var(--curly);letter-spacing:.01em;text-wrap:balance;text-shadow:0 2px 18px #1b270e99}
+.hello-in .hi{display:block;margin-bottom:.2em;padding:.08em .1em 0;font:400 clamp(44px,min(14.2vw,42px + 5.4vw,13.3svh),120px)/1 "Fleur De Leah",cursive;letter-spacing:0;color:#ffd3ec}
+.hello-in p{margin:12px auto 0;max-width:32em;font:400 clamp(19px,min(15px + .8vw,3svh),26px)/1.35 var(--curly);text-wrap:balance;text-shadow:0 1px 10px #1b270e99}
+@media(min-width:760px){.hello-in p span{display:block}.hello-in h1,.hello-in .hi{letter-spacing:.05em}}
+.home .hush{right:auto;left:16px}.home .dock a,.home .hush{font-family:var(--curly);font-weight:400}
+/* “More about me” opens the notebook. Its border of curls is drawn for this site: one corner and one side in index.html, mirrored. Everything scales with the font size */
+.more-me{position:relative;display:inline-grid;place-items:center;width:10.9em;height:4.2em;margin-top:clamp(4px,2.4svh - 8px,18px);font:400 clamp(18.5px,min(3.1svh,5.6vw),28px)/1 var(--curly);color:#fffdf0;text-decoration:none;text-shadow:0 1px 3px #1c2f16,0 0 8px #1c2f1699;transition:scale .3s cubic-bezier(.3,1.7,.5,1)}
+/* a lily pad with a small lotus, drawn in lotus.js */
+.hero .more-me canvas{z-index:0;position:absolute;left:-1.364em;top:-1.545em;width:13.636em;height:7.273em;pointer-events:none}.more-me span{position:relative;top:.14em;left:-.7em;white-space:nowrap}
+.more-me:is(:hover,:active,:focus,:visited){color:#fffdf0}.more-me{-webkit-tap-highlight-color:transparent}.more-me:hover{scale:1.04}.more-me:active{scale:.98}.hero .more-me:focus-visible{outline-offset:2px;border-radius:50%}
+.quiet .more-me,.quiet .more-me *{animation:none!important;transition:none}
 
 /* the notebook lies shut in the intro, right under the words, and grows as it opens. --shut goes from 1 to 0 */
-.stage{--small:.42;margin-top:calc(26px - var(--dip));scroll-margin-top:0}
+.stage{--small:.42;margin-top:clamp(56px,6vw,84px);scroll-margin-top:0}
 .opening .stage{scale:calc(1 - var(--shut,1)*(1 - var(--small)));rotate:calc(var(--shut,1)*-3deg);transform-origin:50% 0;opacity:0;transition:opacity .7s,translate .35s cubic-bezier(.3,1.4,.5,1)}.opening .stage:has(.set){opacity:1}
 /* a paper tab that says what a click does */
-.unlatch span{position:absolute;left:calc(100% - 8px);top:13%;padding:.5em .8em .55em 1em;border-radius:0 .5em .5em 0;background:#fffaf0;color:#7c1a3c;font:600 calc(19px/var(--small))/1 var(--serif);white-space:nowrap;box-shadow:0 .2em .5em #1b270e59;transition:opacity .2s}.turning .unlatch span{opacity:0}
+.unlatch span{position:absolute;left:calc(100% - 8px);top:13%;padding:.5em .8em .55em 1em;border-radius:0 .5em .5em 0;background:#fffaf0;color:var(--ink);font:400 calc(19px/var(--small))/1 var(--serif);white-space:nowrap;box-shadow:0 .2em .5em #1b270e59;transition:opacity .2s}.turning .unlatch span{opacity:0}
 @media(hover:hover){.opening .stage:not(.turning):has(.unlatch:hover){translate:0 -8px}.unlatch:hover span{background:#f9d3de}}
 @media(max-width:1199px){.stage{--small:.4}}@media(max-width:599px){.stage{--small:.62}.unlatch span{left:auto;right:-30px;top:5%;border-radius:.5em;font-size:calc(17px/var(--small))}}
 .right h2{margin-bottom:2px;font-size:clamp(35px,3.2vw,45px);line-height:1.15;color:#a5173f}
@@ -31,74 +39,16 @@ html{scroll-padding-bottom:128px}
 /* icon bar */
 .dock{position:fixed;z-index:29;left:50%;bottom:14px;translate:-50% 0;padding:9px 14px 7px;border-radius:16px;background:#fffcf4;box-shadow:0 0 0 1px #64122b2e,0 2px 3px #3a142026,0 12px 30px #3a14204d}
 .dock ul{display:flex;gap:clamp(2px,.8vw,10px)}
-.dock a{display:grid;justify-items:center;gap:3px;width:90px;padding:4px 0 3px;border-radius:14px;color:var(--ink);text-decoration:none;font:550 14px/1.35 "Schibsted Grotesk",sans-serif}
+.dock a{display:grid;justify-items:center;gap:3px;width:90px;padding:4px 0 3px;border-radius:14px;color:#3a1420;text-decoration:none;font:550 14px/1.35 "Schibsted Grotesk",sans-serif}
 .dock .tints{position:absolute;width:0;height:0}.dock a svg,.mini{width:50px;height:50px;filter:drop-shadow(0 2px 2px #3a142033);transition:translate .28s cubic-bezier(.3,1.7,.5,1),scale .28s cubic-bezier(.3,1.7,.5,1),rotate .28s;transform-origin:50% 100%}.dock a svg{overflow:visible}
 .mini{display:block;padding:4px 4px 9px;background:#fff;rotate:-4deg}.mini img{width:100%;height:100%;object-fit:cover}
-.dock span{padding:0 8px;border-radius:6px;white-space:nowrap}.dock a:hover{color:var(--ink)}.dock a:hover svg,.dock a:hover .mini{translate:0 -7px;scale:1.14}
+.dock span{padding:0 8px;border-radius:6px;white-space:nowrap}.dock a:hover{color:#3a1420}.dock a:hover svg,.dock a:hover .mini{translate:0 -7px;scale:1.14}
 .dock [aria-current] span{background:#f9dbe3;color:var(--wine)}.dock a:focus-visible{outline-color:#a5173f;outline-offset:1px}
-@media(max-width:1020px){.hush{bottom:128px;width:44px;padding:0;justify-content:center}.hush span{display:none}}
+@media(max-width:1020px){.hush{bottom:16px;width:44px;padding:0;justify-content:center}.hush span{display:none}}
 
-/* Beyond Class: an album on a band of near-white pink, with lace along both edges. The photos can be moved */
-.home .page{--blush:#fdf3f4;margin:clamp(128px,14vw,204px) calc(50% - 50vw) 0;padding:clamp(56px,6vw,92px) max(var(--gut),50vw - 556px) clamp(72px,8vw,120px);border-radius:0;background:var(--blush)}
-.home .page h2{display:flex;align-items:center;justify-content:center;gap:.28em}
-.page .lead{margin:12px auto 0;text-align:center;font:italic 500 23px/1.4 var(--serif);color:#6b2a3c;max-width:44ch}
-.page .move{display:none;align-items:center;justify-content:center;gap:4px 12px;max-width:none;min-height:44px;margin-top:16px;color:#8c3a52;text-align:center}
-.tidy{min-height:44px;padding:0 8px;border:0;background:none;color:var(--wine);font:inherit;text-decoration:underline;text-underline-offset:4px;cursor:pointer}.tidy[hidden]{display:none}
-@media(hover:hover) and (pointer:fine){.page .move{display:flex}}
-.album{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:clamp(30px,3.4vw,48px);color:var(--ink);isolation:isolate;border-radius:10px;box-shadow:0 22px 50px #8a4a5a47,0 2px 6px #8a4a5a26}
-/* two pages on a gold spiral, plain paper on the left and gingham on the right. The lines at the outer edges are the pages underneath */
-.album .side{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:clamp(44px,4.4vw,64px);padding:clamp(44px,4.4vw,64px) clamp(20px,3.6vw,50px)}
-.album .one{padding-right:clamp(40px,4.6vw,66px);border-radius:10px 0 0 10px;background:linear-gradient(270deg,#5b34402e,transparent 44px),#fffcf4;box-shadow:-3px 3px 0 #efe5d2,-6px 6px 0 #dccfb8,0 3px 0 #efe5d2,0 6px 0 #dccfb8}
-.album .two{padding-left:clamp(40px,4.6vw,66px);border-radius:0 10px 10px 0;--c:#d9a0ac3d;background:linear-gradient(90deg,#5b34402e,transparent 44px),linear-gradient(90deg,var(--c) 50%,transparent 50%) 0 0/28px 28px,linear-gradient(var(--c) 50%,transparent 50%) 0 0/28px 28px,#fbf1ee;box-shadow:3px 3px 0 #efe5d2,6px 6px 0 #dccfb8,0 3px 0 #efe5d2,0 6px 0 #dccfb8}
-.coil{position:absolute;z-index:2;left:50%;top:16px;bottom:16px;width:58px;translate:-50% 0;pointer-events:none;--ring:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='58' height='36'%3E%3Cdefs%3E%3ClinearGradient id='a' x2='0' y2='1'%3E%3Cstop stop-color='%23fff3d0'/%3E%3Cstop offset='.45' stop-color='%23cfa055'/%3E%3Cstop offset='1' stop-color='%23765020'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='8' cy='20' r='5' fill='%233d2413' opacity='.55'/%3E%3Ccircle cx='50' cy='20' r='5' fill='%233d2413' opacity='.55'/%3E%3Crect x='6' y='10' width='46' height='9' rx='4.5' fill='url(%23a)'/%3E%3C/svg%3E");background:var(--ring) center/58px 36px round}
-/* gold clips hold the pages, and a photo here and there */
-.album .one::after,.album .two::after,.clipped::before{content:"";position:absolute;z-index:3;width:78px;height:61px;background:url(bits/clip-gold.webp) 0 0/100% 100%;filter:drop-shadow(0 2px 2px #3a142059);pointer-events:none}
-.album .one::after{left:-48px;top:34%;rotate:-90deg}.album .two::after{right:-48px;top:62%;rotate:90deg}.clipped::before{left:50%;top:-42px;translate:-50% 0}
-.memo{position:relative}
-.memo .scrap{position:relative;width:100%;padding:9px;box-shadow:0 1px 2px #3a142040,0 10px 18px -6px #3a142059}.memo .scrap img{height:auto}
-.cap{margin-top:18px}.cap h3,.lines h3{font:600 25px/1.2 var(--serif);letter-spacing:0;color:var(--wine)}.memo h3 a{text-decoration-color:#c98a99;text-decoration-thickness:1.5px;text-underline-offset:5px}
-.cap p{margin-top:8px;line-height:1.55}.cap .when{margin-top:4px;font-size:16px;color:var(--soft)}
-.hack .scrap{--a:1.9}.nsa .scrap{--a:1.62}
-.ta,.vlog{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(18px,2.2vw,30px);align-items:center}.ta .cap,.vlog .cap{margin-top:0}
-.vlog{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)}
-.ta .scrap{--a:.84}.ta .scrap img{object-position:0 50%}
-/* a postcard: the message on the left, the role where the address goes */
-.stamps{position:relative;z-index:5;display:flex;justify-content:center;gap:clamp(4px,.8vw,12px);width:92%;margin:0 auto -34px}
-.memo .stamp{--p:9px;flex:1 1 0;padding:11px 11px 9px;background:#f6ecdc;box-shadow:none;-webkit-mask:radial-gradient(circle,transparent 3px,#000 3.4px) calc(var(--p)/-2) calc(var(--p)/-2)/var(--p) var(--p) round,linear-gradient(#000 0 0) 50%/calc(100% - 2*var(--p)) calc(100% - 2*var(--p)) no-repeat;mask:radial-gradient(circle,transparent 3px,#000 3.4px) calc(var(--p)/-2) calc(var(--p)/-2)/var(--p) var(--p) round,linear-gradient(#000 0 0) 50%/calc(100% - 2*var(--p)) calc(100% - 2*var(--p)) no-repeat}
-.stamps .wide{flex-grow:1.36;--a:1.45}.stamps figcaption{margin-inline:-4px}
-/* a moved stamp stays on top of the cards after it, and the postcard stays under its stamps */
-.postcard:has([style*="z-index"]){z-index:4}
-.stamps{filter:drop-shadow(0 2px 2px #3a14204d)}.stamp figcaption{font:italic 600 19px/1.15 var(--serif);color:#6b2a3c}
-.postcard{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);padding:56px 20px 24px;border-radius:3px;background:#fffaee;box-shadow:0 1px 2px #3a142040,0 12px 20px -8px #3a142066;rotate:.7deg}
-.postcard>p{padding-right:18px;font-size:16.5px;line-height:1.55}.to{padding-left:18px;border-left:1.5px solid #cdb8a4}
-.to .stamp{width:104px;margin:0 0 0 auto;background:#eedfc8}.to .stamp figcaption{font-size:19px}
-.postmark{position:absolute;right:74px;top:66px;width:138px;height:auto;color:#4b5b8a;opacity:.72;rotate:-9deg;pointer-events:none}.postmark text{fill:currentColor;font:600 15px "Schibsted Grotesk",sans-serif}
-/* ruled like an address */
-.lines{margin-top:12px;--l:31px;background:linear-gradient(transparent calc(var(--l) - 1.5px),#cdb8a4 0) 0 0/100% var(--l)}.lines h3{line-height:var(--l);font-size:23px}.lines h3 a{text-decoration-color:transparent}.lines h3 a:hover{text-decoration-color:currentColor}.lines .when{margin:0;font-size:16px;line-height:var(--l);color:var(--soft)}
-/* a pile of photos beside a torn note */
-.bhatti-m{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);align-items:center}
-.pile{position:relative;padding-bottom:64px}.pile .scrap{--a:.86}.memo .pile .under{position:absolute;right:-16px;bottom:-14px;z-index:1;width:56%;--a:1.06;padding:7px}
-/* the jacket hangs in a carved frame, the close-up on a paper clip */
-.memo .framed{padding:0;background:none;box-shadow:none;aspect-ratio:397/418;filter:drop-shadow(0 8px 8px #3a14204d)}.memo .framed img{position:absolute;left:20%;top:19.7%;width:61%;height:64%;object-position:50% 40%}.memo .framed .carved{left:0;top:0;width:100%;height:100%}
-.pile .under::before{content:"";position:absolute;z-index:2;left:14%;top:-26px;width:26px;height:58px;background:url(bits/paperclip.webp) 0 0/100% 100%;rotate:-8deg;filter:drop-shadow(0 1px 1px #3a142059)}
-.torn{position:relative;z-index:0;margin-left:-6px;filter:drop-shadow(0 2px 3px #3a142040)}.torn .cap{margin:0;padding:24px 18px 28px 32px;background:#fffdf7;clip-path:polygon(0 2%,6% 0,17% 1.6%,29% .2%,41% 1.8%,55% .4%,68% 1.9%,82% .3%,93% 1.6%,100% .5%,99% 14%,100% 29%,98.6% 45%,100% 61%,98.8% 78%,100% 97%,91% 98.4%,80% 97.2%,69% 99.4%,57% 97.6%,44% 99.8%,31% 98%,19% 100%,8% 98.2%,0 99.6%,1.2% 82%,0 66%,1.4% 49%,0 33%,1.2% 17%)}
-.torn .cap p:last-child{font-size:16.5px}
-/* the camera behind @subisfilm */
-.album .cam{position:relative;width:100%;aspect-ratio:381/243;rotate:-4deg;filter:drop-shadow(0 8px 9px #3a142059)}.cam img{position:absolute;left:11.2%;top:33%;width:46.6%;height:55.5%;object-fit:cover;pointer-events:none}.cam .body{left:0;top:0;width:100%;height:100%}
-.vlog .cap{padding:20px 16px 22px 20px;background:#fffdf7;border-radius:3px;box-shadow:0 1px 2px #3a142040,0 8px 14px -8px #3a142059;rotate:1deg}
-/* loose stickers to push around */
-.loose{position:absolute;z-index:3;width:clamp(52px,5vw,70px);aspect-ratio:1}.loose>img:only-child{display:block;width:100%;height:100%;object-fit:contain;overflow:visible;pointer-events:none;filter:drop-shadow(0 2px 2px #3a142066)}
-.l1{right:4%;top:-32px;rotate:8deg}.l2{left:2.4%;bottom:-24px;rotate:-12deg}
-@media(hover:hover) and (pointer:fine){.loose{cursor:grab;touch-action:none}.loose.held{cursor:grabbing}}
-.back.scrap,.back.loose{transition:translate .5s cubic-bezier(.3,1.2,.5,1)}
-.anim .memo.see.in .scrap{animation:drop .75s cubic-bezier(.2,1.5,.4,1) backwards}
-/* one page above the other, with the rings in between */
-@media(max-width:899px){.album{grid-template-columns:minmax(0,1fr);max-width:640px;margin-inline:auto}.album .side{padding:44px clamp(18px,5vw,48px) 56px}.album .one{border-radius:10px 10px 0 0;background:linear-gradient(0deg,#5b34402e,transparent 40px),#fffcf4;box-shadow:0 0 0 1px #efe5d2}.album .two{padding-top:64px;border-radius:0 0 10px 10px;background:linear-gradient(180deg,#5b34402e,transparent 40px),linear-gradient(90deg,var(--c) 50%,transparent 50%) 0 0/28px 28px,linear-gradient(var(--c) 50%,transparent 50%) 0 0/28px 28px,#fbf1ee;box-shadow:0 3px 0 #efe5d2,0 6px 0 #dccfb8}
-.coil{position:relative;left:0;top:0;bottom:auto;width:auto;height:0;translate:none;background:none}.coil::before{content:"";position:absolute;left:10px;right:10px;top:-29px;height:58px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='58'%3E%3Cdefs%3E%3ClinearGradient id='a'%3E%3Cstop stop-color='%23fff3d0'/%3E%3Cstop offset='.45' stop-color='%23cfa055'/%3E%3Cstop offset='1' stop-color='%23765020'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='20' cy='8' r='5' fill='%233d2413' opacity='.55'/%3E%3Ccircle cx='20' cy='50' r='5' fill='%233d2413' opacity='.55'/%3E%3Crect x='10' y='6' width='9' height='46' rx='4.5' fill='url(%23a)'/%3E%3C/svg%3E") 50% 0/36px 58px round}
-.album .one::after,.album .two::after{display:none}}
 @media(max-width:760px){
-.hero{padding:64px 20px var(--dip)}
-.dock{bottom:8px;padding:6px 6px 5px}.dock ul{gap:0}.dock a{width:clamp(58px,18vw,82px);font-size:12.5px}.dock span{padding:0 3px}.dock a svg,.mini{width:42px;height:42px}.hush{bottom:104px}
+.hero{padding:calc(var(--bar) + 12px) 20px 112px}
+@media(max-height:690px){.seat{width:136px;margin-bottom:8px}.more-me{margin-top:12px;font-size:18.5px}}
+.dock{bottom:8px;padding:6px 6px 5px}.dock ul{gap:0}.dock a{width:clamp(58px,18vw,82px);font-size:12.5px}.dock span{padding:0 3px}.dock a svg,.mini{width:42px;height:42px}
+.home .hush{left:10px;bottom:104px}
 }
-@media(max-width:480px){.bhatti-m,.ta,.vlog{grid-template-columns:minmax(0,1fr)}.ta .scrap{width:74%}.stamps{width:100%;margin-bottom:-26px}.memo .stamp{padding:9px 8px 7px}.stamps figcaption{font-size:16px}.pile{width:84%}.torn{margin:-8px 0 0}.postcard{grid-template-columns:minmax(0,1fr);padding:44px 20px 24px}.postcard>p{padding:0 0 16px}.to{min-height:0;padding:16px 0 0;border-left:0;border-top:1.5px solid #cdb8a4}.postmark{top:auto;right:70px;bottom:166px}}
-@media(prefers-reduced-motion:reduce){.back.scrap,.back.loose{transition:none}}

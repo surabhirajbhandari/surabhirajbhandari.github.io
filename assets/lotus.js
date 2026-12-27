@@ -1,4 +1,5 @@
-// Lotus scenes. A spark lands on a closed bud, the bud opens, then a comet of glitter loops around the flower.
+// The lotus in the intro. The little fairy (fairy.js) touches the closed bud, the bud opens, and she flies once around the flower
+// with a pinch of pixie dust, then down to her corner. When the lotus opens again later, she stays where she is.
 // Each petal is a small curved sheet in 3D, so the flower really opens instead of just growing.
 // Without motion (reduced motion or Pause) the flowers are simply drawn open.
 {
@@ -89,34 +90,37 @@
   };
 
   /* ---------- painted water and lily pads ---------- */
-  const water = (g, W, H, sky, strokes, rnd) => {
-    const base = g.createLinearGradient(0, 0, 0, H); sky.forEach(([at, c]) => base.addColorStop(at, c)); g.fillStyle = base; g.fillRect(0, 0, W, H); g.lineCap = 'round';
-    for (let i = 0, n = Math.min(1500, W * H / 620); i < n; i++) {
-      const x = rnd() * W, y = rnd() * H, len = 16 + rnd() * rnd() * 170, bend = (rnd() - .5) * 9;
-      g.strokeStyle = strokes[rnd() * strokes.length | 0]; g.globalAlpha = .05 + rnd() * .17; g.lineWidth = .8 + rnd() * rnd() * 9;
-      g.beginPath(); g.moveTo(x - len / 2, y); g.quadraticCurveTo(x, y + bend, x + len / 2, y + bend * .4); g.stroke();
+  // Broad, soft patches of light and shade, no lines. Mixed by hand at a third of the size and enlarged, because stacking
+  // see-through gradients leaves fine stripes.
+  const water = (g, W, H, sky, tints, rnd) => {
+    const w = Math.ceil(W / 3), h = Math.ceil(H / 3), hex = c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16)), stops = sky.map(([at, c]) => [at, hex(c)]);
+    const blots = Array.from({ length: 46 }, () => { const r = (.16 + rnd() * .3) * Math.max(W, 700) / 3, c = hex(tints[rnd() * tints.length | 0]); return { c, r, x: rnd() * w, y: rnd() * h, ry: r * (.2 + rnd() * .16), a: .07 + rnd() * .11 }; });
+    const c = document.createElement('canvas'); c.width = w; c.height = h; const q = c.getContext('2d'), img = q.createImageData(w, h), d = img.data;
+    for (let y = 0, i = 0; y < h; y++) {
+      const at = y / (h - 1), n = Math.max(1, stops.findIndex(s => s[0] >= at)), [a, ca] = stops[n - 1], [b, cb] = stops[n], base = tone(ca, cb, (at - a) / (b - a)), near = blots.filter(o => Math.abs(y - o.y) < o.ry);
+      for (let x = 0; x < w; x++, i += 4) {
+        let [R, G, B] = base;
+        for (const o of near) { const dx = (x - o.x) / o.r, dy = (y - o.y) / o.ry, m = 1 - dx * dx - dy * dy; if (m > 0) { const k = o.a * m * m; R += (o.c[0] - R) * k; G += (o.c[1] - G) * k; B += (o.c[2] - B) * k; } }
+        const grain = Math.random(); d[i] = R + grain; d[i + 1] = G + grain; d[i + 2] = B + grain; d[i + 3] = 255;
+      }
     }
-    g.globalAlpha = 1;
+    q.putImageData(img, 0, 0); g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high'; g.drawImage(c, 0, 0, W, H);
   };
-  const PADS = [['#8fa07c', '#5d7a6a', '#c9d3b4'], ['#8b84a6', '#4f6a86', '#c7bcd4'], ['#7f9a52', '#48662f', '#c3cf8e'], ['#6f8fa0', '#3f5f7c', '#b4ccd2']];
-  const pad = (g, x, y, r, notch, rnd, set) => {
+  const PADS = [['#8fa07c', '#5d7a6a', '#c9d3b4'], ['#8b84a6', '#4f6a86', '#c7bcd4'], ['#7f9a52', '#48662f', '#c3cf8e'], ['#6f8fa0', '#3f5f7c', '#b4ccd2'], ['#5c7b3d', '#36532a', '#a9c47c']];
+  // tip: how far from the middle the cut ends. The pad with words on it has a short cut and fainter marks
+  const pad = (g, x, y, r, notch, rnd, set, tip = 0) => {
     const [mid, edge, light] = PADS[set % PADS.length]; g.save(); g.translate(x, y); g.scale(1, .34);
-    const shape = grow => { g.beginPath(); g.moveTo(0, 0); for (let i = 0; i <= 90; i++) { const a = notch + .13 + (TAU - .26) * i / 90, q = r * grow * (1 + .022 * Math.sin(a * 7 + r)); g.lineTo(Math.cos(a) * q, Math.sin(a) * q); } g.closePath(); };
+    const shape = grow => { g.beginPath(); g.moveTo(Math.cos(notch) * r * tip, Math.sin(notch) * r * tip); for (let i = 0; i <= 90; i++) { const a = notch + .13 + (TAU - .26) * i / 90, q = r * grow * (1 + .022 * Math.sin(a * 7 + r)); g.lineTo(Math.cos(a) * q, Math.sin(a) * q); } g.closePath(); };
     g.save(); g.translate(0, r * .16); shape(1.03); g.fillStyle = 'rgba(12,22,40,.4)'; g.fill(); g.restore();
     const fill = g.createRadialGradient(-r * .3, -r * .4, r * .05, 0, 0, r * 1.05); fill.addColorStop(0, light); fill.addColorStop(.5, mid); fill.addColorStop(1, edge);
     shape(1); g.fillStyle = fill; g.fill(); g.save(); g.clip(); g.lineCap = 'round';
-    for (let i = 0; i < 70; i++) { const a = rnd() * TAU, q = r * Math.sqrt(rnd()); g.strokeStyle = rnd() < .55 ? light : edge; g.globalAlpha = .1 + rnd() * .2; g.lineWidth = 2 + rnd() * r * .09; const X = Math.cos(a) * q, Y = Math.sin(a) * q; g.beginPath(); g.moveTo(X, Y); g.lineTo(X * 1.12 + 6, Y * 1.12); g.stroke(); }
-    g.globalAlpha = .45; g.strokeStyle = light; g.lineWidth = Math.max(1, r * .014); for (let i = 1; i < 12; i++) { const a = notch + TAU * i / 12; g.beginPath(); g.moveTo(0, 0); g.quadraticCurveTo(Math.cos(a + .08) * r * .5, Math.sin(a + .08) * r * .5, Math.cos(a) * r * .92, Math.sin(a) * r * .92); g.stroke(); }
+    for (let i = 0; i < 70; i++) { const a = rnd() * TAU, q = r * Math.sqrt(rnd()); g.strokeStyle = rnd() < .55 ? light : edge; g.globalAlpha = (.1 + rnd() * .2) * (tip ? .6 : 1); g.lineWidth = 2 + rnd() * r * .09; const X = Math.cos(a) * q, Y = Math.sin(a) * q; g.beginPath(); g.moveTo(X, Y); g.lineTo(X * 1.12 + 6, Y * 1.12); g.stroke(); }
+    g.globalAlpha = tip ? .28 : .45; g.strokeStyle = light; g.lineWidth = Math.max(1, r * .014); for (let i = 1; i < 12; i++) { const a = notch + TAU * i / 12; g.beginPath(); g.moveTo(0, 0); g.quadraticCurveTo(Math.cos(a + .08) * r * .5, Math.sin(a + .08) * r * .5, Math.cos(a) * r * .92, Math.sin(a) * r * .92); g.stroke(); }
     g.restore(); g.globalAlpha = .6; shape(.99); g.strokeStyle = light; g.lineWidth = Math.max(1, r * .016); g.stroke(); g.restore();
   };
 
   /* ---------- glitter ---------- */
   const star = (g, x, y, r) => { g.beginPath(); for (let i = 0; i < 4; i++) { const a = i * TAU / 4; g[i ? 'lineTo' : 'moveTo'](x + Math.cos(a) * r, y + Math.sin(a) * r); g.lineTo(x + Math.cos(a + TAU / 8) * r * .16, y + Math.sin(a + TAU / 8) * r * .16); } g.closePath(); g.fill(); };
-  const head = (g, x, y, r, tint, lean) => {
-    const halo = g.createRadialGradient(x, y, 0, x, y, r); halo.addColorStop(0, '#fff'); halo.addColorStop(.18, tint); halo.addColorStop(1, 'rgba(255,255,255,0)');
-    g.save(); g.globalCompositeOperation = 'lighter'; g.fillStyle = halo; g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill();
-    g.translate(x, y); g.rotate(lean); g.scale(1, .035); g.beginPath(); g.arc(0, 0, r * 1.5, 0, TAU); g.fillStyle = 'rgba(255,255,255,.6)'; g.fill(); g.restore();
-  };
   // A smooth line through the points, walked at an even speed.
   const route = points => {
     const line = [], at = i => points[Math.min(points.length - 1, Math.max(0, i))]; let total = 0;
@@ -128,15 +132,15 @@
   };
 
   /* ---------- one scene ---------- */
-  const SPARK = .5, BLOOM = 1.15;
-  const scene = (box, { layout, paint, loop = 0, orbit = 1.75, comet = .95 }) => {
+  const BLOOM = 1.15, START = .4, TRIP = 3.1; // seconds: how long the bud takes to open, when she sets off, how long she flies
+  const scene = (box, { layout, paint }) => {
     const back = box.querySelector('.still'), over = box.querySelector('.pads'), live = box.querySelector('.live'), g = live.getContext('2d');
-    let W = 0, H = 0, D = 1, plan = null, dust = [], frame = 0, start = 0, last = 0, seen = false, state = 'bud', trip = 0, tripAt = 0, path = null, cache = [];
+    let W = 0, H = 0, D = 1, plan = null, dust = [], frame = 0, start = 0, last = 0, seen = false, state = 'bud', spark = Infinity, path = null, cache = [];
     const fit = c => { c.width = W * D; c.height = H * D; const q = c.getContext('2d'); q.setTransform(D, 0, 0, D, 0, 0); return q; };
     const measure = () => {
       W = live.clientWidth; H = live.clientHeight; if (!W || !H) return false;
       D = Math.min(2, devicePixelRatio || 1); fit(live); plan = layout(W, H); cache = [];
-      if (back && paint) { paint(fit(back), W, H, plan, seeded(7), over && fit(over)); box.dispatchEvent(new Event('painted')); } path = plan.path ? route(plan.path) : null; return true;
+      if (back && paint) { paint(fit(back), W, H, plan, seeded(7), over && fit(over)); box.dispatchEvent(new Event('painted')); } return true;
     };
     const frames = box === hero ? heroFrames : null;
     // A slow load can finish after Pause or the reduced-motion still was drawn.
@@ -150,46 +154,46 @@
       const w = f.s * 3.4; g.drawImage(cache[i], f.x - w / 2, f.y - w / 2, w, w);
     };
     const still = open => { g.clearRect(0, 0, W, H); plan.flowers.forEach((f, i) => bloom(f, i, open)); };
-    const finish = () => { cancelAnimationFrame(frame); frame = 0; dust = []; state = 'open'; if (plan) still(1); };
+    const finish = () => { cancelAnimationFrame(frame); frame = 0; dust = []; state = 'open'; if (plan) still(1); box.fairy?.land(); };
     const puff = (x, y, o) => { if (dust.length < 3800) dust.push({ x, y, vx: 0, vy: 0, life: 1, fade: 1, s: 1, c: '#fff', ...o }); };
-    const travel = (from, to, S) => {
-      const steps = Math.max(1, Math.ceil((to - from) * 430));
-      for (let i = 0; i < steps; i++) { const q = path(mix(from, to, i / steps)), n = innerWidth < 760 ? 6 : 11; for (let j = 0; j < n; j++) puff(q.x + bell() * S * .1, q.y + bell() * S * .1, { vx: rand(-9, 9), vy: rand(-3, 17), fade: rand(.6, 1.35), s: rand(.8, 1.8) * (Math.random() < .06 ? 1.9 : 1), c: pick(['#ffffff', '#ffffff', '#f6ffe2', '#ffe9f3']), behind: q.behind }); }
+    // a gentle start and a soft landing
+    const pace = u => { u = clamp(u); return u < .75 ? u * 1.12 : .84 + .16 * (1 - (1 - (u - .75) / .25) ** 2.1); };
+    const fly = (t, dt) => {
+      const u = (t - START) / TRIP; if (u < 0) return;
+      const her = box.fairy;
+      if (!path) {
+        if (!her || her.done) { spark = Math.min(spark, t + .1); return; }
+        path = route(plan.path(her.rest())); const f = plan.flowers[0]; let best = 1e9, at = 0;
+        for (let i = 0; i < 120; i++) { const q = path(pace(i / 200)), d = Math.hypot(q.x - f.x, q.y - f.y + f.s * 1.2); if (d < best) { best = d; at = i / 200; } } spark = START + at * TRIP;
+      }
+      if (her.done) return;
+      const q = path(pace(u)), S = plan.flowers[0].s; her.move(q.x, q.y, q.behind, dt, clamp((u - .7) / .3));
+      if (u >= 1) return her.land();
+      if (Math.random() < dt * 34 * (1 - u * .6)) puff(q.x + bell() * S * .16, q.y + S * .12 + bell() * S * .16, { vx: rand(-7, 7), vy: rand(6, 22), fade: rand(.7, 1.3), s: Math.random() < .3 ? 3 : 2, c: pick(['#ffffff', '#fff3b8', '#ffd9ea']), behind: q.behind });
     };
     const draw = now => {
       frame = 0; if (!moving()) return finish();
       const t = now / 1000 - start, dt = Math.min(.05, now / 1000 - last); last = now / 1000;
-      const heads = []; let busy = false; const opens = plan.flowers.map((f, i) => {
-        const u = t - i * .32, S = f.s, tip = [f.x, f.y - S * .82]; if (u < SPARK + BLOOM + .5) busy = true;
-        if (u > 0 && u < SPARK * 2.1) {
-          const inward = u < SPARK, k = inward ? u / SPARK : (u - SPARK) / (SPARK * 1.1), side = f.side || 1;
-          const x = inward ? mix(tip[0] - side * S * 3, tip[0], k) : mix(tip[0], tip[0] + side * S * 2.7, k), y = inward ? tip[1] - S * 1.35 * (1 - k) * (1 - k * .3) : tip[1] - S * 1.2 * Math.sin(k * 1.45);
-          heads.push([x, y, S * .17 * (inward ? 1 : 1 - k * .7), '#ff6fe0', inward ? .5 : -.4]);
-          for (let j = 0; j < 3; j++) puff(x + rand(-3, 3), y + rand(-3, 3), { vx: rand(-14, 14), vy: rand(0, 26), fade: rand(1.3, 2.6), s: rand(.7, 1.7), c: pick(['#ffd3f6', '#ff9be8', '#ffffff']) });
-        }
-        if (u > SPARK + .12 && u < SPARK + 1.05) for (let j = 0; j < 3; j++) { const a = rand(0, TAU), q = Math.sqrt(Math.random()) * S * clamp((u - SPARK) * 1.3); puff(f.x + Math.cos(a) * q, f.y - S * .28 + Math.sin(a) * q * .62, { vx: Math.cos(a) * 14, vy: Math.sin(a) * 9 - 5, fade: rand(.9, 1.8), s: rand(1.6, 4.2) * Math.min(1, S / 70), star: true, c: pick(['#fff', '#fff', '#ffc4ec', '#fff3b8']) }); }
-        return clamp((u - SPARK) / BLOOM);
+      fly(t, dt); const u = t - spark, busy = !(u > BLOOM + .5) || path && !box.fairy.done;
+      const opens = plan.flowers.map(f => {
+        const S = f.s;
+        if (u > .1 && u < 1 && Math.random() < dt * 14) { const a = rand(0, TAU), q = Math.sqrt(Math.random()) * S * clamp(u * 1.3); puff(f.x + Math.cos(a) * q, f.y - S * .28 + Math.sin(a) * q * .62, { vx: Math.cos(a) * 12, vy: Math.sin(a) * 8 - 5, fade: rand(.9, 1.6), s: rand(1.6, 3.2) * Math.min(1, S / 70), star: true, c: pick(['#fff', '#fff', '#ffc4ec', '#fff3b8']) }); }
+        return clamp(u / BLOOM);
       });
-      if (path && t > tripAt) {
-        const S = plan.flowers[0].s, next = clamp((t - tripAt) / orbit), q = path(next), soon = path(Math.min(1, next + .01)); travel(trip, next, S); trip = next;
-        heads.push([q.x, q.y, S * .2, '#f3ffc9', Math.atan2(soon.y - q.y, soon.x - q.x), q.behind]);
-        if (next >= 1) { trip = 0; tripAt = loop ? t + loop : Infinity; }
-      }
       g.clearRect(0, 0, W, H);
       const glitter = behind => { for (const d of dust) if (!!d.behind === behind) { g.globalAlpha = clamp(d.life * 1.5) * (d.star ? .55 + .45 * Math.sin(now / 60 + d.x) : 1); g.fillStyle = d.c; if (d.star) star(g, d.x, d.y, d.s * 1.7); else g.fillRect(d.x - d.s / 2, d.y - d.s / 2, d.s, d.s); } g.globalAlpha = 1; };
       for (let i = dust.length; i--;) { const d = dust[i]; d.life -= dt * d.fade; if (d.life <= 0) { dust[i] = dust[dust.length - 1]; dust.pop(); continue; } d.x += d.vx * dt; d.y += d.vy * dt; }
-      glitter(true); heads.filter(h => h[5]).forEach(h => head(g, ...h)); opens.forEach((open, i) => bloom(plan.flowers[i], i, open)); glitter(false); heads.filter(h => !h[5]).forEach(h => head(g, ...h));
-      if (seen && (busy || dust.length || trip || path && tripAt < t + .05)) frame = requestAnimationFrame(draw);
-      else if (seen && path && tripAt < Infinity) setTimeout(() => { if (seen && !frame && state === 'run') { last = performance.now() / 1000; frame = requestAnimationFrame(draw); } }, Math.max(60, (tripAt - t) * 1000));
+      glitter(true); opens.forEach((open, i) => bloom(plan.flowers[i], i, open)); glitter(false);
+      if (seen && (busy || dust.length)) frame = requestAnimationFrame(draw);
     };
-    const play = () => { if (state === 'run') return; state = 'run'; start = last = performance.now() / 1000; trip = 0; tripAt = path ? comet : Infinity; cancelAnimationFrame(frame); frame = requestAnimationFrame(draw); };
+    const play = () => { if (state === 'run') return; state = 'run'; start = last = performance.now() / 1000; path = null; spark = Infinity; cancelAnimationFrame(frame); frame = requestAnimationFrame(draw); };
     if (!measure()) { new ResizeObserver((_, me) => { if (measure()) { me.disconnect(); state = 'open'; still(1); } }).observe(live); if (!plan) return; }
     if (moving()) still(0); else finish();
     // It blooms when it comes into view, and goes back to a bud once it has scrolled completely away.
     new IntersectionObserver(([e]) => {
       seen = e.isIntersecting; if (!plan) return;
       if (e.intersectionRatio > .42) { if (moving() && state === 'bud') play(); }
-      else if (!seen && moving()) { cancelAnimationFrame(frame); frame = 0; dust = []; state = 'bud'; still(0); }
+      else if (!seen && moving()) { cancelAnimationFrame(frame); frame = 0; dust = []; state = 'bud'; still(0); box.fairy?.land(); }
       if (seen && state === 'run' && !frame) { last = performance.now() / 1000; frame = requestAnimationFrame(draw); }
     }, { threshold: [0, .1, .45, .7] }).observe(box);
     let width = innerWidth, timer = 0;
@@ -201,24 +205,46 @@
     });
   };
 
-  // The loop from the reference: in behind the flower, round the front, then away. dir -1 comes from the left.
-  const loopAround = (f, dir, exit) => [[2.9, -1.35, 1], [1.2, -.98, 1], [-.35, -.74, 1], [-1.28, -.2, 0], [-.4, .3, 0], [.75, .24, 0], [1.3, -.12, 1], [.5, -.42, 1], [-.5, -.2, 0]].map(([x, y, b]) => [f.x + x * f.s * dir, f.y + y * f.s, b]).concat(exit);
+  // Her way: in from the left, down to the tip of the bud, and straight on to her corner
+  const around = (f, [x, y]) => [[-3.1, -1.15], [-1.4, -1.5], [-.05, -1.27], [1.3, -1.2]].map(([a, b]) => [f.x + a * f.s, f.y + b * f.s]).concat([[mix(f.x + 1.3 * f.s, x, .72), mix(f.y - 1.2 * f.s, y, .3)], [x + Math.min(6, f.s * .1), mix(f.y, y, .72)], [x, y]]);
 
   const hero = document.querySelector('.hero');
   if (hero) scene(hero, {
     layout: (W, H) => {
       const o = hero.getBoundingClientRect(), seat = hero.querySelector('.seat').getBoundingClientRect(), s = seat.width / 2.15, f = { x: seat.left - o.left + seat.width / 2, y: seat.bottom - o.top - s * .56, s };
-      return { flowers: [f], path: loopAround(f, -1, [[f.x + s * 1.9, f.y + s * .1, 0], [f.x + Math.min(W * .5, s * 4.5), f.y - s * .75, 0]]) };
+      return { flowers: [f], path: rest => around(f, rest) };
     },
-    loop: 10, orbit: 1.9, comet: 1.3,
     paint: (g, W, H, plan, rnd, over) => {
-      water(g, W, H, [[0, '#2c3a1c'], [.55, '#4b5b2b'], [1, '#7c8738']], ['#1f2b14', '#60733a', '#8b9a4e', '#33451f', '#a5b066', '#3f5a45'], rnd);
+      water(g, W, H, [[0, '#16383a'], [.55, '#2c6059'], [1, '#558676']], ['#0f2c33', '#3f7a6c', '#5f9a86', '#1c4648', '#74a98c', '#2a5f66'], rnd);
       g = over || g; // the pads go on their own layer, so ripple.js can move the water beneath them
       const f = plan.flowers[0], small = W < 760;
       [[.03, .87, .13, .4, 2], [.16, .95, .1, 2.2, 0], [.97, .84, .14, 2.8, 2], [.83, .94, .1, .9, 0], [.93, .12, .06, 1.4, 2]].forEach(([x, y, r, a, c]) => pad(g, x * W, y * H, r * W * (small ? 1.7 : 1), a, rnd, c));
       pad(g, f.x, f.y + f.s * .2, f.s * 1.12, .5, rnd, 2);
       // Ends in one flat color, the first color of the fade to sage in pond.css, so there is no hard line.
-      const fade = g.createLinearGradient(0, H * .7, 0, H); fade.addColorStop(0, 'rgba(124,135,56,0)'); fade.addColorStop(.55, 'rgba(124,135,56,.42)'); fade.addColorStop(1, '#7c8738'); g.fillStyle = fade; g.fillRect(0, H * .7, W, H * .3);
+      const fade = g.createLinearGradient(0, H * .7, 0, H); fade.addColorStop(0, 'rgba(85,134,118,0)'); fade.addColorStop(.55, 'rgba(85,134,118,.42)'); fade.addColorStop(1, '#558676'); g.fillStyle = fade; g.fillRect(0, H * .7, W, H * .3);
     }
   });
+
+  /* ---------- “More about me”: a lily pad with a bud that opens ---------- */
+  // Opens while the mouse or the keyboard is on it. Without a mouse it opens once by itself, after the fairy has landed.
+  const more = hero?.querySelector('.more-me'), leaf = more?.querySelector('canvas');
+  if (leaf) {
+    const g = leaf.getContext('2d'), touch = matchMedia('(hover: none)').matches; let at = 0, want = 0, frame = 0, last = 0;
+    const draw = () => {
+      const w = leaf.clientWidth, k = w / 300 * Math.min(3, (devicePixelRatio || 1) * 1.25); if (!w) return;
+      if (leaf.width !== Math.round(300 * k)) { leaf.width = Math.round(300 * k); leaf.height = Math.round(160 * k); }
+      g.setTransform(k, 0, 0, k, 0, 0); g.clearRect(0, 0, 300, 160); pad(g, 150, 86, 120, -2.3, seeded(7), 4, .42);
+      if (!heroFrames.naturalWidth) return;
+      const n = Math.round(at * 47), S = 52 - 19 * clamp(at * 2.4), x = 248 + 6 * clamp(at * 2.4), y = 84 - 9 * at;
+      g.fillStyle = 'rgba(20,34,18,.35)'; g.beginPath(); g.ellipse(x, y + S * (.03 + .27 * at), S * (.3 + .62 * at), S * (.1 + .18 * at), 0, 0, TAU); g.fill();
+      g.drawImage(heroFrames, n % 8 * 640, Math.floor(n / 8) * 480, 640, 480, x - 1.2 * S, y - 1.068 * S, 2.4 * S, 1.8 * S);
+    };
+    const step = now => { const dt = Math.min(.05, (now - last) / 1000); last = now; at = want > at ? Math.min(want, at + dt / 1.1) : Math.max(want, at - dt / .7); draw(); frame = at === want ? 0 : requestAnimationFrame(step); };
+    const go = open => { if (!moving()) return; want = open; if (!frame && at !== want) { last = performance.now(); frame = requestAnimationFrame(step); } };
+    const held = () => more.matches(':focus-visible') || !touch && more.matches(':hover');
+    if (touch) setTimeout(() => go(1), 7500); else { more.addEventListener('pointerenter', () => go(1)); more.addEventListener('pointerleave', () => go(+held())); more.addEventListener('focus', () => go(+held())); more.addEventListener('blur', () => go(+held())); }
+    // Pause (this runs just before the page turns quiet): a bud again, or fully open where it opened by itself
+    document.querySelector('.hush').addEventListener('click', () => { if (!moving()) return; cancelAnimationFrame(frame); frame = 0; at = want = touch ? want : 0; draw(); });
+    heroFrames.addEventListener('load', draw, { once: true }); new ResizeObserver(draw).observe(leaf); draw();
+  }
 }

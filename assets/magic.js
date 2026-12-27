@@ -1,4 +1,4 @@
-// Motion for the homepage: things appear as you scroll, and the cursor leaves a trail of glitter.
+// Motion for the homepage: things appear as you scroll, and the cursor leaves a tiny silver twinkle now and then.
 // Nothing here runs for visitors who ask their device for less motion. "Pause animation" stops everything.
 {
   const root = document.documentElement;
@@ -8,31 +8,28 @@
       if (!entry.isIntersecting) return;
       entry.target.classList.add('in'); seen.unobserve(entry.target);
     }), { rootMargin: '0px 0px -9% 0px' });
-    document.querySelectorAll('.garden h2, .page h2, .board h2, .foot h2, .entry, .spec, .memo, .school, .kit').forEach(el => {
+    document.querySelectorAll('.garden h2, .page h2, .board h2, .foot h2, .entry, .spec, .memo, .school, .kit li').forEach(el => {
       el.style.setProperty('--d', Math.min(5, [...el.parentElement.children].indexOf(el))); el.classList.add('see'); seen.observe(el);
     });
 
     const front = document.querySelector('.magic'), f = front.getContext('2d');
-    const small = innerWidth < 760, rand = (lo, hi) => lo + Math.random() * (hi - lo), pick = list => list[Math.random() * list.length | 0];
+    const rand = (lo, hi) => lo + Math.random() * (hi - lo), pick = list => list[Math.random() * list.length | 0];
     let W, H, last = 0, frame = 0, paused = false, lastScroll = scrollY;
     const size = () => { const d = Math.min(2, devicePixelRatio || 1); W = innerWidth; H = innerHeight; front.width = W * d; front.height = H * d; f.setTransform(d, 0, 0, d, 0, 0); };
     size(); addEventListener('resize', size);
-    // The glitter: a dense ribbon of fine dust behind the cursor, with a few larger stars in it.
-    const sparks = [], dust = []; let from = null, tip = null, tipTime = -9;
-    const DARK = ['#ffffff', '#ffffff', '#fff6c9', '#ffd9ea'], LIGHT = ['#d6336c', '#e2679a', '#c98a10', '#a5173f', '#e8a417'];
-    const inks = target => target.closest?.('.garden, .right, .left, .page, .board, .foot, .dock, .top.on') ? LIGHT : DARK;
-    const bell = () => (Math.random() + Math.random() + Math.random()) / 1.5 - 1;
-    const sparkle = (x, y, ink, n = 1, push = 22) => { while (n-- && sparks.length < 120) { const a = rand(0, 6.3), v = rand(.2, 1) * push; sparks.push({ x: x + rand(-5, 5), y: y + rand(-5, 5), vx: Math.cos(a) * v, vy: Math.sin(a) * v + 12, life: 1, s: rand(1.6, 4), c: pick(ink) }); } };
+    // The twinkles: one small silver star for about every hand's width the mouse travels, never more than eight at once.
+    const sparks = [], STEP = 85, MOST = 8; let from = null, way = 0;
+    const ON_DARK = ['#ffffff', '#e4e7ee'], ON_LIGHT = ['#8f96a3', '#a3a9b5', '#7f8695'];
+    const inks = target => target.closest?.('.garden, .right, .left, .page, .board, .foot, .dock, .top.on') ? ON_LIGHT : ON_DARK;
+    const sparkle = (x, y, ink, n = 1, push = 10) => { while (n-- && sparks.length < MOST) { const a = rand(0, 6.3), v = rand(.3, 1) * push; sparks.push({ x: x + rand(-7, 7), y: y + rand(-7, 7), vx: Math.cos(a) * v, vy: Math.sin(a) * v + 7, life: 1, s: rand(3, 5), c: pick(ink) }); } };
+    // none over the pond, from the top of the page down past the notebook, nor over the bars while the pond is behind them
+    const pond = document.querySelector('#about'), wet = e => e.clientY < pond.getBoundingClientRect().bottom;
     addEventListener('pointermove', e => {
-      const ink = inks(e.target), x = e.clientX, y = e.clientY, now = performance.now() / 1000;
-      if (paused) return;
-      if (!from || now - tipTime > .25) from = [x, y];
-      const far = Math.hypot(x - from[0], y - from[1]), n = Math.min(70, Math.ceil(far * (small ? .7 : 1.5)));
-      for (let i = 0; i < n && dust.length < 1800; i++) { const k = i / n, wide = 7; dust.push({ x: from[0] + (x - from[0]) * k + bell() * wide, y: from[1] + (y - from[1]) * k + bell() * wide, vx: rand(-9, 9), vy: rand(-2, 24), life: 1, fade: rand(.95, 2.2), s: rand(.7, 1.9), c: pick(ink) }); }
-      if (Math.random() < far * .022) sparkle(x, y, ink);
-      from = [x, y]; tipTime = now; tip = e.pointerType === 'mouse' ? { x, y, c: ink === LIGHT ? '#d6336c' : '#ffffff' } : null;
+      if (paused || wet(e) || e.pointerType !== 'mouse') { from = null; return; }
+      if (from) way += Math.hypot(e.clientX - from[0], e.clientY - from[1]);
+      from = [e.clientX, e.clientY]; if (way >= STEP) { way = 0; sparkle(e.clientX, e.clientY, inks(e.target)); }
     }, { passive: true });
-    addEventListener('pointerdown', e => { if (!paused) sparkle(e.clientX, e.clientY, inks(e.target), 18, 90); });
+    addEventListener('pointerdown', e => { if (!paused && !wet(e)) sparkle(e.clientX, e.clientY, inks(e.target), 3, 34); });
     const star = (x, y, k) => { f.beginPath(); f.moveTo(x, y - k); f.quadraticCurveTo(x, y, x + k, y); f.quadraticCurveTo(x, y, x, y + k); f.quadraticCurveTo(x, y, x - k, y); f.quadraticCurveTo(x, y, x, y - k); f.fill(); };
 
     const tick = now => {
@@ -41,16 +38,9 @@
       const moved = scrollY - lastScroll; lastScroll = scrollY;
       f.clearRect(0, 0, W, H);
       for (let i = sparks.length; i--;) {
-        const s = sparks[i]; s.life -= dt * 1.15; if (s.life <= 0) { sparks.splice(i, 1); continue; }
-        s.x += s.vx * dt; s.y += s.vy * dt - moved; f.globalAlpha = s.life; f.fillStyle = s.c; star(s.x, s.y, s.s * (.9 + s.life * 1.3));
+        const s = sparks[i]; s.life -= dt * 1.4; if (s.life <= 0) { sparks.splice(i, 1); continue; }
+        s.x += s.vx * dt; s.y += s.vy * dt - moved; f.globalAlpha = Math.sin(s.life * Math.PI); f.fillStyle = s.c; star(s.x, s.y, s.s * (.7 + Math.sin(s.life * Math.PI) * .9));
       }
-      for (let i = dust.length; i--;) {
-        const d = dust[i]; d.life -= dt * d.fade; if (d.life <= 0) { dust[i] = dust[dust.length - 1]; dust.pop(); continue; }
-        d.x += d.vx * dt; d.y += d.vy * dt - moved; f.globalAlpha = Math.min(1, d.life * 1.4); f.fillStyle = d.c; f.fillRect(d.x, d.y, d.s, d.s);
-      }
-      // The glint at the head of the trail.
-      const glint = tip ? 1 - (t - tipTime) / .3 : 0;
-      if (glint > 0) { f.globalAlpha = glint; f.fillStyle = tip.c; star(tip.x, tip.y, 11 * glint + 2); }
       f.globalAlpha = 1;
     };
     const run = () => { cancelAnimationFrame(frame); if (!paused && !document.hidden) { last = performance.now() / 1000; frame = requestAnimationFrame(tick); } };
@@ -58,7 +48,7 @@
     const hush = document.querySelector('.hush'); hush.hidden = false;
     hush.addEventListener('click', () => {
       paused = !paused; root.classList.toggle('quiet', paused); hush.setAttribute('aria-label', paused ? 'Play animation' : 'Pause animation'); hush.querySelector('span').textContent = paused ? 'Play animation' : 'Pause animation';
-      if (paused) { sparks.length = dust.length = 0; f.clearRect(0, 0, W, H); } run();
+      if (paused) { sparks.length = 0; f.clearRect(0, 0, W, H); } run();
     });
     run();
   }

@@ -1,24 +1,27 @@
 /* Experience, Education and Skills: title in the middle, paper under it */
-.board{position:relative;margin-top:clamp(56px,6vw,84px)}.garden+.board{margin-top:clamp(120px,12vw,176px)}
+.board{position:relative;margin-top:clamp(56px,6vw,84px)}.squared{--above:clamp(120px,12vw,176px);position:relative;margin-top:var(--above)}.squared>.board:first-child{margin-top:0}
+/* plain soft beige, edge to edge, from the lace under Projects to the lace over Beyond Class */
+.squared::before{content:"";position:absolute;z-index:-2;left:calc(50% - 50vw);width:100vw;top:calc(var(--above)*-1);bottom:calc(clamp(128px,14vw,204px)*-1);background:#f1e7d6}
+.squared .sheet-p{box-shadow:0 0 0 1px #8a5a6a14,0 1px 2px #3a14201f,0 20px 26px -18px #5a2f3c66,0 8px 18px #5a2f3c1a}
 .board section,.board.split{padding:0}.board section+section{margin-top:clamp(56px,6vw,84px)}
 .split{display:grid;grid-template-columns:minmax(0,1000px);justify-content:center;gap:clamp(30px,3vw,42px)}
 .home .board h2{display:flex;align-items:center;justify-content:center;gap:.28em}
-.board h3{font:600 23px/1.25 var(--serif);letter-spacing:0;color:var(--wine)}
+.board h3{font:400 23px/1.25 var(--serif);letter-spacing:0;color:var(--ink)}
 .board .co{margin-top:3px;font-weight:600;color:var(--ink)}.board .when{color:var(--soft)}
 
 /* Experience: a job opens to its details */
 .marks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;max-width:448px;margin:32px auto 0}
-.mark{display:grid;place-items:center;width:100%;aspect-ratio:4/3;padding:10px;border:0;background:#fffdf8;border-radius:3px;box-shadow:0 1px 2px #3a142033,0 8px 12px -6px #2a331a66;cursor:pointer;touch-action:manipulation;transition:box-shadow .25s,translate .25s}
+.mark{display:grid;place-items:center;width:100%;aspect-ratio:4/3;padding:10px;border:0;background:#fffdf8;border-radius:3px;box-shadow:0 1px 2px #3a142033,0 8px 12px -6px #5a2f3c55;cursor:pointer;touch-action:manipulation;transition:box-shadow .25s,translate .25s}
 /* multiply hides the white box around a logo picture */
 .mark img{display:block;width:100%;height:100%;min-height:0;object-fit:contain;mix-blend-mode:multiply}.mark.drexel{padding:10px 16px}.mark.cencora{padding:0;overflow:hidden}.mark.cencora img{object-fit:cover;mix-blend-mode:normal}
-.mark:focus-visible{outline:3px solid #a5173f;outline-offset:4px}.mark:hover,.mark[aria-expanded=true]{box-shadow:0 0 0 2px var(--wine),0 10px 14px -6px #2a331a80;translate:0 -3px}
+.mark:focus-visible{outline:3px solid #a5173f;outline-offset:4px}.mark:hover,.mark[aria-expanded=true]{box-shadow:0 0 0 2px var(--wine),0 10px 14px -6px #5a2f3c66;translate:0 -3px}
 /* the logo answers when its job is pointed at or open. Clicking a logo opens its job (work.js) */
-.split:has(.job:nth-child(1):is(:hover,[open])) .mark:nth-child(1),.split:has(.job:nth-child(2):is(:hover,[open])) .mark:nth-child(2),.split:has(.job:nth-child(3):is(:hover,[open])) .mark:nth-child(3),.split:has(.job:nth-child(4):is(:hover,[open])) .mark:nth-child(4){box-shadow:0 0 0 2px var(--wine),0 10px 14px -6px #2a331a80;translate:0 -3px}
+.split:has(.job:nth-child(1):is(:hover,[open])) .mark:nth-child(1),.split:has(.job:nth-child(2):is(:hover,[open])) .mark:nth-child(2),.split:has(.job:nth-child(3):is(:hover,[open])) .mark:nth-child(3),.split:has(.job:nth-child(4):is(:hover,[open])) .mark:nth-child(4){box-shadow:0 0 0 2px var(--wine),0 10px 14px -6px #5a2f3c66;translate:0 -3px}
 .jobs{padding:clamp(14px,1.8vw,24px) clamp(20px,3.6vw,52px)}
 .job summary{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 172px 18px;column-gap:14px;align-items:baseline;padding-block:19px;list-style:none;cursor:pointer}.job summary::-webkit-details-marker{display:none}
-.job h3{font:500 18px/1.45 "Schibsted Grotesk",sans-serif;color:var(--ink)}.job .co{margin:0;font-weight:650;color:var(--wine)}.job h3 i{margin-inline:.2em;font-style:normal;color:var(--soft)}.job .role{display:inline-block}.job .when{white-space:nowrap}
+.job h3{font:500 18px/1.45 "Schibsted Grotesk",sans-serif;color:var(--ink)}.job .co{margin:0;font-weight:650;color:var(--ink)}.job h3 i{margin-inline:.2em;font-style:normal;color:var(--soft)}.job .role{display:inline-block}.job .when{white-space:nowrap}
 /* plus, which turns into a minus */
-.job summary::after{content:"";width:16px;height:16px;align-self:start;justify-self:end;margin-top:5px;background:linear-gradient(currentColor 0 0) 50%/100% 1.75px no-repeat,linear-gradient(currentColor 0 0) 50%/1.75px 100% no-repeat;color:var(--wine);transition:rotate .3s,background-size .3s}.job[open] summary::after{rotate:180deg;background-size:100% 1.75px,1.75px 0}
+.job summary::after{content:"";width:16px;height:16px;align-self:start;justify-self:end;margin-top:5px;background:linear-gradient(currentColor 0 0) 50%/100% 1.75px no-repeat,linear-gradient(currentColor 0 0) 50%/1.75px 100% no-repeat;color:var(--ink);transition:rotate .3s,background-size .3s}.job[open] summary::after{rotate:180deg;background-size:100% 1.75px,1.75px 0}
 .job summary:hover .role{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:5px}
 .job-in{padding:2px 38px 24px 0}.anim:not(.quiet) .job[open] .job-in{animation:unfold-job .4s ease-out}@keyframes unfold-job{from{opacity:0;translate:0 -10px}}
 .job ul,.courses{display:grid;gap:8px}.job li,.courses li{position:relative;padding-left:20px;line-height:1.55}.job li::before,.courses li::before{content:"";position:absolute;left:2px;top:.62em;width:6px;height:6px;background:var(--moss)}
@@ -30,14 +33,21 @@
 .school .courses{display:block;columns:2;column-gap:clamp(20px,3vw,36px)}.school .courses li{break-inside:avoid;padding-bottom:5px}
 .courses{gap:5px;margin-top:8px}.courses li{font-size:16px;line-height:1.45}.courses li::before{top:.52em}
 
-.kits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(30px,3.2vw,44px) clamp(20px,2.6vw,36px);padding:clamp(42px,4vw,56px) clamp(20px,3.6vw,52px) clamp(32px,3.4vw,46px)}
-.kit ul{display:grid;gap:4px;margin-top:12px}
-@media(min-width:761px){.kit{display:grid;grid-row:span 2;grid-template-rows:subgrid;row-gap:0}}
-@media(max-width:900px){.kit h3{font-size:21px}.kits{grid-template-columns:repeat(2,minmax(0,1fr))}
+/* Skills: the tools with their logos, then the other skills with small drawings, only the name under each. All pictures are in skills.svg, 8 in a row; --x and --y say which one, --n is the place in the pop-in, --c how many stand side by side */
+.kits{display:grid;grid-template-areas:"d m" "e a" "w w";grid-template-columns:minmax(0,6fr) minmax(0,4fr);row-gap:clamp(34px,3.4vw,44px);padding:clamp(38px,3.8vw,52px) clamp(12px,2.4vw,30px) clamp(32px,3.4vw,46px);text-align:center}
+.g-design{grid-area:d;--c:4}.g-pm{grid-area:m;--c:3}.g-data{grid-area:e;--c:6}.g-ai{grid-area:a;--c:4}.g-ways{grid-area:w;--c:6}
+/* a stitched line between the groups that stand side by side, and one over the last group */
+.g-pm,.g-ai{border-left:1.5px dashed #dccbb2}.g-ways{padding-top:clamp(28px,3vw,38px);border-top:1.5px dashed #dccbb2}
+.kit{display:flex;flex-wrap:wrap;justify-content:center;gap:22px 0;margin-top:18px}.kit li{box-sizing:border-box;width:calc(100%/var(--c) - .1px);padding:0 3px;font-size:15px;line-height:1.3;font-weight:500;text-wrap:balance}.g-ai li{padding:0;white-space:nowrap}
+.chip{display:grid;place-items:center;width:68px;height:68px;margin:0 auto 10px;border-radius:50%;background:#fff;box-shadow:0 0 0 1px #3a14200f,0 1px 2px #3a14202b,0 6px 12px -3px #5a2f3c3d}
+.chip i{width:40px;height:40px;background:url(skills.svg?v=6) calc(var(--x)*-50px - 5px) calc(var(--y)*-50px - 5px)/400px 250px no-repeat}
+/* they pop in once, one by one. Pointing at one makes it wiggle */
+.anim .kit li.see.in{animation:pop .6s calc(var(--n)*45ms) cubic-bezier(.3,1.6,.5,1) backwards}@keyframes pop{from{opacity:0;scale:.3;rotate:-16deg}}
+@media(hover:hover){.anim:not(.quiet) .kit li:hover i{animation:wiggle .6s ease-in-out}}@keyframes wiggle{20%{rotate:-14deg;scale:1.12}50%{rotate:11deg;scale:1.12}80%{rotate:-5deg}}
+@media(max-width:900px){.kits{grid-template-areas:"d m" "e e" "a a" "w w";grid-template-columns:repeat(2,minmax(0,1fr))}.g-ai{border-left:0}.g-ai{--c:7}
 .job h3{font-size:17.5px}.job summary{grid-template-columns:minmax(0,1fr) 20px}.job .when{grid-area:2/1;margin-top:3px}.job summary::after{grid-area:1/2}}
 @media(max-width:760px){
 .marks{gap:9px;max-width:380px;margin-top:24px}.mark{padding:7px}.mark.drexel{padding:7px 11px}.job-in{padding-right:0}.job h3{font-size:18px}
-.school{grid-template-columns:minmax(0,1fr);gap:12px}.crest{width:auto;height:54px;margin:0;justify-self:start}.school .courses{columns:1}.kits{grid-template-columns:minmax(0,1fr);gap:26px}
-/* one line of skills reads faster than a long column on a phone */
-.kit ul{display:block;margin-top:8px;line-height:1.6}.kit li{display:inline}.kit li:not(:last-child)::after{content:", "}}
+.school{grid-template-columns:minmax(0,1fr);gap:12px}.crest{width:auto;height:54px;margin:0;justify-self:start}.school .courses{columns:1}.kits{grid-template-areas:"d" "m" "e" "a" "w";grid-template-columns:minmax(0,1fr);row-gap:30px}.g-pm{border-left:0}.g-data,.g-ai{--c:4}.g-ways{--c:3}.kit{gap:18px 0;margin-top:14px}.kit li{padding:0;font-size:14px}.g-ai li{white-space:normal}.anim .kit li.see.in{animation-delay:calc(var(--p)*70ms)}.chip{width:60px;height:60px;margin-bottom:8px}
+}
 @media(prefers-reduced-motion:reduce){.mark,.job summary::after{transition:none}}.quiet .mark,.quiet .job summary::after{transition:none}

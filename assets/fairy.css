@@ -1,0 +1,37 @@
+/* The pixel fairy (fairy.js). She floats in the bottom right corner. On phones she is just above the icon bar. --u is one of her pixels */
+.fay{position:fixed;z-index:30;right:18px;bottom:16px;--u:2px;color:#3a1420}.fay.away{visibility:hidden}
+.fay-face{position:relative;display:block;width:calc(var(--u)*38);height:calc(var(--u)*36);padding:0;border:0;background:none;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.fay-face:focus-visible{outline:3px solid #a5173f;outline-offset:3px;border-radius:12px}
+.fay-body{position:absolute;inset:0;display:block;pointer-events:none}
+.fay svg,.fay-fly svg{display:block;width:100%;height:100%;overflow:visible}
+.fay-fly{position:absolute;left:0;top:0;pointer-events:none;will-change:transform}
+/* which wings, arm and eyes show */
+.fay-wings-down,.fay-arm-up,.fay-eyes-shut,.fay-eyes-glad,.fay:is(:hover,.talks) :is(.fay-eyes-open,.fay-eyes-shut){visibility:hidden}.fay:is(:hover,.talks) .fay-eyes-glad{visibility:visible}
+@media(prefers-reduced-motion:no-preference){
+.fay.awake svg{animation:fay-float 2.4s steps(1) infinite}
+:is(.fay.awake,.fay-fly) .fay-wings-up{animation:fay-on 1s steps(1) infinite}:is(.fay.awake,.fay-fly) .fay-wings-down{animation:fay-on 1s -.5s steps(1) infinite}
+.fay-fly .fay-wings-up{animation-duration:.2s}.fay-fly .fay-wings-down{animation-duration:.2s;animation-delay:-.1s}
+.fay.awake:not(:hover,.talks) .fay-eyes-open{animation:fay-look 4.4s steps(1) infinite}.fay.awake:not(:hover,.talks) .fay-eyes-shut{animation:fay-blink 4.4s steps(1) infinite}
+.fay-face:hover .fay-arm-rest{animation:fay-off .5s steps(1) 4}.fay-face:hover .fay-arm-up{animation:fay-on .5s steps(1) 4}}
+@keyframes fay-float{0%{transform:translateY(0)}25%,75%{transform:translateY(calc(var(--u,2px)*-1))}50%{transform:translateY(calc(var(--u,2px)*-2))}}
+@keyframes fay-on{0%{visibility:visible}50%,100%{visibility:hidden}}@keyframes fay-off{0%{visibility:hidden}50%,100%{visibility:visible}}
+@keyframes fay-look{0%,95%{visibility:visible}96%,100%{visibility:hidden}}@keyframes fay-blink{0%,95%{visibility:hidden}96%,100%{visibility:visible}}
+.quiet :is(.fay,.fay-fly) *{animation:none!important}
+/* what she says */
+.fay-card{position:absolute;right:4px;bottom:calc(100% + 14px);width:min(292px,100vw - 32px);padding:16px 18px 14px;border-radius:4px;background:#fffdf6;box-shadow:0 0 0 2px #4a2a35,0 10px 22px -6px #3a142059}.fay-card[hidden]{display:none}
+.fay-card::after{content:"";position:absolute;right:30px;scale:-1 1;top:100%;width:16px;height:14px;background:linear-gradient(#fffdf6 0 0) 2px 0/12px 6px no-repeat,linear-gradient(#fffdf6 0 0) 2px 6px/6px 6px no-repeat,linear-gradient(#4a2a35 0 0) 0 0/16px 8px no-repeat,linear-gradient(#4a2a35 0 0) 0 8px/10px 6px no-repeat}
+.fay-card p{margin:0;padding-right:26px;font:400 22px/1.22 "Jersey 10","Schibsted Grotesk",sans-serif;letter-spacing:.01em;text-wrap:pretty}.fay-card p:focus{outline:0}
+.fay-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.fay-acts :is(a,button){display:inline-flex;align-items:center;min-height:44px;padding:0 13px;border:0;border-radius:4px;background:#e1e9d4;color:#3a4222;font:400 20px/1 "Jersey 10","Schibsted Grotesk",sans-serif;text-decoration:none;cursor:pointer}.fay-acts :is(a,button):hover{background:#cfdcb9;color:#3a4222}
+.fay-acts a{background:#a5173f;color:#fff}.fay-acts a:hover{background:#8a1236;color:#fff}
+.fay-card :focus-visible{outline:3px solid #a5173f;outline-offset:2px}
+.fay-close{position:absolute;right:2px;top:2px;width:44px;height:44px;border:0;background:linear-gradient(45deg,transparent 46%,#4a2a35 46% 54%,transparent 54%) 50%/15px 15px no-repeat,linear-gradient(-45deg,transparent 46%,#4a2a35 46% 54%,transparent 54%) 50%/15px 15px no-repeat;cursor:pointer}
+@media(max-width:760px){.fay{--u:1.5px}.home .fay{right:12px;bottom:92px}.fay-card::after{right:20px}}
+/* case studies: a little smaller where the text is close to the corner */
+@media(max-width:1399px){body:not(.home) .fay{--u:1.5px;right:10px;bottom:10px}}
+@media(max-width:760px) and (min-resolution:2.5dppx){.fay,body:not(.home) .fay{--u:1.3334px}}
+/* behind the petals she is under the flower, but over the water and the pads */
+.hero :is(.still,.ripple,.pads){z-index:-3}
+@media print{.fay{display:none}}
+/* three links side by side */
+.fay-acts a:nth-child(3),.fay-acts a:has(~a:nth-child(3)){padding-inline:10px}

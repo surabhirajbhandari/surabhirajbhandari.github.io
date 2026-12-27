@@ -6,7 +6,7 @@
 /* lace along the top and bottom edge */
 .garden::after,.page::after{content:"";position:absolute;left:calc(50% - 50vw);width:100vw;pointer-events:none;--h:clamp(56px,6.4vw,92px)}
 .garden::after,.page::after{z-index:-1;top:calc(3px - var(--h));bottom:calc(3px - var(--h));background:url(lace-up.svg) 50% 0/auto var(--h) repeat-x,url(lace.svg) 50% 100%/auto var(--h) repeat-x}
-.page::after{left:0;bottom:auto;height:var(--h);background:url(lace-up.svg) 50% 0/auto var(--h) repeat-x}/* its lower lace hangs into the footer */
+.page::after{left:0;bottom:auto;height:var(--h);background:url(lace-up.svg) 50% 0/auto var(--h) repeat-x}.garden::after,.page::after{filter:drop-shadow(0 1px 1px #8a5a6a80)}/* the lace is cream, so on light paper a thin shadow draws it. Its lower lace hangs into the footer */
 .home .foot::before{content:"";position:absolute;left:0;right:0;top:-3px;height:clamp(56px,6.4vw,92px);background:url(lace.svg) 50% 0/auto 100% repeat-x;filter:drop-shadow(0 1px 1px #7a8f5e66);pointer-events:none}
 
 /* washi tape */
