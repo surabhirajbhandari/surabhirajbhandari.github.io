@@ -8,7 +8,7 @@
   const ART = {
     'wings up': [0, 0, ['......................................', '......................................', '.VVVVVV........................VVVVVV.', '.VWWWWWVV....................VVWWWWWV.', '.VWvWWWWWVV................VVWWWWWvWV.', '.VWWvWWWWWWV..............VWWWWWWvWWV.', '.VWWvvWWWWWWV............VWWWWWWvvWWV.', '.VWWWvvWWWWWV............VWWWWWvvWWWV.', '.VWWWWvvWWWWWV..........VWWWWWvvWWWWV.', '..VWWWWvvWWWWV..........VWWWWvvWWWWV..', '..VWWWWWvvWWWV..........VWWWvvWWWWWV..', '...VWWWWWvvWWWV........VWWWvvWWWWWV...', '...VVWWWWWvvWWV........VWWvvWWWWWVV...', '.....VWWWWWvvWV........VWvvWWWWWV.....', '......VVWWWWvWWV......VWWvWWWWVV......', '........VVWWWWWV......VWWWWWVV........', '..........VVVWWV......VWWVVV..........', '.............VVWV....VWVV.............', '...............VV....VV...............', '.................V..V.................', '...............VVV..VVV...............', '........VVVVVVVWV....VWVVVVVVV........', '......VVWWWWvWWV......VWWvWWWWVV......', '.....VWWWWWvvWV........VWvvWWWWWV.....', '....VWWWWvvWWV..........VWWvvWWWWV....', '....VWWvvWWWWV..........VWWWWvvWWV....', '...VWvvvWWWWV............VWWWWvvvWV...', '...VWvWWWWWV..............VWWWWWvWV...', '...VVVVVVVV................VVVVVVVV...', '......................................', '......................................', '......................................', '......................................', '......................................', '......................................', '......................................']],
     'wings down': [0, 0, ['......................................', '......................................', '......................................', '......................................', '......................................', '......................................', '......................................', '......................................', '...VVVVVV....................VVVVVV...', '...VWvWWWVV................VVWWWvWV...', '...VWvvWWWWV..............VWWWWvvWV...', '....VWvvWWWWV............VWWWWvvWV....', '....VWWWvvWWWV..........VWWWvvWWWV....', '.....VWWWvvWWV..........VWWvvWWWV.....', '.....VWWWWvvWWV........VWWvvWWWWV.....', '......VVWWWvvWV........VWvvWWWVV......', '........VVWWWWWV......VWWWWWVV........', '..........VVVVWV......VWVVVV..........', '..............VVV....VVV..............', '.................V..V.................', '.................V..V.................', '..............VVV....VVV..............', '...........VVVWV......VWVVV...........', '.........VVWWvvV......VvvWWVV.........', '........VWWWvWV........VWvWWWV........', '.......VWWWvWWV........VWWvWWWV.......', '.......VWvvWWV..........VWWvvWV.......', '......VWvvWWV............VWWvvWV......', '......VWvWWV..............VWWvWV......', '......VVVVV................VVVVV......', '......................................', '......................................', '......................................', '......................................', '......................................', '......................................']],
-    'body': [9, 3, ['......ooooo.........', '....oohhhhhoooo.....', '...ohhHHhhhhhhhoo...', '..ohhHHhhhhhhhhhho..', '..ohhHhhhhhhhhhhho..', '..ohhhhhhhhhhhhhho..', '..ohhhhsshhhhhhhho..', '..ohhsssssshhhhhho..', '..ohsssssssssshhho..', '..ohsssssssssshhho..', '..ohsssssssssshhho..', '..ohccsmssmscchhho..', '...ohsssmmssshhhho..', '....oossssssohhhho..', '......ooSSoohhhhho..', '.......oSSo.ohhhho..', '......odddddohhhho..', '......dppppddohhho..', '......oppppposohho..', '......ogggggosoho...', '.....odppdppdoso....', '....odpppdpppdo.....', '...odpplpdplppdo....', '...opplldpdllppo....', '..odplllopollppdo...', '..opllo.olo.ollpo...', '...ooo.ososo.ooo....', '.......osoSo........', '.......osooSo.......', '........osooSo......', '........osoodddo....', '........oddo.oo.....', '.........oo.........']],
+    'body': [9, 3, ['......ooooo.........', '....oohhhhhoooo.....', '...ohhHHhhhhhhhoo...', '..ohhHHhhhhhhhhhho..', '..ohhHhhhhhhhhhhho..', '..ohhhhhhhhhhhhhho..', '..ohhhhsshhhhhhhho..', '..ohhsssssshhhhhho..', '..ohsssssssssshhho..', '..ohsssssssssshhho..', '..ohsssssssssshhho..', '..ohccsmssmscchhho..', '..ohhsssmmssshhhho..', '..ohhossssssohhhho..', '...oo.ooSSooooooo...', '.......oSSo.oo......', '......odddddoso.....', '......dppppdoso.....', '......oppppposo.....', '......ogggggoso.....', '.....odppdppdoso....', '....odpppdpppdo.....', '...odpplpdplppdo....', '...opplldpdllppo....', '..odplllopollppdo...', '..opllo.olo.ollpo...', '...ooo.ososo.ooo....', '.......osoSo........', '.......osooSo.......', '........osooSo......', '........osoodddo....', '........oddo.oo.....', '.........oo.........']],
     'arm rest': [11, 18, ['...oo', '..oso', '.oso.', 'oso..', '.o...']],
     'arm up': [8, 13, ['.oo....', 'osso...', 'osso...', '.osso..', '..ossoo', '...oss.', '....oo.']],
     'eyes open': [14, 12, ['we...we', 'ee...ee']],
@@ -55,15 +55,14 @@
     ['lantern-library', 'Lantern Library helps families find a book, and comes with a card game. It began in a three-hour design jam.'],
     ['ballot-ready-wa', 'Ballot Ready WA turns the voters’ pamphlet into one short ballot in plain English.']
   ].filter(([name]) => !location.pathname.includes(name)).slice(0, 2);
-  let touring = false, wished = false;
-  // A wish: a twirl, a little pixie dust, and the coin toss from Toss a Wish. After it she skips the line about not granting one
+  let touring = false;
+  // Her last line grants a wish: a twirl, a little pixie dust, and the coin toss from Toss a Wish
   const COIN = 'https://surabhirajbhandari.github.io/toss-a-coin/';
   const bye = () => { hush(); face.focus({ preventScroll: true }); };
   const dust = () => { if (lively()) for (let i = 0; i < 12; i++) {
     const s = make('i', 'fay-dust'), a = i / 12 * Math.PI * 2, far = 24 + i % 3 * 9; s.style.background = ['#ffd76a', '#ff9ecb', '#fff6dc'][i % 3]; bot.append(s);
     s.animate([{ transform: 'translate(0,0)', opacity: 1 }, { transform: `translate(${Math.cos(a) * far}px,${Math.sin(a) * far}px)`, opacity: 1, offset: .6 }, { transform: `translate(${Math.cos(a) * far}px,${Math.sin(a) * far + 16}px)`, opacity: 0 }], { duration: 1100, delay: i % 4 * 70, easing: 'ease-out', fill: 'backwards' }).finished.catch(() => {}).then(() => s.remove());
   } };
-  const wish = () => { at = 1; touring = wished = true; say('One wish, coming up! Sign a coin and toss it into the fountain.', ['Toss a coin', COIN], ['Maybe later', bye]); read(); twirl(); dust(); };
   const tour = i => {
     const [name, words] = WORK[i], link = home && document.querySelector(`#projects a[href*="${name}"]`), paper = link && link.closest('article,li');
     at = 1; touring = true;
@@ -75,14 +74,14 @@
   };
   // The conversation, in order, said once. After the goodbye she only offers the way to the resume, the projects and the letter
   const TALK = [
-    () => say('Hi, I’m Subi’s fairy! Got a minute?', ['Show me her best work', () => tour(0)], ['Resume', CV], ['Grant me a wish', wish], ['Just saying hi', next]),
+    () => say('Hi, I’m Subi’s fairy! Got a minute?', ['Show me her best work', () => tour(0)], ['Resume', CV], ['Just saying hi', next]),
     () => say('How was your day?', ...Object.keys(DAY).map(k => [k, () => { mine(DAY[k]); read(); if (k === 'Good') twirl(); }])),
     () => mine(''),
     () => say('Subi is looking for internships in PM, UI/UX, Data and Engineering.', ['Check her resume', CV], ['Next', next]),
     () => say('She’s hard-working, dedicated and endlessly curious.', ['Check her projects', to('#projects')], ['Next', next]),
     () => say('Go say hi to her!', ['Contact her', to('#contact')], ['Next', next]),
-    () => say('Lotuses grow out of mud. Imagine what you can do with a messy day.', ['Ahh, I see', () => { if (wished) { at = TALK.length - 1; bye(); } else next(); }]),
-    () => { say('I’d grant you a wish, but you’re already doing the hard part.', ['Aww, thank you', () => { at++; hush(); face.focus({ preventScroll: true }); }]); twirl(); },
+    () => say('Lotuses grow out of mud. Imagine what you can do with a messy day.', ['Ahh, I see', next]),
+    () => { say('Let me grant you a wish.', ['Yes, please', COIN]); twirl(); dust(); },
     () => say('Hi again! Where to?', ['Resume', CV], ['Projects', to('#projects')], ['Say hi', to('#contact')])
   ];
   const talk = () => TALK[at = Math.min(at, TALK.length - 1)](), on = () => { at++; talk(); };

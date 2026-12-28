@@ -105,7 +105,7 @@
     }
     q.putImageData(img, 0, 0); g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high'; g.drawImage(c, 0, 0, W, H);
   };
-  const PADS = [['#8fa07c', '#5d7a6a', '#c9d3b4'], ['#8b84a6', '#4f6a86', '#c7bcd4'], ['#7f9a52', '#48662f', '#c3cf8e'], ['#6f8fa0', '#3f5f7c', '#b4ccd2'], ['#5c7b3d', '#36532a', '#a9c47c']];
+  const PADS = [['#8fa07c', '#5d7a6a', '#c9d3b4'], ['#8b84a6', '#4f6a86', '#c7bcd4'], ['#7f9a52', '#48662f', '#c3cf8e'], ['#6f8fa0', '#3f5f7c', '#b4ccd2'], ['#48682c', '#294620', '#6d8d40'], ['#7a9c62', '#466a48', '#bcd98c']];
   // tip: how far from the middle the cut ends. The pad with words on it has a short cut and fainter marks
   const pad = (g, x, y, r, notch, rnd, set, tip = 0) => {
     const [mid, edge, light] = PADS[set % PADS.length]; g.save(); g.translate(x, y); g.scale(1, .34);
@@ -164,6 +164,8 @@
     const play = () => { if (state === 'run') return; state = 'run'; start = last = performance.now() / 1000; cancelAnimationFrame(frame); frame = requestAnimationFrame(draw); };
     if (!measure()) { new ResizeObserver((_, me) => { if (measure()) { me.disconnect(); state = 'open'; still(1); } }).observe(live); if (!plan) return; }
     if (moving()) still(0); else finish();
+    // the seat can move a little once the fonts are here
+    document.fonts?.ready.then(() => { if (measure() && state !== 'run') still(state === 'bud' ? 0 : 1); });
     // It blooms when it comes into view, and goes back to a bud once it has scrolled completely away.
     new IntersectionObserver(([e]) => {
       seen = e.isIntersecting; if (!plan) return;
@@ -189,23 +191,13 @@
     paint: (g, W, H, plan, rnd, over) => {
       water(g, W, H, [[0, '#16383a'], [.55, '#2c6059'], [1, '#558676']], ['#0f2c33', '#3f7a6c', '#5f9a86', '#1c4648', '#74a98c', '#2a5f66'], rnd);
       g = over || g; // the pads go on their own layer, so ripple.js can move the water beneath them
-      const f = plan.flowers[0], small = W < 760;
-      [[.03, .87, .13, .4, 2], [.16, .95, .1, 2.2, 0], [.97, .84, .14, 2.8, 2], [.83, .94, .1, .9, 0], [.93, .12, .06, 1.4, 2]].forEach(([x, y, r, a, c]) => pad(g, x * W, y * H, r * W * (small ? 1.7 : 1), a, rnd, c));
+      const f = plan.flowers[0], wide = matchMedia('(min-width:800px) and (min-height:560px) and (orientation:landscape)').matches;
+      // three leaves at the sides, as in her picture
+      (wide ? [[.985, .2, .07, .6, 2], [.05, .64, .072, 1.75, 2], [.925, .8, .1, 2.75, 2]] : [[1, .155, .09, 1.4, 2], [-.02, .425, .13, 1.75, 2], [.99, .84, .16, 2.8, 2]]).forEach(([x, y, r, a, c]) => pad(g, x * W, y * H, r * W, a, rnd, c));
       pad(g, f.x, f.y + f.s * .2, f.s * 1.12, .5, rnd, 2);
-      // Ends in one flat color, the first color of the fade to cream in pond.css, so there is no hard line.
+      // Ends in one flat color, the first color of the fade to sage in pond.css, so there is no hard line.
       const fade = g.createLinearGradient(0, H * .7, 0, H); fade.addColorStop(0, 'rgba(85,134,118,0)'); fade.addColorStop(.55, 'rgba(85,134,118,.42)'); fade.addColorStop(1, '#558676'); g.fillStyle = fade; g.fillRect(0, H * .7, W, H * .3);
     }
   });
 
-  /* ---------- “Explore my work”: a plain lily pad, no lotus on it ---------- */
-  const leaf = hero?.querySelector('.more-me canvas');
-  if (leaf) {
-    const g = leaf.getContext('2d');
-    const draw = () => {
-      const w = leaf.clientWidth, k = w / 300 * Math.min(3, (devicePixelRatio || 1) * 1.25); if (!w) return;
-      leaf.width = Math.round(300 * k); leaf.height = Math.round(160 * k);
-      g.setTransform(k, 0, 0, k, 0, 0); pad(g, 150, 86, 120, -2.3, seeded(7), 4, .42);
-    };
-    new ResizeObserver(draw).observe(leaf); draw();
-  }
 }

@@ -12,20 +12,34 @@ html{scroll-padding-bottom:128px;}
 /* the water keeps fading behind the notebook until it is sage */
 .hero+.wrap{position:relative;display:flow-root}.hero+.wrap::before{content:"";position:absolute;z-index:-1;top:-2px;left:calc(50% - 50vw);width:100vw;height:clamp(460px,95vh,960px);background:linear-gradient(#558676,#6b9786 5%,#8fb1a0 13%,#b7cebe 22%,#d6e3d7 32%,#e8efe4 43%,var(--sage) 56%)}
 .hero :focus-visible{outline-color:#ffd3df}
-/* the intro fills the first screen, its words and lotus centered between the top bar and the icon bar. The notebook starts below it */
-.hello-in{align-self:center;width:100%;max-width:1160px;margin:0 auto;text-align:center}
-.seat{display:block;width:clamp(150px,min(62vw,62svh - 262px),370px);aspect-ratio:1.36;margin:0 auto clamp(16px,3.2svh,32px)}
-.hello-in h1{font:400 clamp(22px,min(14.5px + 1.9vw,4.2svh),37px)/1.28 var(--title);text-wrap:balance;text-shadow:0 2px 18px #1b270e99}
-.hello-in .hi{display:block;margin-bottom:.2em;padding:.08em .1em 0;font:400 clamp(44px,min(14.2vw,42px + 5.4vw,10.2svh),100px)/1 "Fleur De Leah",cursive;letter-spacing:0;color:#ffd3ec}
-.hello-in p{margin:clamp(10px,1.7svh,16px) auto 0;max-width:40em;font:400 clamp(18px,min(15.6px + .56vw,2.75svh),25px)/1.4 var(--title);color:#fffdf4;text-wrap:balance;text-shadow:0 1px 10px #1b270e99}.hello-in .seeks{margin-top:clamp(8px,1.4svh,13px)}.seeks b{color:#ffd3ec;font-weight:500}
-@media(min-width:760px){.hello-in p span{display:block}.hello-in .hi{letter-spacing:.05em}}
-.home .hush{right:auto;left:16px}.home .dock a,.home .hush,.home .tidy{font-family:var(--plain);font-weight:500}
-/* “Explore my work” jumps to the projects: the oval of “Read more” on the board, wider, with its lotus and leaves filled so they show on the water */
-.more-me{position:relative;display:inline-grid;place-items:center;width:10.9em;height:4.2em;margin-top:clamp(4px,2.4svh - 8px,18px);font:500 clamp(20px,min(2.7svh,5.6vw),25px)/1 var(--title);text-decoration:none;text-shadow:0 1px 3px #1c2f16,0 0 8px #1c2f1699;transition:scale .3s cubic-bezier(.3,1.7,.5,1)}
-/* a plain lily pad, drawn in lotus.js. No lotus on it */
-.hero .more-me canvas{z-index:0;position:absolute;left:-1.364em;top:-1.545em;width:13.636em;height:7.273em;pointer-events:none}.more-me span{position:relative;top:.22em;font-size:max(20px,1em);white-space:nowrap}
-.more-me,.more-me:is(:hover,:active,:focus,:visited){color:#fffdf0}.more-me{-webkit-tap-highlight-color:transparent}.more-me:hover{scale:1.04}.more-me:active{scale:.98}.hero .more-me:focus-visible{outline-offset:2px;border-radius:50%}
-.quiet .more-me,.quiet .more-me *{animation:none!important;transition:none}
+/* The first screen, after her own picture of December 28, 2026: her name on an arch over the lotus, all words centered below it, on the dark water.
+   Two fonts: Fleur De Leah for the greeting, Fraunces for all the rest. --arc is the width of the arch, --k is one pixel of a 1440 by 900 design.
+   The notebook starts below */
+.hello-in{align-self:center;display:grid;justify-items:center;width:100%;margin:0 auto;text-align:center;--arc:min(100vw - 24px,88svh,900px)}
+.hello-in h1{display:grid;justify-items:center;font-weight:400}
+.hello-in .hi{display:block;position:relative;z-index:1;width:var(--arc);aspect-ratio:104/25;overflow:visible;filter:drop-shadow(0 2px 7px #1b270e80)}.hello-in .hi.two{display:none}
+.hi path{fill:#ffd3ec} /* the letters of Fleur De Leah as one shape, made by mockups/arch.swift */
+.seat{display:block;width:clamp(120px,min(60vw,62svh - 300px),420px);aspect-ratio:1.36;margin-top:calc(var(--arc)*-.035)}
+.hello-in .say{margin-top:clamp(20px,4svh,44px);max-width:15em;font:500 clamp(24px,min(16px + 2vw,4.6svh),40px)/1.2 var(--title);text-wrap:balance}
+.hello-in p{font:400 clamp(16.5px,min(14.6px + .6vw,2.6svh),24px)/1.42 var(--title);text-wrap:balance}
+.who{max-width:32em;margin-top:clamp(8px,1.6svh,18px)}.hello-in .seeks{color:#ffd3ec;font-weight:500;display:flex;align-items:center;gap:.7em;margin-top:clamp(10px,2svh,22px);white-space:nowrap}
+/* the green dot says “available”. Its glow breathes slowly */
+.seeks::before{content:"";flex:none;width:.52em;height:.52em;margin-left:.3em;border-radius:50%;background:#c4f7b2;box-shadow:0 0 0 .28em #a5e69a4d,0 0 .9em .2em #a5e69a66}
+@keyframes glow{50%{box-shadow:0 0 0 .5em #a5e69a26,0 0 1.3em .4em #a5e69a80}}.anim:not(.quiet) .seeks::before{animation:glow 3.2s ease-in-out infinite}
+@media(min-width:600px){.hello-in .say{max-width:none;font-size:min(4.05vw,4.8svh,44px)}.hello-in p{font-size:clamp(18px,min(16.2px + .6vw,2.8svh),26px)}}
+@media(max-width:599px) and (max-height:700px){.seat{width:min(46vw,172px)}.hello-in .say{font-size:min(6.4vw,24px)}.hello-in p{font-size:16px;line-height:1.3}.hello-in .seeks{font-size:min(16px,4.7vw)}}
+/* phones: her name in two rows, so it can be much bigger */
+@media(max-width:599px) and (orientation:portrait){.hello-in .hi{display:none}.hello-in .hi.two{display:block;width:min(100vw - 56px,44svh - 8px,420px);aspect-ratio:560/372}.seat{margin-top:-6px}}
+@media(max-width:599px) and (max-height:780px) and (orientation:portrait){.hello-in .hi.two{width:min(100vw - 56px,34svh)}.seat{width:min(46vw,19.5svh)}.hello-in .say{margin-top:18px}.who{margin-top:7px}.hello-in .seeks{margin-top:8px}}
+@media(max-width:340px){.hello-in .who{font-size:15px}}
+@media(min-width:800px) and (min-height:560px) and (orientation:landscape){
+.hero{padding:0}
+.hello-in{--k:min(100vw/1440,(100svh - 108px)/792,1.6px);--arc:calc(var(--k)*1040);align-self:start;align-content:start;height:calc(var(--k)*792);margin-top:calc((100svh - 108px - var(--k)*792)*.42);padding-top:calc(var(--k)*45)}
+.seat{width:calc(var(--k)*400);margin-top:calc(var(--k)*-50)}
+.hello-in .say{margin-top:calc(var(--k)*45);font-size:calc(var(--k)*37);font-weight:400;white-space:nowrap}
+.hello-in .who{max-width:none;margin-top:calc(var(--k)*9);font-size:max(17px,var(--k)*23.5);line-height:1.4}.who span{display:inline-block;white-space:nowrap}.who span:last-child{display:block}
+.hello-in .seeks{margin-top:calc(var(--k)*11);font-size:max(17px,var(--k)*24)}}
+.home .hush{right:auto;left:16px}.home .tidy{font-family:var(--plain);font-weight:500}.home .hush,.home .dock a,.home .top li a{font-family:var(--title);font-weight:400}
 
 /* the notebook lies shut in the intro, right under the words, and grows as it opens. --shut goes from 1 to 0 */
 .stage{--small:.42;margin-top:clamp(56px,6vw,84px);scroll-margin-top:0}
@@ -48,7 +62,6 @@ html{scroll-padding-bottom:128px;}
 
 @media(max-width:760px){
 .hero{padding:calc(var(--bar) + 12px) 20px 112px}
-@media(max-height:690px){.seat{width:136px;margin-bottom:8px}.more-me{margin-top:12px;font-size:18.5px}}
 .dock{bottom:8px;padding:6px 6px 5px}.dock ul{gap:0}.dock a{width:clamp(58px,18vw,82px);font-size:12.5px}.dock span{padding:0 3px}.dock a svg,.mini{width:42px;height:42px}
 .home .hush{left:10px;bottom:104px}
 }

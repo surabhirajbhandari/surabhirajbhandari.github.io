@@ -27,8 +27,8 @@
         // rings from the lotus
         vec2 e = (q - lotus.xy) / vec2(1, .36); float d = length(e) - lotus.z, ring = pow(.5 + .5 * sin((d - time * 9.) / (15. + d * .035)), 5.) * smoothstep(0., 16., d) * exp(-max(d, 0.) / (lotus.z * .95)) * (.55 + .45 * noise(e / 60. + 3.));
         float shine = line * patches * .115 + ring * .17; c *= 1. - .1 * under * patches - .05 * ring; c += vec3(.62, .95, .84) * shine * mix(.75, 1.1, at.y);
-        float lit = dot(s, vec2(-.45, -.9)) * 13.; c *= 1. + .5 * clamp(lit, -1., 0.);
-        c += vec3(.42, .72, .62) * .42 * smoothstep(0., 1.1, lit) + vec3(.94, 1., .95) * .3 * smoothstep(.75, 1.6, lit); ink = vec4(c, 1);
+        float lit = dot(s, vec2(-.45, -.9)) * 13.; c *= 1. + .26 * clamp(lit, -1., 0.);
+        c += vec3(.42, .72, .62) * .2 * smoothstep(0., 1.1, lit) + vec3(.94, 1., .95) * .12 * smoothstep(.75, 1.6, lit); ink = vec4(c, 1);
       }`);
     if (gl.getProgramParameter(plan, gl.LINK_STATUS)) {
       const P = Object.fromEntries(['scene', 'waves', 'size', 'pixels', 'lotus', 'time'].map(n => [n, gl.getUniformLocation(plan, n)]));
