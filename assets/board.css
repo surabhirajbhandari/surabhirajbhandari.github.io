@@ -39,7 +39,8 @@
 .loose{position:absolute;z-index:3;width:var(--w,70px);aspect-ratio:var(--k,1);rotate:var(--t,0deg)}.loose>img:only-child{display:block;width:100%;height:100%;object-fit:contain;overflow:visible;pointer-events:none;filter:drop-shadow(0 2px 2px #3a1f0a73)}
 
 
-@media(hover:hover) and (pointer:fine){.loose{cursor:grab;touch-action:none}.loose.held{cursor:grabbing}}
+/* will-change gives every movable piece its own layer. Without it Safari leaves the edges of the shadows behind while dragging */
+@media(hover:hover) and (pointer:fine){.scrap,.loose{will-change:transform}.loose{cursor:grab;touch-action:none}.loose.held{cursor:grabbing}}
 .back.scrap,.back.loose{transition:translate .5s cubic-bezier(.3,1.2,.5,1)}
 .anim .memo.see.in .scrap{animation:drop .75s cubic-bezier(.2,1.5,.4,1) backwards}
 /* tablets and phones: Style Bhatti first, then @subisfilm and Substack side by side as a pair. The papers become one column on phones */
