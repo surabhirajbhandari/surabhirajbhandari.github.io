@@ -65,7 +65,7 @@ h2+p,h2+.text{margin-top:24px}section>p+p{margin-top:16px}
 .trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;padding:64px 48px 52px}
 .trio>div{display:grid;justify-items:center;gap:20px;align-content:start}.trio .phone{width:min(100%,214px)}.trio>div>.tag{position:static;text-align:center}
 .row{display:grid;grid-template-columns:55fr 35fr;gap:10%;align-items:end;margin-top:48px}.row .panel{margin-top:0}.row.flip{grid-template-columns:35fr 55fr}
-.fit img{width:100%}
+.fit img{width:100%}.grid4.plan tbody th{width:78%}
 .play{position:absolute;z-index:3;top:8px;right:8px;width:44px;height:44px;padding:0;border:0;background:none;cursor:pointer;display:grid;place-items:center}
 .play::before{content:"";width:30px;height:30px;border-radius:50%;background:#222c}
 .play:hover::before{background:var(--ink)}
@@ -142,4 +142,24 @@ h2+p,h2+.text{margin-top:24px}section>p+p{margin-top:16px}
   .collage{padding-top:112%}.collage img:nth-of-type(1){left:6%;top:12%;width:72%;height:40%}.collage img:nth-of-type(2){left:8%;top:47%;width:41%;height:46%}.collage img:nth-of-type(3){left:46%;top:40%;width:47%;height:49%}
   .frames{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 14px}.more ol{columns:1}.more table{display:block;overflow-x:auto}
   .links{justify-content:flex-start;padding-top:120px}
+}
+
+/* additions for Lantern Library: wide screens, five-stop line, status table, the FLEX deck */
+@font-face{font-family:"Mali";src:url(mali.woff2) format("woff2");font-weight:600;font-display:swap}
+.phone.tall{aspect-ratio:1/2}
+.sun{background:linear-gradient(115deg,#fbe6ad,#f6cf8d)}.night{background:#262a5c}
+.cover .screen{position:absolute;inset:17% auto auto 7%;width:67%;height:auto;border-radius:8px;box-shadow:0 24px 50px -20px #4a2f0a80}.cover.sun .phone{right:8%;top:11%;height:80%}
+.duo .panel.pic img{width:100%;aspect-ratio:1500/924;object-fit:cover}
+.fill{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.shot>.tag{z-index:2}
+.line.five{grid-template-columns:repeat(5,minmax(0,1fr))}
+.deck{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px;padding:48px}
+.deck li{display:flex;flex-direction:column;align-items:center;aspect-ratio:5/6.9;overflow:hidden;container-type:inline-size;background:#fff;color:#17161b;border:4px solid #17161b;border-radius:18px;box-shadow:0 0 0 5px #fff,0 10px 22px #0b0d2e66;text-align:center;font-family:"Mali",var(--sans);font-weight:600;rotate:-1deg}.deck li:nth-child(even){rotate:1.2deg}.deck li:nth-child(3n){rotate:-.4deg}
+.deck span{margin-top:6cqi;padding:0 .6em;font-size:max(12px,6.6cqi);line-height:1.5;border-radius:4px;background:#8fe356}.deck .vocabulary span{background:#7fcbf2}.deck .pictionary span{background:#e4f53a}.deck .heart span{background:#17161b;color:#fff}.deck .sticker span{background:#f3a9cd}
+.deck p{margin:3.5cqi 5cqi 0;font-size:max(14px,10.8cqi);line-height:1.18;text-wrap:balance}.deck .heart p{font-size:max(13px,9.4cqi)}.deck b{display:block;font-size:1.45em;line-height:1;text-transform:uppercase;color:inherit}
+.deck svg{display:block;width:100%;margin-top:auto;fill:none;stroke:#17161b;stroke-width:10;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:700px){
+  .cover.sun .screen{inset:8% auto auto -9%;width:118%}.cover.sun .phone{right:auto;left:50%;top:auto;bottom:-14%;height:76%}
+  .line.five{grid-template-columns:minmax(0,1fr)}
+  .deck{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;padding:24px 18px}.deck li{border-width:3px;border-radius:14px;box-shadow:0 0 0 4px #fff,0 8px 16px #0b0d2e66}
 }
