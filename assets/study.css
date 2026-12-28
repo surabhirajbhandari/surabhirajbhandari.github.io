@@ -163,3 +163,14 @@ h2+p,h2+.text{margin-top:24px}section>p+p{margin-top:16px}
   .line.five{grid-template-columns:minmax(0,1fr)}
   .deck{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;padding:24px 18px}.deck li{border-width:3px;border-radius:14px;box-shadow:0 0 0 4px #fff,0 8px 16px #0b0d2e66}
 }
+
+/* additions for Ballot Ready WA: three-phone cover, the page-to-ballot picture */
+.sage{background:linear-gradient(115deg,#dcebd2,#c3dcc4)}.gold{background:#fbe7b8}
+.cover.sage .phone{right:auto;left:50%;top:9%;height:84%;transform:translateX(-50%);z-index:2}
+.cover.sage .phone.l{left:22%;top:20%;height:72%;z-index:1}.cover.sage .phone.r{left:78%;top:20%;height:72%;z-index:1}
+.cut{display:grid;grid-template-columns:minmax(0,1.7fr) 40px minmax(0,1fr);gap:28px;align-items:center;margin-top:22px}.cut svg{display:block;width:100%;height:auto}.cut p{margin-top:14px;font-size:15px;color:var(--ink)}
+.cut .arrow{width:40px}
+@media(max-width:700px){
+  .cover.sage .phone{left:50%;top:9%;height:82%}.cover.sage .phone.l{left:4%}.cover.sage .phone.r{left:96%}
+  .cut{grid-template-columns:minmax(0,1fr);gap:18px}.cut .arrow{transform:rotate(90deg);margin-inline:auto}
+}
