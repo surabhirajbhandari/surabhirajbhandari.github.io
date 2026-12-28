@@ -2,11 +2,8 @@
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .hint{font:400 21px/1.2 "Jersey 10","Schibsted Grotesk",sans-serif;letter-spacing:.02em}
 
-/* washi tape */
-.tape::before,.entry::before,.right blockquote::before{content:"";position:absolute;z-index:2;left:50%;top:-15px;width:108px;height:29px;translate:-50% 0;rotate:-2deg;background:url(tape-rose.svg) 0 0/100% 100%}
-.tape.sage::before,.entry:nth-child(2)::before{background-image:url(tape-sage.svg)}
-.tape.blue::before,.entry:nth-child(3)::before{background-image:url(tape-blue.svg);rotate:1.4deg}
-.tape.bloom::before,.entry:nth-child(4)::before{background-image:url(tape-bloom.svg)}
+/* washi tape over the quote in the notebook. None on the project cards */
+.right blockquote::before{content:"";position:absolute;z-index:2;left:50%;top:-15px;width:108px;height:29px;translate:-50% 0;rotate:-2deg;background:url(tape-rose.svg) 0 0/100% 100%}
 
 /* paper */
 .sheet-p{position:relative;background:#fffcf4;border-radius:3px;box-shadow:0 1px 1px #3a14201f,0 1px 0 #fff inset,0 22px 26px -18px #2a331a8c,0 8px 18px #2a331a24}

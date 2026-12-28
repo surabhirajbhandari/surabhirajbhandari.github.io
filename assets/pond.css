@@ -17,13 +17,13 @@ html{scroll-padding-bottom:128px;}
 .seat{display:block;width:clamp(150px,min(62vw,62svh - 262px),370px);aspect-ratio:1.36;margin:0 auto clamp(16px,3.2svh,32px)}
 .hello-in h1{font:400 clamp(22px,min(14.5px + 1.9vw,4.2svh),37px)/1.28 var(--title);text-wrap:balance;text-shadow:0 2px 18px #1b270e99}
 .hello-in .hi{display:block;margin-bottom:.2em;padding:.08em .1em 0;font:400 clamp(44px,min(14.2vw,42px + 5.4vw,10.2svh),100px)/1 "Fleur De Leah",cursive;letter-spacing:0;color:#ffd3ec}
-.hello-in p{margin:clamp(10px,1.7svh,16px) auto 0;max-width:46em;font:400 clamp(16px,min(15.4px + .22vw,2.2svh),18.5px)/1.45 var(--plain);color:#fffdf4;text-wrap:balance;text-shadow:0 1px 10px #1b270e99}.hello-in .seeks{margin-top:clamp(8px,1.4svh,13px)}.seeks b{color:#ffd3ec;font-weight:600}
+.hello-in p{margin:clamp(10px,1.7svh,16px) auto 0;max-width:40em;font:400 clamp(18px,min(15.6px + .56vw,2.75svh),25px)/1.4 var(--title);color:#fffdf4;text-wrap:balance;text-shadow:0 1px 10px #1b270e99}.hello-in .seeks{margin-top:clamp(8px,1.4svh,13px)}.seeks b{color:#ffd3ec;font-weight:500}
 @media(min-width:760px){.hello-in p span{display:block}.hello-in .hi{letter-spacing:.05em}}
 .home .hush{right:auto;left:16px}.home .dock a,.home .hush,.home .tidy{font-family:var(--plain);font-weight:500}
 /* “Explore my work” jumps to the projects: the oval of “Read more” on the board, wider, with its lotus and leaves filled so they show on the water */
-.more-me{position:relative;display:inline-grid;place-items:center;width:10.9em;height:4.2em;margin-top:clamp(4px,2.4svh - 8px,18px);font:500 clamp(20px,min(2.7svh,5.6vw),25px)/1 var(--plain);text-decoration:none;text-shadow:0 1px 3px #1c2f16,0 0 8px #1c2f1699;transition:scale .3s cubic-bezier(.3,1.7,.5,1)}
+.more-me{position:relative;display:inline-grid;place-items:center;width:10.9em;height:4.2em;margin-top:clamp(4px,2.4svh - 8px,18px);font:500 clamp(20px,min(2.7svh,5.6vw),25px)/1 var(--title);text-decoration:none;text-shadow:0 1px 3px #1c2f16,0 0 8px #1c2f1699;transition:scale .3s cubic-bezier(.3,1.7,.5,1)}
 /* a plain lily pad, drawn in lotus.js. No lotus on it */
-.hero .more-me canvas{z-index:0;position:absolute;left:-1.364em;top:-1.545em;width:13.636em;height:7.273em;pointer-events:none}.more-me span{position:relative;top:.22em;font-size:max(17px,.78em);white-space:nowrap}
+.hero .more-me canvas{z-index:0;position:absolute;left:-1.364em;top:-1.545em;width:13.636em;height:7.273em;pointer-events:none}.more-me span{position:relative;top:.22em;font-size:max(20px,1em);white-space:nowrap}
 .more-me,.more-me:is(:hover,:active,:focus,:visited){color:#fffdf0}.more-me{-webkit-tap-highlight-color:transparent}.more-me:hover{scale:1.04}.more-me:active{scale:.98}.hero .more-me:focus-visible{outline-offset:2px;border-radius:50%}
 .quiet .more-me,.quiet .more-me *{animation:none!important;transition:none}
 
