@@ -1,37 +1,37 @@
 /* Home intro, lotuses, bottom icon bar and the Beyond Class scrapbook. Flowers are drawn by lotus.js */
 /* one serif for every title and note, the plain sans for reading, and the pixel letters only where there is something to play with */
-.home{--serif:var(--curly)}
+.home{--serif:var(--title)}
 html{scroll-padding-bottom:128px;}
 .still,.live,.ripple,.pads{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 /* section titles */
-.home h2{font:400 clamp(40px,4.7vw,64px)/1.06 var(--serif);letter-spacing:.01em}
+.home h2{font:500 clamp(40px,4.7vw,64px)/1.06 var(--serif);letter-spacing:.01em}
 
 /* intro */
 .hero{position:relative;display:grid;min-height:max(560px,100vh);min-height:max(560px,100svh);padding:calc(var(--bar) + 16px) var(--gut) 132px;background:linear-gradient(#16383a,#2c6059 55%,#558676);color:#fff6e4;overflow:hidden;isolation:isolate}
 .hero canvas{z-index:-1}
 /* the water keeps fading behind the notebook until it is sage */
-.hero+.wrap{position:relative;display:flow-root}.hero+.wrap::before{content:"";position:absolute;z-index:-1;top:-2px;left:calc(50% - 50vw);width:100vw;height:clamp(460px,95vh,960px);background:linear-gradient(#558676,#6a957e 28%,#86a587 62%,var(--sage))}
+.hero+.wrap{position:relative;display:flow-root}.hero+.wrap::before{content:"";position:absolute;z-index:-1;top:-2px;left:calc(50% - 50vw);width:100vw;height:clamp(460px,95vh,960px);background:linear-gradient(#558676,#6b9786 5%,#8fb1a0 13%,#b7cebe 22%,#d6e3d7 32%,#e8efe4 43%,var(--sage) 56%)}
 .hero :focus-visible{outline-color:#ffd3df}
 /* the intro fills the first screen, its words and lotus centered between the top bar and the icon bar. The notebook starts below it */
 .hello-in{align-self:center;width:100%;max-width:1160px;margin:0 auto;text-align:center}
 .seat{display:block;width:clamp(150px,min(62vw,62svh - 262px),370px);aspect-ratio:1.36;margin:0 auto clamp(16px,3.2svh,32px)}
-.hello-in h1{font:400 clamp(24px,min(15px + 2.6vw,5svh),45px)/1.15 var(--curly);letter-spacing:.01em;text-wrap:balance;text-shadow:0 2px 18px #1b270e99}
-.hello-in .hi{display:block;margin-bottom:.2em;padding:.08em .1em 0;font:400 clamp(44px,min(14.2vw,42px + 5.4vw,13.3svh),120px)/1 "Fleur De Leah",cursive;letter-spacing:0;color:#ffd3ec}
-.hello-in p{margin:12px auto 0;max-width:32em;font:400 clamp(19px,min(15px + .8vw,3svh),26px)/1.35 var(--curly);text-wrap:balance;text-shadow:0 1px 10px #1b270e99}
-@media(min-width:760px){.hello-in p span{display:block}.hello-in h1,.hello-in .hi{letter-spacing:.05em}}
-.home .hush{right:auto;left:16px}.home .dock a,.home .hush{font-family:var(--curly);font-weight:400}
-/* “More about me” opens the notebook. Its border of curls is drawn for this site: one corner and one side in index.html, mirrored. Everything scales with the font size */
-.more-me{position:relative;display:inline-grid;place-items:center;width:10.9em;height:4.2em;margin-top:clamp(4px,2.4svh - 8px,18px);font:400 clamp(18.5px,min(3.1svh,5.6vw),28px)/1 var(--curly);color:#fffdf0;text-decoration:none;text-shadow:0 1px 3px #1c2f16,0 0 8px #1c2f1699;transition:scale .3s cubic-bezier(.3,1.7,.5,1)}
-/* a lily pad with a small lotus, drawn in lotus.js */
-.hero .more-me canvas{z-index:0;position:absolute;left:-1.364em;top:-1.545em;width:13.636em;height:7.273em;pointer-events:none}.more-me span{position:relative;top:.14em;left:-.7em;white-space:nowrap}
-.more-me:is(:hover,:active,:focus,:visited){color:#fffdf0}.more-me{-webkit-tap-highlight-color:transparent}.more-me:hover{scale:1.04}.more-me:active{scale:.98}.hero .more-me:focus-visible{outline-offset:2px;border-radius:50%}
+.hello-in h1{font:400 clamp(22px,min(14.5px + 1.9vw,4.2svh),37px)/1.28 var(--title);text-wrap:balance;text-shadow:0 2px 18px #1b270e99}
+.hello-in .hi{display:block;margin-bottom:.2em;padding:.08em .1em 0;font:400 clamp(44px,min(14.2vw,42px + 5.4vw,10.2svh),100px)/1 "Fleur De Leah",cursive;letter-spacing:0;color:#ffd3ec}
+.hello-in p{margin:clamp(10px,1.7svh,16px) auto 0;max-width:46em;font:400 clamp(16px,min(15.4px + .22vw,2.2svh),18.5px)/1.45 var(--plain);color:#fffdf4;text-wrap:balance;text-shadow:0 1px 10px #1b270e99}.hello-in .seeks{margin-top:clamp(8px,1.4svh,13px)}.seeks b{color:#ffd3ec;font-weight:600}
+@media(min-width:760px){.hello-in p span{display:block}.hello-in .hi{letter-spacing:.05em}}
+.home .hush{right:auto;left:16px}.home .dock a,.home .hush,.home .tidy{font-family:var(--plain);font-weight:500}
+/* “Explore my work” jumps to the projects: the oval of “Read more” on the board, wider, with its lotus and leaves filled so they show on the water */
+.more-me{position:relative;display:inline-grid;place-items:center;width:10.9em;height:4.2em;margin-top:clamp(4px,2.4svh - 8px,18px);font:500 clamp(20px,min(2.7svh,5.6vw),25px)/1 var(--plain);text-decoration:none;text-shadow:0 1px 3px #1c2f16,0 0 8px #1c2f1699;transition:scale .3s cubic-bezier(.3,1.7,.5,1)}
+/* a plain lily pad, drawn in lotus.js. No lotus on it */
+.hero .more-me canvas{z-index:0;position:absolute;left:-1.364em;top:-1.545em;width:13.636em;height:7.273em;pointer-events:none}.more-me span{position:relative;top:.22em;font-size:max(17px,.78em);white-space:nowrap}
+.more-me,.more-me:is(:hover,:active,:focus,:visited){color:#fffdf0}.more-me{-webkit-tap-highlight-color:transparent}.more-me:hover{scale:1.04}.more-me:active{scale:.98}.hero .more-me:focus-visible{outline-offset:2px;border-radius:50%}
 .quiet .more-me,.quiet .more-me *{animation:none!important;transition:none}
 
 /* the notebook lies shut in the intro, right under the words, and grows as it opens. --shut goes from 1 to 0 */
 .stage{--small:.42;margin-top:clamp(56px,6vw,84px);scroll-margin-top:0}
 .opening .stage{scale:calc(1 - var(--shut,1)*(1 - var(--small)));rotate:calc(var(--shut,1)*-3deg);transform-origin:50% 0;opacity:0;transition:opacity .7s,translate .35s cubic-bezier(.3,1.4,.5,1)}.opening .stage:has(.set){opacity:1}
 /* a paper tab that says what a click does */
-.unlatch span{position:absolute;left:calc(100% - 8px);top:13%;padding:.5em .8em .55em 1em;border-radius:0 .5em .5em 0;background:#fffaf0;color:var(--ink);font:400 calc(19px/var(--small))/1 var(--serif);white-space:nowrap;box-shadow:0 .2em .5em #1b270e59;transition:opacity .2s}.turning .unlatch span{opacity:0}
+.unlatch span{position:absolute;left:calc(100% - 8px);top:13%;padding:.5em .8em .55em 1em;border-radius:0 .5em .5em 0;background:#fffaf0;color:var(--ink);font:500 calc(17px/var(--small))/1 var(--plain);white-space:nowrap;box-shadow:0 .2em .5em #1b270e59;transition:opacity .2s}.turning .unlatch span{opacity:0}
 @media(hover:hover){.opening .stage:not(.turning):has(.unlatch:hover){translate:0 -8px}.unlatch:hover span{background:#f9d3de}}
 @media(max-width:1199px){.stage{--small:.4}}@media(max-width:599px){.stage{--small:.62}.unlatch span{left:auto;right:-30px;top:5%;border-radius:.5em;font-size:calc(17px/var(--small))}}
 .right h2{margin-bottom:2px;font-size:clamp(35px,3.2vw,45px);line-height:1.15;color:#a5173f}

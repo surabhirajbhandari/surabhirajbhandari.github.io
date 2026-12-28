@@ -1,98 +1,97 @@
-/* Beyond Class: a cork board. Papers are pinned to it, and the photos and little things can be moved. Lace along the top, a wooden rail along the bottom */
-.home .page{margin:clamp(128px,14vw,204px) calc(50% - 50vw) 0;padding:clamp(48px,5vw,76px) max(var(--gut),50vw - 556px) clamp(84px,9vw,132px);border-radius:0;background:linear-gradient(#5b3a1c40,transparent 90px) 0 0/100% 90px no-repeat,url(board/cork.jpg) 50% 0/440px,#dcbe95}
-.page::before{content:"";position:absolute;left:0;right:0;bottom:0;height:20px;background:linear-gradient(#fff5,transparent 3px),repeating-linear-gradient(91deg,#7a4c2424 0 2px,transparent 2px 23px,#fff1 23px 25px,transparent 25px 61px),linear-gradient(#c08c57,#9a673a);box-shadow:0 -5px 9px -3px #3a1f0a59}
-/* the title is on a lace card held by a gold clip. The picture is Subi's. Rows and columns follow the plain middle of the card */
-.plaque{position:relative;display:grid;grid-template:28.4fr 61.7fr 9.9fr/15fr 70.6fr 14.4fr;width:min(100%,620px,max(480px,(100svh - 240px)*1.25));aspect-ratio:1240/992;margin:-14px auto 0;background:url(board/lace-card.webp) 0 0/100% 100% no-repeat;filter:drop-shadow(0 1px 1px #3a1f0a73) drop-shadow(0 10px 10px #3a1f0a59);text-align:center}
-.plaque-in{grid-area:2/2;align-self:center;min-width:0;padding:0 10px}.page .plaque .lead{font-size:22px;text-wrap:balance}.plaque .move{flex-direction:column;gap:0;min-height:0;margin-top:14px;text-wrap:balance}
-.home .page h2{display:block;margin:0}
-.page .lead{margin:10px auto 0;font:400 23px/1.4 var(--serif);color:var(--ink);max-width:44ch}
+/* Beyond Class: a big sheet of light beige squared paper, edge to edge. Papers are pinned to it, and the photos and little things can be moved. Its little boxes are CSS lines, so they stay sharp, and they fade out at the top and the bottom */
+.home .page{margin:clamp(56px,6vw,88px) calc(50% - 50vw) 0;padding:clamp(32px,3.6vw,52px) max(var(--gut),50vw - 500px) clamp(56px,6vw,88px);border-radius:0;--box:#a8825a2b;background:linear-gradient(#f1e7d6,#f1e7d600) 0 0/100% 200px no-repeat,linear-gradient(#f7f0e200,#f7f0e2) 0 100%/100% 200px no-repeat,linear-gradient(var(--box) 1px,transparent 1px) 50% 0/28px 28px,linear-gradient(90deg,var(--box) 1px,transparent 1px) 50% 0/28px 28px,#f7f0e2}
+/* the title looks like the other section titles (.picked) */
+.home .page h2{margin:0;font-size:clamp(40px,4.5vw,64px)}
+.home .page .lead{margin:clamp(8px,1vw,14px) auto 0;text-align:center;text-wrap:balance;font:400 18px/1.45 var(--plain);color:var(--ink);max-width:44ch}
 .page .move{display:none;align-items:center;justify-content:center;gap:4px 12px;max-width:none;min-height:44px;margin-top:16px;color:#8c3a52;text-align:center}
 .tidy{min-height:44px;padding:0 8px;border:0;background:none;color:var(--wine);font:inherit;text-decoration:underline;text-underline-offset:4px;cursor:pointer}.tidy[hidden]{display:none}
 @media(hover:hover) and (pointer:fine){.page .move:has(.tidy:not([hidden])){display:flex}}
-.album{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(64px,7vw,96px) clamp(34px,5vw,72px);align-items:center;--m:clamp(44px,5vw,72px);margin-top:var(--m);color:var(--ink);isolation:isolate}
-/* rows: hackathon and events, study abroad on its own, Style Bhatti and @subisfilm, then the sticker pack */
-.abroad,.toys{grid-column:1/-1}.abroad{width:min(100%,760px);margin-inline:auto}
-/* pins: one or two on every paper */
-.pin,.pinned::after,.postcard::after,.torn::after,.vlog .cap::after{content:"";position:absolute;z-index:4;width:34px;height:37px;background:url(board/pin-rose.svg) 0 0/100% 100%;pointer-events:none}
-.pinned{padding:clamp(20px,2.2vw,30px);background:#fffaf0;box-shadow:0 1px 2px #3a1f0a59,0 14px 22px -10px #3a1f0a80;rotate:var(--t,0deg)}.pinned::after{left:50%;top:-14px;margin-left:-15px}
-.hack{--t:-.8deg;--g:#7f9bb82e;background:linear-gradient(var(--g) 1px,transparent 1px) 0 0/22px 22px,linear-gradient(90deg,var(--g) 1px,transparent 1px) 0 0/22px 22px,#fffdf6}
-.nsa{--t:.9deg;background:#f3e6d0}.pinned.nsa::after{left:14px;top:8px;margin:0;background-image:url(board/pin-sage.svg)}
-.postcard::after{left:auto;right:10px;bottom:12px;background-image:url(board/pin-sage.svg)}.torn::after{right:22px;top:-12px;background-image:url(board/pin-gold.svg)}.vlog .cap::after{right:12px;top:-14px}
-.clipped::before{content:"";position:absolute;z-index:3;left:50%;top:-42px;translate:-50% 0;width:78px;height:61px;background:url(bits/clip-gold.webp) 0 0/100% 100%;filter:drop-shadow(0 2px 2px #3a142059);pointer-events:none}
+.album{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(48px,4.4vw,60px) clamp(28px,4vw,56px);align-items:center;--m:clamp(38px,4vw,52px);margin-top:var(--m);color:var(--ink);isolation:isolate}
+/* rows: hackathon and events as a pair, study abroad on its own, then Style Bhatti on the left with @subisfilm and Substack above each other on the right */
+.abroad{grid-column:1/-1}
+/* pins: a different one on every paper, cut out of pictures Subi sent. The pearl pin and the safety pin have a gap in the middle: that part runs behind the paper */
+.pinned::after,.amb::after,.side .cap::after{content:"";position:absolute;z-index:4;width:44px;height:54px;background:url(board/pin-glass.webp) 0 0/100% 100%;filter:drop-shadow(1px 2px 1.5px #3a1f0a80);pointer-events:none}
+.pinned{padding:clamp(14px,1.6vw,22px);background:#fffaf0;box-shadow:0 1px 2px #3a1f0a59,0 14px 22px -10px #3a1f0a80;rotate:var(--t,0deg)}.pinned::after{left:50%;top:-26px;margin-left:-22px}
+/* the pair: same paper, same size, tilted towards each other, buttons on one line */
+.pinned{align-self:stretch;display:flex;flex-direction:column;background:#fffdf6}.hack{--t:-.8deg}.nsa{--t:.8deg}.pinned.nsa::after{content:none}
+.pinned .cap,.side .cap{flex:1;display:flex;flex-direction:column}.memo .cap .when+p{margin-block:auto}.pinned .cap .when,.side .cap .when{margin-bottom:8px}
+.clipped::before{content:"";position:absolute;z-index:3;left:50%;top:-50px;translate:-50% 0;width:92px;height:77px;background:url(board/pin-clip.webp) 0 0/100% 100%;filter:drop-shadow(0 2px 2px #3a142059);pointer-events:none}
 .memo{position:relative}
 .memo .scrap{position:relative;width:100%;padding:9px;box-shadow:0 1px 2px #3a142040,0 10px 18px -6px #3a142059}.memo .scrap img{height:auto}
-.cap{margin-top:18px}.cap h3,.lines h3{font:400 25px/1.2 var(--serif);letter-spacing:0;color:var(--ink)}.memo h3 a{text-decoration-color:#c98a99;text-decoration-thickness:1.5px;text-underline-offset:5px}
-.cap p{margin-top:8px;line-height:1.55}.cap .when{margin-top:4px;font-size:16px;color:var(--soft)}
-.hack .scrap{--a:1.9}.nsa .scrap{--a:1.62}
-.vlog{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(18px,2.2vw,30px);align-items:center}.vlog .cap{margin-top:0}
-/* a postcard: the message on the left, the role where the address goes */
-.stamps{position:relative;z-index:5;display:flex;justify-content:center;gap:clamp(4px,.8vw,12px);width:92%;margin:0 auto -34px}
-.memo .stamp{--p:9px;flex:1 1 0;padding:11px 11px 9px;background:#f6ecdc;box-shadow:none;-webkit-mask:radial-gradient(circle,transparent 3px,#000 3.4px) calc(var(--p)/-2) calc(var(--p)/-2)/var(--p) var(--p) round,linear-gradient(#000 0 0) 50%/calc(100% - 2*var(--p)) calc(100% - 2*var(--p)) no-repeat;mask:radial-gradient(circle,transparent 3px,#000 3.4px) calc(var(--p)/-2) calc(var(--p)/-2)/var(--p) var(--p) round,linear-gradient(#000 0 0) 50%/calc(100% - 2*var(--p)) calc(100% - 2*var(--p)) no-repeat}
-.stamps .wide{flex-grow:1.36;--a:1.45}.stamps figcaption{margin-inline:-4px}
-/* a moved stamp stays on top of the cards after it, and the postcard stays under its stamps */
-.postcard:has([style*="z-index"]){z-index:4}
-.stamps{filter:drop-shadow(0 2px 2px #3a14204d)}.stamp figcaption{font:400 19px/1.15 var(--serif);color:var(--ink)}
-.postcard{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);padding:56px 20px 24px;border-radius:3px;background:#fffaee;box-shadow:0 1px 2px #3a142040,0 12px 20px -8px #3a142066;rotate:.7deg}
-.postcard .msg{padding-right:18px;font-size:16.5px;line-height:1.55}.to{padding-left:18px;border-left:1.5px solid #cdb8a4}
-.to .stamp{width:136px;margin:0 0 0 auto;background:#eedfc8}.to .stamp figcaption{font-size:19px}
-.postmark text{fill:currentColor;font:600 15px "Schibsted Grotesk",sans-serif}
-/* ruled like an address */
-.lines{margin-top:12px;--l:31px;background:linear-gradient(transparent calc(var(--l) - 1.5px),#cdb8a4 0) 0 0/100% var(--l)}.lines h3{line-height:var(--l);font-size:23px}.lines h3 a{text-decoration-color:transparent}.lines h3 a:hover{text-decoration-color:currentColor}.lines .when{margin:0;font-size:16px;line-height:var(--l);color:var(--soft)}
-/* a pile of photos beside a torn note, on a scrap of gingham */
-.bhatti-m::before{content:"";position:absolute;z-index:-1;inset:-20px 30% 26px -16px;--c:#d9839638;background:linear-gradient(90deg,var(--c) 50%,transparent 50%) 0 0/26px 26px,linear-gradient(var(--c) 50%,transparent 50%) 0 0/26px 26px,#fbf1ee;box-shadow:0 1px 2px #3a1f0a59,0 10px 16px -8px #3a1f0a73;rotate:-2.4deg}
-.bhatti-m{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);align-items:center}
-.pile{position:relative;padding-bottom:64px}.pile .scrap{--a:.86}.memo .pile .under{position:absolute;right:-16px;bottom:-14px;z-index:1;width:56%;--a:1.06;padding:7px}
+.cap{margin-top:14px}.cap h3{font:500 22px/1.2 var(--serif);letter-spacing:0;color:var(--ink)}.memo h3 a{text-decoration-color:#c98a99;text-decoration-thickness:1.5px;text-underline-offset:5px}
+.cap p{margin-top:8px;font-size:16px;line-height:1.48}.cap .when{margin-top:3px;font-size:15px;color:var(--soft)}
+.pinned .scrap{--a:1.8}
+/* a picture and the same paper for each. Style Bhatti is as tall as the other two together, and those two are the same size */
+.trio{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.42fr);grid-auto-rows:minmax(220px,1fr);gap:36px clamp(24px,3vw,40px)}
+.side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2vw,26px)}.bhatti-m{grid-row:span 2;display:flex;flex-direction:column;gap:22px}.bhatti-m .shot{flex:1 0 auto}.shot{position:relative;container-type:size;aspect-ratio:340/250;display:grid;place-items:center}
+.side .cap{position:relative;margin:0;padding:24px 20px 14px;background:#fffdf6;box-shadow:0 1px 2px #3a1f0a59,0 14px 22px -10px #3a1f0a80}
+.side .cap::after{right:-12px;top:-22px;width:48px;height:46px}.vlog .cap::after{background-image:url(board/pin-star.webp)}.sub .cap::after{background-image:url(bits/flower.webp)}.bhatti-m .cap::after{right:-16px;top:-30px;width:80px;height:72px;background-image:url(board/pin-heart.webp)}
+@media(min-width:900px){.vlog .shot,.sub .shot{aspect-ratio:auto}.trio .vlog,.trio .sub{grid-template-columns:minmax(0,.86fr) minmax(0,1fr)}.trio .cam{width:100%}}
 /* the jacket hangs in a carved frame, the close-up on a paper clip */
-.memo .framed{padding:0;background:none;box-shadow:none;aspect-ratio:397/418;filter:drop-shadow(0 8px 8px #3a14204d)}.memo .framed img{position:absolute;left:20%;top:19.7%;width:61%;height:64%;object-position:50% 40%}.memo .framed .carved{left:0;top:0;width:100%;height:100%}
-.pile .under::before{content:"";position:absolute;z-index:2;left:14%;top:-26px;width:26px;height:58px;background:url(bits/paperclip.webp) 0 0/100% 100%;rotate:-8deg;filter:drop-shadow(0 1px 1px #3a142059)}
-.torn{position:relative;z-index:0;margin-left:-6px;filter:drop-shadow(0 2px 3px #3a142040)}.torn .cap{margin:0;padding:24px 18px 28px 32px;background:#fffdf7;clip-path:polygon(0 2%,6% 0,17% 1.6%,29% .2%,41% 1.8%,55% .4%,68% 1.9%,82% .3%,93% 1.6%,100% .5%,99% 14%,100% 29%,98.6% 45%,100% 61%,98.8% 78%,100% 97%,91% 98.4%,80% 97.2%,69% 99.4%,57% 97.6%,44% 99.8%,31% 98%,19% 100%,8% 98.2%,0 99.6%,1.2% 82%,0 66%,1.4% 49%,0 33%,1.2% 17%)}
-.torn .cap p:last-child{font-size:16.5px}
-/* the camera behind @subisfilm */
-.album .cam{position:relative;width:100%;aspect-ratio:381/243;rotate:-4deg;filter:drop-shadow(0 8px 9px #3a142059)}.cam img{position:absolute;left:11.2%;top:33%;width:46.6%;height:55.5%;object-fit:cover;pointer-events:none}.cam .body{left:0;top:0;width:100%;height:100%}
-.vlog .cap{position:relative;padding:20px 16px 22px 20px;background:#fffdf7;border-radius:3px;box-shadow:0 1px 2px #3a142040,0 8px 14px -8px #3a142059;rotate:1deg}
+.bhatti-m .shot>*{--f:min(100cqh,78cqw)}.memo .framed{position:absolute;left:calc(50% - var(--f)*.6);top:calc(50% - var(--f)/2);width:auto;height:var(--f);padding:0;background:none;box-shadow:none;aspect-ratio:397/418;filter:drop-shadow(0 8px 8px #3a14204d)}.memo .framed img{position:absolute;left:20%;top:19.7%;width:61%;height:64%;object-position:50% 40%}.memo .framed .carved{left:0;top:0;width:100%;height:100%}
+.memo .under{position:absolute;left:calc(50% + var(--f)*.1);bottom:calc(50% - var(--f)*.53);z-index:1;width:calc(var(--f)*.52);--a:1.06;padding:6px}.under::before{content:"";position:absolute;z-index:2;left:14%;top:-26px;width:26px;height:58px;background:url(bits/paperclip.webp) 0 0/100% 100%;rotate:-8deg;filter:drop-shadow(0 1px 1px #3a142059)}
+/* the camera of @subisfilm */
+.album .cam{position:relative;width:96%;aspect-ratio:381/243;rotate:-4deg;filter:drop-shadow(0 8px 9px #3a142059)}.cam img{position:absolute;left:11.2%;top:33%;width:46.6%;height:55.5%;object-fit:cover;pointer-events:none}.cam .body{left:0;top:0;width:100%;height:100%}
+/* a small copy of the typewriter in letter.css, with the logo of her Substack on its paper */
+.sub .tw{--w:min(90cqw,86cqh);filter:drop-shadow(0 8px 8px #3a14204d)}.sub .tw-paper{display:grid;justify-items:center;align-content:start;height:calc(var(--w)*.635);padding-top:calc(var(--w)*.045)}.sub .tw-paper img{width:91%;height:auto}
+
 /* little things to push around */
 .loose{position:absolute;z-index:3;width:var(--w,70px);aspect-ratio:var(--k,1);rotate:var(--t,0deg)}.loose>img:only-child{display:block;width:100%;height:100%;object-fit:contain;overflow:visible;pointer-events:none;filter:drop-shadow(0 2px 2px #3a1f0a73)}
 
-/* the sticker pack: a glossy white sheet */
-.pack{position:relative;width:min(100%,410px);margin-inline:auto;padding:24px 22px 14px;border-radius:5px;background:linear-gradient(118deg,transparent 30%,#fff 44%,transparent 58%),#f9f7f1;box-shadow:0 1px 2px #3a1f0a59,0 14px 22px -10px #3a1f0a80;rotate:1.2deg}.pack[hidden]{display:none}
-.pack::before{content:"";position:absolute;z-index:1;left:50%;top:-14px;margin-left:-15px;width:34px;height:37px;background:url(board/pin-rose.svg) 0 0/100% 100%;pointer-events:none}
-.pack-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 24px}
-.pack-name{position:relative;display:grid;place-items:center;aspect-ratio:1;margin:0;rotate:-6deg}.pack-name svg{position:absolute;inset:0;fill:#f8d3dc;stroke:#dd93a9;stroke-width:2.4}.pack-name span{position:relative;width:min-content;font:400 21px/.95 "Jersey 10","Schibsted Grotesk",sans-serif;color:#7a2440;text-align:center}
-.pack-one{aspect-ratio:1}.pack-one,.stuck{padding:0;border:0;background:none;cursor:grab;touch-action:pan-y;border-radius:12px}.pack-one:active{cursor:grabbing}
-.pack-last{display:grid;place-items:center;aspect-ratio:1}.pack-clear{min-height:44px;padding:0 4px;border:0;background:none;color:var(--wine);font:400 19px/1 "Jersey 10","Schibsted Grotesk",sans-serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer}.pack-clear[hidden]{display:none}
-.pack-tip{margin:12px 0 0;text-align:center;font-size:16px;color:var(--soft)}
-.stuck{position:absolute;touch-action:none}.stuck.held{cursor:grabbing}
 
 @media(hover:hover) and (pointer:fine){.loose{cursor:grab;touch-action:none}.loose.held{cursor:grabbing}}
 .back.scrap,.back.loose{transition:translate .5s cubic-bezier(.3,1.2,.5,1)}
 .anim .memo.see.in .scrap{animation:drop .75s cubic-bezier(.2,1.5,.4,1) backwards}
-@media(min-width:1200px){.postcard .msg{font-size:18px}}
-/* one column on tablets and phones, with fewer little things */
-@media(max-width:899px){.album{grid-template-columns:minmax(0,1fr);max-width:600px;margin-inline:auto;row-gap:64px}.wide-only{display:none}}
-@media(max-width:480px){.plaque{width:calc(100% + 24px);margin-inline:-12px}.home .page .plaque h2{font-size:33px}.plaque-in{padding:0 4px}.page .plaque .lead{margin-top:4px;font-size:19px;line-height:1.25}.plaque .move{margin-top:5px;font-size:18px;line-height:1.1}.plaque .tidy{margin-block:-6px -12px}.bhatti-m,.vlog{grid-template-columns:minmax(0,1fr)}.stamps{width:100%;margin-bottom:-26px}.memo .stamp{padding:9px 8px 7px}.stamps figcaption{font-size:16px}.pile{width:84%}.torn{margin:-8px 0 0}.postcard{grid-template-columns:minmax(0,1fr);padding:44px 20px 24px}.postcard .msg{padding:0 0 16px}.to{min-height:0;padding:16px 0 0;border-left:0;border-top:1.5px solid #cdb8a4}}
+/* tablets and phones: Style Bhatti first, then @subisfilm and Substack side by side as a pair. The papers become one column on phones */
+@media(max-width:899px){.album{max-width:720px;margin-inline:auto}.wide-only{display:none}.trio{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:auto;gap:34px 22px}.side{display:flex;flex-direction:column;gap:12px}.side .shot{flex:none;width:100%}.bhatti-m{grid-column:1/-1;grid-row:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}.bhatti-m .shot{align-self:center}}
+@media(max-width:699px){.album{grid-template-columns:minmax(0,1fr);max-width:460px;row-gap:46px}}
+@media(max-width:599px){.home .page .lead{font-size:17px}.bhatti-m{display:flex;gap:18px}.bhatti-m .shot{width:min(66%,240px);margin-inline:auto}.trio{gap:32px 14px}.trio>:not(.bhatti-m) .cap{padding:22px 10px 8px}.trio>:not(.bhatti-m) :is(.cap p,.more-tag){font-size:15px}.trio .more-tag{max-width:100%}.vlog .cap::after,.sub .cap::after{right:-6px;top:-20px;width:38px;height:36px}}
+@media(max-width:480px){.home .page h2{font-size:clamp(33px,9.6vw,40px);white-space:nowrap}}
+@media(max-width:339px){.trio{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.back.scrap,.back.loose{transition:none}}
-.b1{right:-20px;bottom:-22px;--w:60px;--t:10deg}.b3{right:-22px;top:-34px;z-index:6;--t:8deg}.b4{right:-20px;bottom:-14px;--w:62px;--t:9deg}
-/* a few more in the margins, where there is room */
-.l1{left:-112px;top:16%;--w:66px;--t:-12deg}.l2{right:-138px;top:30%;--w:96px;--k:141/95;--t:6deg}.l3{left:-128px;top:58%;--w:60px;--t:9deg}.l4{right:-118px;top:78%;--w:62px;--t:14deg}
+.b1,.b2{bottom:-16px;--w:46px}.b1{left:-16px;--t:-10deg}.b2{right:-16px;--t:10deg}
+/* one more in each margin, where there is room */
+.l1,.l2{top:24%;--w:56px}.l1{left:-100px;--t:-12deg}.l2{right:-100px;--t:12deg}
 @media(max-width:1439px){.album>.loose{display:none}}
-@media(max-width:899px){.b1,.b4{right:-6px}.b3{right:-8px}}
+@media(max-width:899px){.b1{left:-8px}.b2{right:-8px}}
 
 /* “Read more”: an oval button with a small lotus in its lower edge. It opens the Canva page of that story. It sits in the middle of every paper, and so do the words above it */
-.more-tag{position:relative;z-index:0;display:flex;align-items:center;justify-content:center;width:152px;height:56px;margin:16px auto 0;padding-bottom:10px;font:400 20px/1 var(--serif);color:var(--wine);text-decoration:none;white-space:nowrap}
-.more-tag::before{content:"";position:absolute;inset:0;background:currentColor;-webkit-mask:url(board/oval.svg) 50%/100% 100% no-repeat;mask:url(board/oval.svg) 50%/100% 100% no-repeat;pointer-events:none}
+.more-tag{position:relative;z-index:0;display:flex;align-items:center;justify-content:center;gap:5px;width:164px;height:53px;margin:12px auto 0;padding-bottom:10px;font:500 16px/1 var(--plain);color:var(--wine);text-decoration:none;white-space:nowrap}
+.more-tag .out{font-size:.92em}
+.more-tag::before{content:"";position:absolute;inset:0;background:currentColor;-webkit-mask:url(board/oval.svg?v=2) 50%/100% 100% no-repeat;mask:url(board/oval.svg?v=2) 50%/100% 100% no-repeat;pointer-events:none}
 .more-tag::after{content:"";position:absolute;z-index:-1;inset:1px 1px 11px;border-radius:99px;background:#fbe9ea;transition:background .25s;pointer-events:none}
 .more-tag:hover::after,.more-tag:focus-visible::after{background:#f3cdd5}.more-tag:focus-visible{outline-offset:4px}.quiet .more-tag::after{transition:none}
 .memo .cap{text-align:center;text-wrap:balance}
-@media(min-width:900px) and (max-width:1199px){.album .vlog .cap{padding-inline:8px}.vlog .more-tag,.torn .more-tag{width:130px;height:48px;padding-bottom:9px;font-size:19px}.vlog .more-tag::after,.torn .more-tag::after{bottom:10px}}
+@media(min-width:900px) and (max-width:1199px){.side .cap{padding-inline:16px}}
 @media(prefers-reduced-motion:reduce){.more-tag::after{transition:none}}
-/* the sticker pack is alone in the last row: two rows of four, and “Put them back” under them */
-@media(min-width:600px){.pack{width:min(100%,560px);padding:28px 30px 16px}.pack-list{grid-template-columns:repeat(4,minmax(0,1fr))}.pack-last{grid-column:1/-1;aspect-ratio:auto}.pack-last:has(.pack-clear[hidden]){display:none}}
-.msg p{font:inherit}
-/* study abroad: the three heart photos on top of a pale yellow postcard. The stitched swirls and the stitched lotus are drawn for this site */
-.album .postcard{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);padding:58px 26px 26px;background:url(board/swirl.webp) 10px 40px/128px auto no-repeat,radial-gradient(120% 90% at 20% 0,#fffbe388,transparent 60%),linear-gradient(103deg,transparent 47.6%,#fff5 48%,#8c874018 48.5%,transparent 53%),#efe8bf;color:#33331b}
-.postcard::before{content:"";position:absolute;right:8px;bottom:8px;width:112px;aspect-ratio:240/320;background:url(board/swirl.webp) 0 0/100% 100% no-repeat;rotate:180deg;pointer-events:none}
-.album .postcard .msg{position:relative;display:flex;flex-direction:column;justify-content:center;padding:30px 22px 0 40px}
-.album .postcard .to{position:relative;border-left-color:#8b8a52}.to .stamp{background:#fbf6e0}.album .to .lines{margin-right:22px}
-.to .pc-note{display:flex;align-items:center;gap:10px;max-width:215px;margin:22px 0 0;font:400 19px/1.25 var(--serif);color:#55552a}.pc-note img{flex:none;width:62px;height:auto}
-.album .postcard::after{right:auto;left:14px;bottom:12px;top:auto}
-@media(max-width:480px){.album .postcard{grid-template-columns:minmax(0,1fr);padding:50px 20px 24px}.album .album .postcard .to{padding-top:20px;border-top-color:#8b8a52}.album .postcard .msg{padding:34px 0 18px 26px}.album .postcard .more-tag{translate:-13px 0}.album .postcard::after{left:auto;right:12px;top:-14px;bottom:auto}}
+/* study abroad: a paper with the role, like the two above it, and Subi’s notebook beside it, or under it on phones. The notebook is her own collage, cut into its pieces. From 1100px up it lies open, below that it is one small upright page with fewer pieces */
+.abroad{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:clamp(56px,6.4vw,78px);align-items:center}
+.sa{margin:0}.sa img{display:block;width:100%;height:auto;pointer-events:none;user-select:none}.loose.sa{aspect-ratio:auto}.loose.sa>img:only-child,.sa>img,.sa-map img{height:auto;filter:drop-shadow(0 1px 1px #3a1f0a59) drop-shadow(0 3px 4px #3a1f0a40)}
+.amb{position:relative;align-self:stretch;display:grid;grid-template:auto 1fr/1fr auto auto 1fr;gap:0 18px;padding:26px 20px 14px;background:#fffdf6;box-shadow:0 1px 2px #3a1f0a59,0 14px 22px -10px #3a1f0a80;rotate:-.8deg}
+.amb::after{left:50%;top:-40px;width:48px;height:70px;margin-left:-24px;background-image:url(board/pin-pearl.webp)}
+.amb .loose{position:relative}.amb .sa-lookout{grid-area:1/2;width:122px;rotate:-2deg}.amb .sa-mini{grid-area:1/3;align-self:center;width:94px;rotate:5deg}
+.amb .cap{grid-area:2/1/3/-1;display:flex;flex-direction:column}.amb .cap .when{margin-bottom:8px}
+.nb{position:relative;color:#000}
+.nb-clip{position:absolute;z-index:1;aspect-ratio:300/209;background:url(board/abroad/clip.webp) 0 0/100% 100%;filter:drop-shadow(0 2px 2px #3a1f0a66)}
+@media(min-width:1100px){
+.nb{container-type:inline-size;aspect-ratio:1406/1000}
+.nb::before{content:"";position:absolute;z-index:-1;inset:0;background:url(board/abroad/book.webp) 0 0/100% 100% no-repeat;filter:drop-shadow(0 2px 2px #3a1f0a59) drop-shadow(0 14px 14px #3a1f0a73)}
+.nb-clip{left:-7%;top:43%;width:12.6%}.nb-clip.far{left:auto;right:-7%;scale:-1 1}
+.nb>.sa,.nb-t{position:absolute}.nb>.sa{z-index:3}.nb>.sa-locket{pointer-events:none}
+/* places from page 2 of her Canva design “Study Abroad copes”: x and y minus the corner of the book, in parts of the book */
+.nb .sa-cinque{left:6.61%;top:10.19%;width:15.75%}.nb .sa-paris{left:6.95%;top:40.27%;width:15.75%}.nb .sa-florence{left:7.04%;top:68.87%;width:15.58%}.nb .sa-camera{left:42.7%;top:6.44%;width:29.73%}.nb .sa-prague{left:32.38%;top:42.01%;width:16.08%}.nb .sa-note{left:46.55%;top:33.27%;width:20.68%}.nb .sa-digicam{left:52.47%;top:54.68%;width:24.29%}.nb .sa-museum{left:70.5%;top:33.41%;width:10.32%}.nb .sa-street{left:87.3%;top:4.93%;width:8.29%}.nb .sa-map{left:67.41%;top:2.55%;width:29.8%}.nb .sa-duo{left:81.49%;top:42.04%;width:15.72%}.nb .sa-strip{left:42.1%;top:71.69%;width:8.88%}.nb .sa-film{left:51.7%;top:77.83%;width:44.17%}.nb .sa-locket{left:14.84%;top:54.08%;width:30.73%}
+.nb p.nb-c{left:23.2%;top:18%;width:18.6%;margin:0;font:500 2.75cqw/1.34 var(--serif);text-align:center;white-space:nowrap}}
+@media(max-width:1099px){
+.abroad{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;width:min(100%,780px);justify-self:center;align-items:stretch}
+.amb{grid-template-columns:1fr auto 1fr}.amb .sa-mini{display:none}
+.nb{--c:100%;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px 8px;align-items:center;align-content:space-evenly;padding:40px 14px 14px;border:solid #6b5e2c;border-width:1px 5px 3px 1px;border-radius:14px 18px 18px 14px;background:linear-gradient(90deg,#c9b98a,#ede0c0 5%,#f3e7cf 40%,#e6d7b2);box-shadow:0 1px 2px #3a1f0a59,0 14px 20px -6px #3a1f0a8c}
+.nb .loose{position:relative;width:auto}
+.nb-clip{left:50%;top:-34px;width:86px;margin-left:-43px;rotate:90deg}.nb-clip.far{display:none}
+.nb :is(.sa-note,.sa-prague,.sa-museum,.sa-street,.sa-strip,.sa-digicam,.sa-film){display:none}
+.nb .sa-cinque{grid-area:1/1/2/3}.nb .sa-paris{grid-area:1/3/2/5}.nb .sa-florence{grid-area:1/5/2/7}
+.nb .sa-locket{grid-area:2/1/3/3;justify-self:end;width:58px}.nb p.nb-c{grid-area:2/3/3/7;margin:0;font:500 22px/1.25 var(--serif)}
+/* map, camera and photo share one row, placed in parts of --c, the width of the page */
+.nb .sa-map,.nb .sa-duo,.nb .sa-camera{grid-area:3/1/4/-1;align-self:start;justify-self:start;width:calc(var(--c)*var(--s));margin:calc(var(--c)*var(--y)) 0 0 calc(var(--c)*var(--x))}
+.nb .sa-map{--s:.52;--x:.2;--y:0;rotate:-3deg}.nb .sa-duo{--s:.33;--x:.66;--y:.06;rotate:2deg}.nb .sa-camera{--s:.47;--x:0;--y:.27;rotate:-3deg}}
+/* phones: the notebook under the paper */
+@media(max-width:699px){.abroad{grid-template-columns:minmax(0,1fr);gap:46px}.amb{padding:24px 20px 12px}.amb .sa-lookout{width:104px}.nb p.nb-c{font-size:clamp(19px,5.6vw,22px)}}

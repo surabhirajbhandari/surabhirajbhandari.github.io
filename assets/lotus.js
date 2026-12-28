@@ -1,5 +1,4 @@
-// The lotus in the intro. The little fairy (fairy.js) touches the closed bud, the bud opens, and she flies once around the flower
-// with a pinch of pixie dust, then down to her corner. When the lotus opens again later, she stays where she is.
+// The lotus in the intro: a closed bud that opens by itself, with a pinch of glitter.
 // Each petal is a small curved sheet in 3D, so the flower really opens instead of just growing.
 // Without motion (reduced motion or Pause) the flowers are simply drawn open.
 {
@@ -121,21 +120,12 @@
 
   /* ---------- glitter ---------- */
   const star = (g, x, y, r) => { g.beginPath(); for (let i = 0; i < 4; i++) { const a = i * TAU / 4; g[i ? 'lineTo' : 'moveTo'](x + Math.cos(a) * r, y + Math.sin(a) * r); g.lineTo(x + Math.cos(a + TAU / 8) * r * .16, y + Math.sin(a + TAU / 8) * r * .16); } g.closePath(); g.fill(); };
-  // A smooth line through the points, walked at an even speed.
-  const route = points => {
-    const line = [], at = i => points[Math.min(points.length - 1, Math.max(0, i))]; let total = 0;
-    for (let i = 0; i < points.length - 1; i++) for (let j = 0; j < 36; j++) {
-      const t = j / 36, [a, b, c, d] = [at(i - 1), at(i), at(i + 1), at(i + 2)], f = n => .5 * (2 * b[n] + (c[n] - a[n]) * t + (2 * a[n] - 5 * b[n] + 4 * c[n] - d[n]) * t * t + (3 * b[n] - a[n] - 3 * c[n] + d[n]) * t * t * t), x = f(0), y = f(1), last = line[line.length - 1];
-      if (last) total += Math.hypot(x - last.x, y - last.y); line.push({ x, y, total, behind: !!b[2] });
-    }
-    return p => { const want = clamp(p) * total; let lo = 0, hi = line.length - 1; while (lo < hi) { const m = lo + hi >> 1; line[m].total < want ? lo = m + 1 : hi = m; } return line[lo]; };
-  };
 
   /* ---------- one scene ---------- */
-  const BLOOM = 1.15, START = .4, TRIP = 3.1; // seconds: how long the bud takes to open, when she sets off, how long she flies
+  const BLOOM = 1.15, START = .6; // seconds: how long the bud takes to open, and when it starts
   const scene = (box, { layout, paint }) => {
     const back = box.querySelector('.still'), over = box.querySelector('.pads'), live = box.querySelector('.live'), g = live.getContext('2d');
-    let W = 0, H = 0, D = 1, plan = null, dust = [], frame = 0, start = 0, last = 0, seen = false, state = 'bud', spark = Infinity, path = null, cache = [];
+    let W = 0, H = 0, D = 1, plan = null, dust = [], frame = 0, start = 0, last = 0, seen = false, state = 'bud', cache = [];
     const fit = c => { c.width = W * D; c.height = H * D; const q = c.getContext('2d'); q.setTransform(D, 0, 0, D, 0, 0); return q; };
     const measure = () => {
       W = live.clientWidth; H = live.clientHeight; if (!W || !H) return false;
@@ -154,46 +144,31 @@
       const w = f.s * 3.4; g.drawImage(cache[i], f.x - w / 2, f.y - w / 2, w, w);
     };
     const still = open => { g.clearRect(0, 0, W, H); plan.flowers.forEach((f, i) => bloom(f, i, open)); };
-    const finish = () => { cancelAnimationFrame(frame); frame = 0; dust = []; state = 'open'; if (plan) still(1); box.fairy?.land(); };
+    const finish = () => { cancelAnimationFrame(frame); frame = 0; dust = []; state = 'open'; if (plan) still(1); };
     const puff = (x, y, o) => { if (dust.length < 3800) dust.push({ x, y, vx: 0, vy: 0, life: 1, fade: 1, s: 1, c: '#fff', ...o }); };
-    // a gentle start and a soft landing
-    const pace = u => { u = clamp(u); return u < .75 ? u * 1.12 : .84 + .16 * (1 - (1 - (u - .75) / .25) ** 2.1); };
-    const fly = (t, dt) => {
-      const u = (t - START) / TRIP; if (u < 0) return;
-      const her = box.fairy;
-      if (!path) {
-        if (!her || her.done) { spark = Math.min(spark, t + .1); return; }
-        path = route(plan.path(her.rest())); const f = plan.flowers[0]; let best = 1e9, at = 0;
-        for (let i = 0; i < 120; i++) { const q = path(pace(i / 200)), d = Math.hypot(q.x - f.x, q.y - f.y + f.s * 1.2); if (d < best) { best = d; at = i / 200; } } spark = START + at * TRIP;
-      }
-      if (her.done) return;
-      const q = path(pace(u)), S = plan.flowers[0].s; her.move(q.x, q.y, q.behind, dt, clamp((u - .7) / .3));
-      if (u >= 1) return her.land();
-      if (Math.random() < dt * 34 * (1 - u * .6)) puff(q.x + bell() * S * .16, q.y + S * .12 + bell() * S * .16, { vx: rand(-7, 7), vy: rand(6, 22), fade: rand(.7, 1.3), s: Math.random() < .3 ? 3 : 2, c: pick(['#ffffff', '#fff3b8', '#ffd9ea']), behind: q.behind });
-    };
     const draw = now => {
       frame = 0; if (!moving()) return finish();
       const t = now / 1000 - start, dt = Math.min(.05, now / 1000 - last); last = now / 1000;
-      fly(t, dt); const u = t - spark, busy = !(u > BLOOM + .5) || path && !box.fairy.done;
+      const u = t - START, busy = u <= BLOOM + .5;
       const opens = plan.flowers.map(f => {
         const S = f.s;
         if (u > .1 && u < 1 && Math.random() < dt * 14) { const a = rand(0, TAU), q = Math.sqrt(Math.random()) * S * clamp(u * 1.3); puff(f.x + Math.cos(a) * q, f.y - S * .28 + Math.sin(a) * q * .62, { vx: Math.cos(a) * 12, vy: Math.sin(a) * 8 - 5, fade: rand(.9, 1.6), s: rand(1.6, 3.2) * Math.min(1, S / 70), star: true, c: pick(['#fff', '#fff', '#ffc4ec', '#fff3b8']) }); }
         return clamp(u / BLOOM);
       });
       g.clearRect(0, 0, W, H);
-      const glitter = behind => { for (const d of dust) if (!!d.behind === behind) { g.globalAlpha = clamp(d.life * 1.5) * (d.star ? .55 + .45 * Math.sin(now / 60 + d.x) : 1); g.fillStyle = d.c; if (d.star) star(g, d.x, d.y, d.s * 1.7); else g.fillRect(d.x - d.s / 2, d.y - d.s / 2, d.s, d.s); } g.globalAlpha = 1; };
+      const glitter = () => { for (const d of dust) { g.globalAlpha = clamp(d.life * 1.5) * (d.star ? .55 + .45 * Math.sin(now / 60 + d.x) : 1); g.fillStyle = d.c; if (d.star) star(g, d.x, d.y, d.s * 1.7); else g.fillRect(d.x - d.s / 2, d.y - d.s / 2, d.s, d.s); } g.globalAlpha = 1; };
       for (let i = dust.length; i--;) { const d = dust[i]; d.life -= dt * d.fade; if (d.life <= 0) { dust[i] = dust[dust.length - 1]; dust.pop(); continue; } d.x += d.vx * dt; d.y += d.vy * dt; }
-      glitter(true); opens.forEach((open, i) => bloom(plan.flowers[i], i, open)); glitter(false);
+      opens.forEach((open, i) => bloom(plan.flowers[i], i, open)); glitter();
       if (seen && (busy || dust.length)) frame = requestAnimationFrame(draw);
     };
-    const play = () => { if (state === 'run') return; state = 'run'; start = last = performance.now() / 1000; path = null; spark = Infinity; cancelAnimationFrame(frame); frame = requestAnimationFrame(draw); };
+    const play = () => { if (state === 'run') return; state = 'run'; start = last = performance.now() / 1000; cancelAnimationFrame(frame); frame = requestAnimationFrame(draw); };
     if (!measure()) { new ResizeObserver((_, me) => { if (measure()) { me.disconnect(); state = 'open'; still(1); } }).observe(live); if (!plan) return; }
     if (moving()) still(0); else finish();
     // It blooms when it comes into view, and goes back to a bud once it has scrolled completely away.
     new IntersectionObserver(([e]) => {
       seen = e.isIntersecting; if (!plan) return;
       if (e.intersectionRatio > .42) { if (moving() && state === 'bud') play(); }
-      else if (!seen && moving()) { cancelAnimationFrame(frame); frame = 0; dust = []; state = 'bud'; still(0); box.fairy?.land(); }
+      else if (!seen && moving()) { cancelAnimationFrame(frame); frame = 0; dust = []; state = 'bud'; still(0); }
       if (seen && state === 'run' && !frame) { last = performance.now() / 1000; frame = requestAnimationFrame(draw); }
     }, { threshold: [0, .1, .45, .7] }).observe(box);
     let width = innerWidth, timer = 0;
@@ -205,14 +180,11 @@
     });
   };
 
-  // Her way: in from the left, down to the tip of the bud, and straight on to her corner
-  const around = (f, [x, y]) => [[-3.1, -1.15], [-1.4, -1.5], [-.05, -1.27], [1.3, -1.2]].map(([a, b]) => [f.x + a * f.s, f.y + b * f.s]).concat([[mix(f.x + 1.3 * f.s, x, .72), mix(f.y - 1.2 * f.s, y, .3)], [x + Math.min(6, f.s * .1), mix(f.y, y, .72)], [x, y]]);
-
   const hero = document.querySelector('.hero');
   if (hero) scene(hero, {
     layout: (W, H) => {
       const o = hero.getBoundingClientRect(), seat = hero.querySelector('.seat').getBoundingClientRect(), s = seat.width / 2.15, f = { x: seat.left - o.left + seat.width / 2, y: seat.bottom - o.top - s * .56, s };
-      return { flowers: [f], path: rest => around(f, rest) };
+      return { flowers: [f] };
     },
     paint: (g, W, H, plan, rnd, over) => {
       water(g, W, H, [[0, '#16383a'], [.55, '#2c6059'], [1, '#558676']], ['#0f2c33', '#3f7a6c', '#5f9a86', '#1c4648', '#74a98c', '#2a5f66'], rnd);
@@ -220,31 +192,20 @@
       const f = plan.flowers[0], small = W < 760;
       [[.03, .87, .13, .4, 2], [.16, .95, .1, 2.2, 0], [.97, .84, .14, 2.8, 2], [.83, .94, .1, .9, 0], [.93, .12, .06, 1.4, 2]].forEach(([x, y, r, a, c]) => pad(g, x * W, y * H, r * W * (small ? 1.7 : 1), a, rnd, c));
       pad(g, f.x, f.y + f.s * .2, f.s * 1.12, .5, rnd, 2);
-      // Ends in one flat color, the first color of the fade to sage in pond.css, so there is no hard line.
+      // Ends in one flat color, the first color of the fade to cream in pond.css, so there is no hard line.
       const fade = g.createLinearGradient(0, H * .7, 0, H); fade.addColorStop(0, 'rgba(85,134,118,0)'); fade.addColorStop(.55, 'rgba(85,134,118,.42)'); fade.addColorStop(1, '#558676'); g.fillStyle = fade; g.fillRect(0, H * .7, W, H * .3);
     }
   });
 
-  /* ---------- “More about me”: a lily pad with a bud that opens ---------- */
-  // Opens while the mouse or the keyboard is on it. Without a mouse it opens once by itself, after the fairy has landed.
-  const more = hero?.querySelector('.more-me'), leaf = more?.querySelector('canvas');
+  /* ---------- “Explore my work”: a plain lily pad, no lotus on it ---------- */
+  const leaf = hero?.querySelector('.more-me canvas');
   if (leaf) {
-    const g = leaf.getContext('2d'), touch = matchMedia('(hover: none)').matches; let at = 0, want = 0, frame = 0, last = 0;
+    const g = leaf.getContext('2d');
     const draw = () => {
       const w = leaf.clientWidth, k = w / 300 * Math.min(3, (devicePixelRatio || 1) * 1.25); if (!w) return;
-      if (leaf.width !== Math.round(300 * k)) { leaf.width = Math.round(300 * k); leaf.height = Math.round(160 * k); }
-      g.setTransform(k, 0, 0, k, 0, 0); g.clearRect(0, 0, 300, 160); pad(g, 150, 86, 120, -2.3, seeded(7), 4, .42);
-      if (!heroFrames.naturalWidth) return;
-      const n = Math.round(at * 47), S = 52 - 19 * clamp(at * 2.4), x = 248 + 6 * clamp(at * 2.4), y = 84 - 9 * at;
-      g.fillStyle = 'rgba(20,34,18,.35)'; g.beginPath(); g.ellipse(x, y + S * (.03 + .27 * at), S * (.3 + .62 * at), S * (.1 + .18 * at), 0, 0, TAU); g.fill();
-      g.drawImage(heroFrames, n % 8 * 640, Math.floor(n / 8) * 480, 640, 480, x - 1.2 * S, y - 1.068 * S, 2.4 * S, 1.8 * S);
+      leaf.width = Math.round(300 * k); leaf.height = Math.round(160 * k);
+      g.setTransform(k, 0, 0, k, 0, 0); pad(g, 150, 86, 120, -2.3, seeded(7), 4, .42);
     };
-    const step = now => { const dt = Math.min(.05, (now - last) / 1000); last = now; at = want > at ? Math.min(want, at + dt / 1.1) : Math.max(want, at - dt / .7); draw(); frame = at === want ? 0 : requestAnimationFrame(step); };
-    const go = open => { if (!moving()) return; want = open; if (!frame && at !== want) { last = performance.now(); frame = requestAnimationFrame(step); } };
-    const held = () => more.matches(':focus-visible') || !touch && more.matches(':hover');
-    if (touch) setTimeout(() => go(1), 7500); else { more.addEventListener('pointerenter', () => go(1)); more.addEventListener('pointerleave', () => go(+held())); more.addEventListener('focus', () => go(+held())); more.addEventListener('blur', () => go(+held())); }
-    // Pause (this runs just before the page turns quiet): a bud again, or fully open where it opened by itself
-    document.querySelector('.hush').addEventListener('click', () => { if (!moving()) return; cancelAnimationFrame(frame); frame = 0; at = want = touch ? want : 0; draw(); });
-    heroFrames.addEventListener('load', draw, { once: true }); new ResizeObserver(draw).observe(leaf); draw();
+    new ResizeObserver(draw).observe(leaf); draw();
   }
 }

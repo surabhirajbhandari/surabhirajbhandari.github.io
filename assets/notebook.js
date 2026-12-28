@@ -131,15 +131,3 @@
     Promise.race([ready, new Promise(go => setTimeout(go, 1500))]).then(() => { prepare(); if (wanted) open(); });
   }
 }
-// The locket in the collage: shut until the notebook is open and the locket itself is on screen, then the lid swings open.
-{
-  const root = document.documentElement, locket = document.querySelector('.left .locket');
-  if (root.classList.contains('anim')) {
-    const open = () => { locket.classList.add('open'); seen.disconnect(); };
-    const seen = new IntersectionObserver(([entry]) => { if (entry.isIntersecting) setTimeout(open, 450); }, { threshold: 1, rootMargin: '0px 0px -90px' });
-    addEventListener('notebook-open', () => seen.observe(locket), { once: true });
-    if (!root.classList.contains('opening')) seen.observe(locket);
-    // Pause shows it open straight away.
-    document.querySelector('.hush').addEventListener('click', open);
-  }
-}

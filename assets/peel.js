@@ -1,6 +1,6 @@
 // Stickers that peel off their sheet. The corner curls under the mouse, the sticker folds back as it is pulled, its
-// shape stays on the sheet, and a fresh one takes its place. peel() is used by the sticker pack in Beyond Class (below)
-// and by the letter in the typewriter (letter.js). The drawings come from pixels.svg.
+// shape stays on the sheet, and a fresh one takes its place. peel() is used
+// by the letter in the typewriter (letter.js). The drawings come from pixels.svg.
 {
   const root = document.documentElement, FILE = new URL('pixels.svg', document.currentScript.src);
   const moves = () => root.classList.contains('anim') && !root.classList.contains('quiet');
@@ -78,36 +78,4 @@
     });
   };
   window.peel = peel;
-
-  // The sticker pack on the cork board. Stickers go anywhere on the board, can be moved again, and go back on the sheet
-  const sheet = document.querySelector('.pack'), board = document.querySelector('.page');
-  if (sheet && board) {
-    const NAMES = { pup: 'Puppy', lotus: 'Lotus', momo: 'Momo', needle: 'Space Needle', bow: 'Bow', heart: 'Heart', berry: 'Strawberry' };
-    const list = sheet.querySelector('.pack-list'), clear = sheet.querySelector('.pack-clear'), said = sheet.querySelector('[role=status]'), tidy = board.querySelector('.tidy'), stuck = new Set(); let top = 20;
-    const size = () => list.querySelector('.pack-one').offsetWidth, inside = (el, x, y) => { const r = el.getBoundingClientRect(); return x > r.left && x < r.right && y > r.top && y < r.bottom; };
-    const count = () => { clear.hidden = !stuck.size; };
-    const remove = (b, soft) => { stuck.delete(b); count(); if (soft && moves()) b.animate([{ opacity: 1, scale: 1 }, { opacity: 0, scale: .6 }], { duration: 180 }).finished.then(() => b.remove()); else b.remove(); };
-    const stick = async (name, x, y, tilt) => {
-      const b = document.createElement('button'), c = blank(N * 2), w = size(), r = board.getBoundingClientRect(); let px = x - r.left - r.width / 2, py = y - r.top;
-      const put = () => { px = Math.max(w / 2 - r.width / 2, Math.min(board.offsetWidth / 2 - w / 2, px)); py = Math.max(w / 2, Math.min(board.offsetHeight - w / 2, py)); b.style.left = `calc(50% + ${px - w / 2}px)`; b.style.top = py - w / 2 + 'px'; };
-      b.type = 'button'; b.className = 'stuck'; b.setAttribute('aria-label', NAMES[name] + ' sticker. Arrow keys move it, Delete takes it off'); b.style.width = b.style.height = w + 'px'; b.style.rotate = tilt + 'deg'; b.style.zIndex = ++top; c.className = 'peel'; b.append(c); put();
-      const cut = await make(name), paint = high => draw(c, cut, CURL, 0, { high }); paint(.04); board.append(b); stuck.add(b); count();
-      let from = null;
-      b.addEventListener('pointerdown', e => { if (e.button || !e.isPrimary) return; from = [e.clientX - px, e.clientY - py]; b.setPointerCapture(e.pointerId); b.style.zIndex = ++top; b.classList.add('held'); paint(1); });
-      b.addEventListener('pointermove', e => { if (from) { px = e.clientX - from[0]; py = e.clientY - from[1]; put(); } });
-      const end = e => { if (!from) return; from = null; b.classList.remove('held'); paint(.04); if (e.type === 'pointerup' && inside(sheet, e.clientX, e.clientY)) remove(b, true); };
-      b.addEventListener('pointerup', end); b.addEventListener('pointercancel', end);
-      b.addEventListener('keydown', e => { const go = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; if (go) { e.preventDefault(); px += go[0] * 12; py += go[1] * 12; put(); } else if (e.key === 'Delete' || e.key === 'Backspace') { e.preventDefault(); remove(b); said.textContent = NAMES[name] + ' sticker taken off.'; list.querySelector(`[data-name=${name}]`).focus(); } });
-    };
-    const full = () => { if (stuck.size < 40) return false; said.textContent = 'The board is full of stickers. Put some back first.'; return true; };
-    // where a tapped sticker lands: beside the sheet, on whichever side has room
-    const spot = () => { const s = sheet.getBoundingClientRect(), b = board.getBoundingClientRect(), w = size(), r = Math.random, sides = []; if (s.left - b.left > w * 1.1) sides.push(() => [s.left - w * (.62 + r() * .3), s.top + r() * s.height]); if (b.right - s.right > w * 1.1) sides.push(() => [s.right + w * (.62 + r() * .3), s.top + r() * s.height]); if (!sides.length) sides.push(() => [s.left + w / 2 + r() * (s.width - w), s.bottom + w * (.2 + r() * .5)]); return sides[Math.floor(r() * sides.length)](); };
-    for (const name in NAMES) {
-      const b = document.createElement('button'); b.type = 'button'; b.className = 'pack-one'; b.dataset.name = name; b.setAttribute('aria-label', `Peel off a sticker: ${NAMES[name]}`); list.insertBefore(b, clear.parentElement);
-      peel(b, name, { size, drop: (x, y, tilt) => { if (!inside(board, x, y) || inside(sheet, x, y) || full()) return false; stick(name, x, y, tilt); return true; },
-        tap: async (_, fly) => { if (full()) return; const [x, y] = spot(), tilt = await fly(x, y); stick(name, x, y, tilt); said.textContent = NAMES[name] + ' sticker added to the board.'; } }).catch(() => { sheet.hidden = true; });
-    }
-    const all = () => [...stuck].forEach(b => remove(b, true)); clear.addEventListener('click', () => { all(); said.textContent = 'All stickers are back on the sheet.'; list.querySelector('.pack-one').focus({ preventScroll: true }); }); tidy?.addEventListener('click', all);
-    sheet.hidden = false;
-  }
 }

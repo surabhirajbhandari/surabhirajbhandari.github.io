@@ -24,7 +24,7 @@
   };
 
   // On the page it types its greeting once, when you get there
-  const tap = keysOf(small); small.classList.add('ready');
+  const tap = keysOf(small), little = document.querySelector(".sub .tw"); if (little) keysOf(little); small.classList.add('ready');
   if (moves()) {
     line.textContent = '\u200b'; line.setAttribute('aria-label', HELLO);
     new IntersectionObserver(async ([e], eye) => {
@@ -137,7 +137,7 @@
     g.font = `${size}px "Courier Prime",Courier,monospace`; const lines = [], room = (T.width - 4) * k;
     for (const part of words.split('\n')) { let l = ''; for (const w of part.split(/(?<= )/)) { if (l && g.measureText((l + w).trimEnd()).width > room) { lines.push(l); l = ''; } let q = w; while (g.measureText(q.trimEnd()).width > room) { let n = q.length; while (g.measureText(q.slice(0, n)).width > room) n--; lines.push(q.slice(0, n)); q = q.slice(n); } l += q; } lines.push(l); }
     const top = (T.top - P.top) * k, h = Math.min(4000, Math.max(top + lines.length * step + 60, ...stuck.map(s => (s.y + .12) * W))); c.width = W; c.height = h; g.fillStyle = '#f6efe2'; g.fillRect(0, 0, W, h);
-    g.fillStyle = '#64122b'; g.textAlign = 'center'; g.font = `${parseFloat(getComputedStyle($('h2')).fontSize) * k}px "Emilys Candy",Georgia,serif`; g.fillText('Say hello', W / 2, top * .6); g.fillRect(60, top * .8, W - 120, 1.5);
+    g.fillStyle = '#64122b'; g.textAlign = 'center'; g.font = `500 ${parseFloat(getComputedStyle($('h2')).fontSize) * k}px Fraunces,Georgia,serif`; g.fillText('Say hello', W / 2, top * .6); g.fillRect(60, top * .8, W - 120, 1.5);
     g.textAlign = 'left'; g.fillStyle = '#2f1119'; g.font = `${size}px "Courier Prime",Courier,monospace`; lines.forEach((l, i) => g.fillText(l, (T.left - P.left + 2) * k, top + step * (i + .7)));
     const pics = await drawings(); for (const s of stuck) { const i = new Image(); i.src = pics[s.name]; await i.decode(); g.save(); g.translate(s.x * W, s.y * W); g.rotate(s.r * Math.PI / 180); g.drawImage(i, -.085 * W, -.085 * W, .17 * W, .17 * W); g.restore(); }
     return c.toDataURL('image/png').split(',')[1];

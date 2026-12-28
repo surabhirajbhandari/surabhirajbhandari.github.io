@@ -5,9 +5,9 @@
 .case-nav ol{display:flex;gap:4px;overflow-x:auto;padding:6px var(--gut);scrollbar-width:none}
 .case-nav ol::-webkit-scrollbar{display:none}
 .case-nav li,.case-nav a{flex:none}
-.case-nav a{display:flex;align-items:center;min-height:44px;padding:0 12px;white-space:nowrap;text-decoration:none;font-size:15px;color:var(--soft);border-radius:10px}
+.case-nav a{display:flex;align-items:center;min-height:44px;padding:0 12px;white-space:nowrap;text-decoration:none;font-size:15px;font-weight:500;color:var(--soft);border-radius:10px}
 .case-nav a:focus-visible{outline-offset:-3px}
-.case-nav a[aria-current]{color:#64122b;font-weight:650;background:var(--tint)}
+.case-nav a[aria-current]{color:#64122b;background:var(--tint)}
 .case-body section{padding-top:clamp(64px,8vw,104px);scroll-margin-top:0}
 .case-body section>p{margin-top:18px}
 .case-body .lead{font-size:clamp(19px,1.7vw,22px);line-height:1.5;max-width:58ch}

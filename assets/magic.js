@@ -8,9 +8,13 @@
       if (!entry.isIntersecting) return;
       entry.target.classList.add('in'); seen.unobserve(entry.target);
     }), { rootMargin: '0px 0px -9% 0px' });
-    document.querySelectorAll('.garden h2, .page h2, .board h2, .foot h2, .entry, .spec, .memo, .school, .kit li').forEach(el => {
+    document.querySelectorAll('.entry, .spec, .memo, .school, .kit li').forEach(el => {
       el.style.setProperty('--d', Math.min(5, [...el.parentElement.children].indexOf(el))); el.classList.add('see'); seen.observe(el);
     });
+
+    // Titles stand still. Only their ASCII flourishes grow, from the word outwards (trim.css), once they are clear of the icon bar.
+    const plot = new IntersectionObserver(entries => entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('drawn'); plot.unobserve(entry.target); } }), { rootMargin: '0px 0px -150px 0px' });
+    document.querySelectorAll('.picked, .board h2, .letters .tw-paper h2, .so h3, .sheet-in').forEach(el => { el.classList.add('plot'); plot.observe(el); });
 
     const front = document.querySelector('.magic'), f = front.getContext('2d');
     const rand = (lo, hi) => lo + Math.random() * (hi - lo), pick = list => list[Math.random() * list.length | 0];

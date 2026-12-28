@@ -1,6 +1,6 @@
-/* Homepage only: scrapbook desk, folders, vine and the end of the page */
+/* Homepage only: scrapbook desk, folders and the end of the page */
 @font-face{font-family:"Fleur De Leah";src:url(fleur-de-leah.woff2) format("woff2");font-display:swap}
-.home{--wine:#64122b;--pink:#f5b5cb;--moss:#7c8738;--mossd:#59622a;--sage:#9caf88;--paper:#fdf6e6;--sky:#e1e9d4;--butter:#f2d675;--accent:#a01f56;--soft:#5e4b4c;--line:#e2d3bf;--ink:#000;background:var(--sage);color:var(--ink)}
+.home{--wine:#64122b;--pink:#f5b5cb;--moss:#7c8738;--mossd:#59622a;--sage:#eff4eb;--paper:#fdf6e6;--sky:#e1e9d4;--butter:#f2d675;--accent:#a01f56;--soft:#5e4b4c;--line:#e2d3bf;--ink:#000;background:var(--sage);color:var(--ink)}
 .home h2{color:var(--ink)}
 .home .bar{color:var(--paper)}.home .bar a:hover{color:var(--pink)}.home .bar :focus-visible{outline-color:var(--paper)}
 .paper{background:var(--paper);box-shadow:0 2px 3px #3a14201f,0 14px 30px #3a142029}
@@ -18,18 +18,15 @@
 @media(hover:hover) and (pointer:fine){.scrap{cursor:grab;touch-action:none}.scrap.held{cursor:grabbing;box-shadow:0 24px 44px #3a142055}}
 .fig{position:absolute;overflow:visible;pointer-events:none}
 .mine{position:relative;transform:rotate(1deg)}.mine>img{width:100%;border-radius:clamp(8px,1.4vw,18px);box-shadow:0 3px 5px #3a142033,0 18px 38px #3a142040}
-/* vine + folders */
-.vine{position:absolute;left:0;top:0;width:110px;height:100%;overflow:visible;pointer-events:none}
-.vine .stem{fill:none;stroke:#d5dd98;stroke-width:5;stroke-linecap:round}.vine .white{--edge:#fffef8;--blush:#fbe3c8;--rib:#d8a24a}.vine .leaf,.vine .flower{transform-origin:0 0;scale:0;transition:scale .7s cubic-bezier(.3,1.5,.5,1)}.vine .on{scale:1}
 .page{position:relative;margin-top:clamp(64px,8vw,110px);background:var(--pink) linear-gradient(#fff5,#fff5) ;background-image:linear-gradient(90deg,#fff6 50%,transparent 50%),linear-gradient(#fff6 50%,transparent 50%);background-size:44px 44px;border-radius:18px;padding:clamp(32px,5vw,72px) clamp(18px,4vw,64px)}
 .tack{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:34px clamp(14px,2vw,26px);margin-top:44px;align-items:start}.tack .scrap{position:relative;width:100%}
 .tack .big{grid-column:span 2;grid-row:span 2}.tack .say{grid-column:span 2;padding:clamp(22px,2.6vw,34px);transform:rotate(.8deg)}.say h3{color:var(--wine);font-size:26px}
 .tack .sea{grid-column:span 2}.page>p{margin-top:28px;max-width:none}
 /* the end of the page */
-.home .foot{position:relative;margin-top:0;background:var(--sky);color:var(--wine);padding-block:clamp(128px,14vw,196px) 150px;overflow:hidden}
+.home .foot{position:relative;margin-top:0;background:linear-gradient(#f7f0e2,var(--sky) 180px);color:var(--wine);padding-block:clamp(64px,7vw,100px) 150px;overflow:hidden}
 .home .foot h2{color:var(--ink);max-width:15ch;line-height:1.02}.home .foot p{margin-top:20px;font-size:clamp(18px,1.8vw,22px);max-width:32ch;line-height:1.45}.home .foot a:hover{color:var(--accent)}.home .foot :focus-visible{outline-color:var(--wine)}
 .home .foot .wrap{position:relative;z-index:1}
-@media(max-width:899px){.vine{display:none}.mine{order:-1}.spread{grid-template-columns:1fr;padding-bottom:24px;min-height:0}}
+@media(max-width:899px){.mine{order:-1}.spread{grid-template-columns:1fr;padding-bottom:24px;min-height:0}}
 @media(max-width:760px){.tack{grid-template-columns:repeat(2,minmax(0,1fr))}.tack .say{grid-column:1/-1}.tack .sea{grid-column:1/-1}}
 /* ---------- motion ---------- */
 .magic{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:30}
@@ -41,11 +38,11 @@
 .anim .hello{animation:slide .9s 1.5s cubic-bezier(.2,1.3,.4,1) both}.anim .mine{animation:drop 1s 1.7s cubic-bezier(.2,1.3,.4,1) both}.anim .hello h1 span{animation:write 1.3s 2.1s ease-out both}.anim .hello h1 span+span{animation-delay:2.8s}
 @keyframes slide{from{opacity:0;translate:-60px 40px;rotate:-9deg}}@keyframes drop{from{opacity:0;scale:1.25;rotate:9deg}}@keyframes write{from{clip-path:inset(-40% 100% -40% -20%)}to{clip-path:inset(-40% -20% -40% -20%)}}@keyframes rise{from{opacity:0;translate:0 46px}}
 .anim .see:not(.in){opacity:0}.anim .see.in{animation:rise .8s calc(var(--d,0)*90ms) cubic-bezier(.2,1.2,.4,1) backwards}
-.anim .scrap.see.in{animation:drop .75s calc(var(--d,0)*120ms) cubic-bezier(.2,1.5,.4,1) backwards}.anim h2.see.in{animation:write 1.4s ease-out backwards}
+.anim .scrap.see.in{animation:drop .75s calc(var(--d,0)*120ms) cubic-bezier(.2,1.5,.4,1) backwards}
 .anim .scrap.in::before{animation:tape .35s calc(var(--d,0)*120ms + 600ms) backwards}@keyframes tape{from{opacity:0;scale:1.8 1.4}}
 .scrap{transition:box-shadow .2s,rotate .35s cubic-bezier(.3,2,.5,1)}
 @media(hover:hover){.scrap:not(.held):hover{rotate:3deg}}
-.quiet *,.quiet *::before{animation-play-state:paused!important}.quiet .flap{display:none}.quiet .leaf,.quiet .flower{transition:none!important}.quiet .see,.quiet .see .scrap{opacity:1!important;animation:none!important}.quiet .hello,.quiet .mine,.quiet .hello h1 span{animation:none!important}
+.quiet *,.quiet *::before{animation-play-state:paused!important}.quiet .flap{display:none}.quiet .see,.quiet .see .scrap{opacity:1!important;animation:none!important}.quiet .hello,.quiet .mine,.quiet .hello h1 span{animation:none!important}
 @media(max-width:760px){.hush{right:10px;bottom:10px;width:44px;padding:0;justify-content:center}.hush span{display:none}}
 
 /* ---------- the spiral notebook that opens ---------- */
@@ -53,16 +50,11 @@
 .copy{position:relative;display:grid;grid-template-columns:1fr 1fr;transform-style:preserve-3d}
 .copy::before{content:"";position:absolute;inset:-20px;background:url(cover-board.webp) 0 0/100% 100%;filter:drop-shadow(0 16px 20px #2e351280);transform:translateZ(-8px)}
 .left{position:relative}.left::before{content:"";display:block;padding-top:125%}
-/* her own collage: always the whole 4:5 picture, as large as the page allows, never cropped */
-.photos{display:grid;place-items:center}.collage{position:relative;width:min(100cqw - 68px,80cqh - 38px);aspect-ratio:4/5;margin-right:20px;outline:9px solid #fff;box-shadow:0 5px 14px 9px #3a142033}.collage>img{display:block;width:100%;height:100%}
-/* the locket: the lid is cut out of the collage and swings on the drawn hinge. Open is the resting state, so nothing depends on the animation */
-.locket{position:absolute;left:45%;top:78.5%;width:20%;height:12.5%;perspective:420px;perspective-origin:50.9% 46.8%}.lid{position:absolute;inset:0;transform-origin:50.9% 46.8%;transform-style:preserve-3d}
-.lid img{position:absolute;inset:0;width:100%;height:100%;backface-visibility:hidden}.cover-side{transform-origin:50.9% 46.8%;transform:rotate3d(.466,.885,0,180deg)}
-.anim .locket:not(.open) .lid{transform:rotate3d(.466,.885,0,-180deg)}.anim .locket.open .lid{animation:unclasp 2.1s linear backwards}
-@keyframes unclasp{0%{transform:rotate3d(.466,.885,0,-180deg);animation-timing-function:cubic-bezier(.3,0,.3,1)}16%{transform:rotate3d(.466,.885,0,-163deg);animation-timing-function:cubic-bezier(.5,0,.5,1)}24%{transform:rotate3d(.466,.885,0,-165deg);animation-timing-function:cubic-bezier(.55,0,.6,1)}72%{transform:none;animation-timing-function:cubic-bezier(.2,.6,.5,1)}84%{transform:rotate3d(.466,.885,0,-11deg);animation-timing-function:cubic-bezier(.5,0,.8,.5)}100%{transform:none}}
-.quiet .locket .lid{transform:none!important;animation:none!important}
-/* on the turning page the locket is flat and shut, which is all anyone sees of it and keeps the turn quick */
-.sheet .locket{perspective:none}.sheet .lid{transform:none!important;transform-style:flat}.sheet .lid img{transform:none;backface-visibility:visible}.sheet .inside{display:none}
+/* her own collage, whole at every size. Its paper is white, so the page is white too and the picture has no edge: only its empty margins run past the page.
+   The pictures in it take up 83% of its width and 78% of its height, and their middle sits at 47% / 49.8% */
+.collage{--side:64px;--ends:44px;--w:min(1.2*(100cqw - var(--side)),1.025*(100cqh - var(--ends)));position:absolute;left:calc(50% - 13px);top:min(50%,90px + .489*var(--w));width:var(--w);aspect-ratio:4/5;translate:-47% -49.8%}.collage>img{display:block;width:100%;height:100%}
+/* a breath of yellow over the whole page turns the white into the cream of the page beside it */
+.photos::before{content:"";position:absolute;z-index:1;inset:0;background:#ffcc000a;pointer-events:none}
 /* the turning sheet, built by notebook.js and removed once it lands */
 /* the cover: worn leather with a carving */
 .front{position:absolute;inset:0;display:none;background:url(cover-leather.webp) 0 0/100% 100%;container-type:size}.front .label{width:min(82cqw,64cqh)}.front img{display:block;width:100%;height:auto}
@@ -76,7 +68,7 @@
 .cast{position:absolute;left:0;top:-10%;width:210px;height:120%;background:linear-gradient(90deg,#4a183059 30%,#4a183024 55%,transparent);opacity:0;pointer-events:none}
 .opening .left{visibility:hidden}.opening .copy:not(.set){visibility:hidden}
 .opening .copy{transform:translateX(calc(var(--shift,1)*-25%))}.opening .copy::before{left:calc(50% - var(--edge,8px))}
-.photos,.right{overflow:hidden}.photos{position:absolute;inset:0;background:var(--grid);border-radius:12px 0 0 12px;container-type:size}
+.photos,.right{overflow:hidden}.photos{position:absolute;inset:0;background:#fff;border-radius:12px 0 0 12px;container-type:size}
 .photos::after,.right::before{content:"";position:absolute;top:0;bottom:0;width:46px;pointer-events:none}.photos::after{right:0;background:linear-gradient(270deg,#8a5a6a38,transparent)}.right::before{left:0;background:linear-gradient(90deg,#8a5a6a38,transparent)}
 .right{position:relative;transform:translateZ(-3px);background:#fffdf5;border-radius:0 12px 12px 0;padding:clamp(26px,2.8vw,40px) clamp(24px,3.4vw,50px) clamp(26px,2.8vw,40px) clamp(46px,5vw,74px);display:flex;flex-direction:column;justify-content:center}
 .rings{position:absolute;left:50%;top:14px;bottom:14px;width:58px;transform:translateX(-50%) translateZ(3px);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='58' height='36'%3E%3Cdefs%3E%3ClinearGradient id='a' x2='0' y2='1'%3E%3Cstop stop-color='%23fff3d0'/%3E%3Cstop offset='.45' stop-color='%23cfa055'/%3E%3Cstop offset='1' stop-color='%23765020'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='8' cy='20' r='5' fill='%233d2413' opacity='.55'/%3E%3Ccircle cx='50' cy='20' r='5' fill='%233d2413' opacity='.55'/%3E%3Crect x='6' y='10' width='46' height='9' rx='4.5' fill='url(%23a)'/%3E%3C/svg%3E") center/58px 36px repeat-y;pointer-events:none}
@@ -85,7 +77,7 @@
 .right p.seek{margin-top:16px;padding-top:12px;border-top:1.5px solid #c4405f80}.seek b{color:#a5173f;font-weight:650}
 .mypage{width:100%;margin-top:32px;border-radius:14px;rotate:-.6deg;box-shadow:0 14px 30px #3a142040}.mypage+.tack{margin-top:56px}
 @media(min-width:1200px){.stage{--wide:min(100vw - 72px,1340px);width:var(--wide);margin-left:calc((100% - var(--wide))/2)}.right>p{max-width:none;margin-top:13px;font-size:17.5px;line-height:1.5}.right{padding:24px clamp(28px,2.7vw,38px) 24px clamp(44px,4.2vw,60px)}.right blockquote{margin-bottom:14px;padding:14px 18px 12px;font-size:clamp(22px,1.75vw,25px)}.right p.seek{margin-top:13px;padding-top:10px}}
-@media(max-width:1199px){.stage{perspective:1500px;--lid:calc((100vw - 2*var(--gut) - 24px)*1.25 + 48px)}.collage{width:calc(100cqw - 24px);margin:0 0 24px;outline-width:5px;box-shadow:0 4px 10px 5px #3a142033}.copy{grid-template-columns:minmax(0,1fr)}.copy{max-width:800px;margin-inline:auto}.copy::before{inset:-13px}
+@media(max-width:1199px){.stage{perspective:1500px;--lid:calc((100vw - 2*var(--gut) - 24px)*1.25 + 48px)}.collage{--side:26px;--ends:64px;left:50%;top:calc(50% - 12px)}.copy{grid-template-columns:minmax(0,1fr)}.copy{max-width:800px;margin-inline:auto}.copy::before{inset:-13px}
 .left{height:var(--lid)}.left::before{content:none}.sheet{left:-13px;top:var(--lid)}.unlatch{left:-13px;top:var(--lid);width:calc(100% + 26px);height:calc(var(--lid) + 13px)}.aft{transform:rotateX(180deg)}.aft .pane{background-size:100% var(--whole)}.aft .photos{inset:13px 13px 0}
 .cast{left:-10%;top:0;width:120%;height:190px;background:linear-gradient(180deg,#4a183059 30%,#4a183024 55%,transparent)}
 .opening .copy{transform:translateY(calc(var(--shift,1)*(8px - var(--lid))))}.opening .copy::before{left:-13px;top:calc(var(--lid) - var(--edge,8px));bottom:calc(var(--tail,0px) - 13px)}.opening .right{clip-path:inset(0 0 var(--tail,0px))}
@@ -95,13 +87,12 @@
 .right>p{font-size:17px}}
 main{overflow-x:clip}
 .garden{position:relative}
-/* the folder sits in the middle of the page like every other section, and the vine grows in the margin beside it */
-@media(min-width:900px){.garden .wrapin{padding-inline:80px}.garden .vine{left:max(-65px,16px - max(var(--gut),50vw - 556px))}}@media(min-width:1240px){.garden .wrapin{padding-inline:65px}}
-/* tablets: the page would be taller than the screen, so the collage sits on the grid paper as a print */
-@media(min-width:600px) and (max-width:1199px){.stage{--lid:780px}.collage{width:min(100cqw - 80px,80cqh - 76px);outline-width:9px;rotate:-1.2deg}.right{padding-inline:clamp(40px,9vw,110px)}.right>p{max-width:none}}
+/* the folder sits in the middle of the page like every other section */
+@media(min-width:900px){.garden .wrapin{padding-inline:80px}}@media(min-width:1240px){.garden .wrapin{padding-inline:65px}}
+/* tablets: the page would be taller than the screen, so it gets a height of its own */
+@media(min-width:600px) and (max-width:1199px){.stage{--lid:780px}.right{padding-inline:clamp(40px,9vw,110px)}.right>p{max-width:none}}
 
 /* While shut, the hidden pages still reach over the intro and the projects on stacked layouts, so only the cover takes clicks */
 .opening .stage{pointer-events:none}.opening .copy .unlatch{pointer-events:auto}
 /* The pages lie a little behind the notebook's own box in 3D, and in Chrome that box would catch every click meant for them */
 .copy{pointer-events:none}html:not(.opening) .copy>:is(.left,.right){pointer-events:auto}
-@media(prefers-reduced-motion:reduce){.vine .leaf,.vine .flower{transition:none}}

@@ -14,16 +14,16 @@ html{scroll-padding-top:calc(var(--bar) + 20px)}
 .logo .petal{animation:unfold .8s calc(.25s + var(--n)*.13s) cubic-bezier(.3,1.5,.5,1) backwards}.logo .glints path{animation:glint .9s 1.15s ease-in-out}.logo .glints path:nth-child(2){animation-delay:1.35s}.logo .glints path:nth-child(3){animation-delay:1.5s}}
 @media(prefers-reduced-motion:no-preference) and (hover:hover){.logo:hover .petal{animation-name:unfold2;animation-delay:calc(var(--n)*.09s)}.logo:hover .glints path{animation-name:glint2;animation-delay:.6s}}
 @keyframes unfold{from{transform:rotate(var(--r)) scale(0)}}@keyframes unfold2{from{transform:rotate(var(--r)) scale(.2)}}@keyframes glint{from,to{opacity:0;scale:.2;rotate:-40deg}50%{opacity:1;scale:1.25}}@keyframes glint2{from,to{opacity:0;scale:.2;rotate:-40deg}50%{opacity:1;scale:1.25}}
-@media(max-width:760px){:root{--bar:58px}.top{padding:0 16px}.top .logo{gap:8px;font-size:17px;line-height:1.1}.logo svg{width:44px}.logo span{width:min-content}.top li a{font-size:15px}}
+@media(max-width:760px){:root{--bar:58px}.top{padding:0 16px}.top .logo{gap:8px;font-size:17px;line-height:1.1}.logo svg{width:44px}.logo span{width:min-content}.top li a{font-size:14.5px}}
 @media(max-width:350px){.top{gap:8px 10px}.top .logo{gap:5px;font-size:15px}.logo svg{width:34px}.top ul{gap:10px}.top li a{font-size:14px}}
 /* case studies */
 body:not(.home){padding-top:var(--bar)}
-.cs-head .back{display:inline-flex;align-items:center;min-height:44px;margin-bottom:6px;color:#8c3a52;font-weight:600;text-decoration-color:#c98a99}
+.cs-head .back{display:inline-flex;align-items:center;min-height:44px;margin-bottom:6px;color:#8c3a52;font-weight:500;text-decoration-color:#c98a99}
 .case .case-nav{top:var(--bar)}
 @media(min-width:1100px){.case .case-nav{top:calc(var(--bar) + 26px)}}
-/* the title font on every page. It has one weight and no italic, so no fake ones */
-:root{--curly:"Emilys Candy",Georgia,serif;font-synthesis-weight:none}
-.top .logo,.top a,body:not(.home) :is(h1,h2,h3){font-family:var(--curly);font-weight:400}
+/* Fraunces for titles on every page, Schibsted Grotesk (--plain) for reading, links, labels and buttons */
+:root{--title:Fraunces,Georgia,serif;--plain:"Schibsted Grotesk",Arial,sans-serif;font-synthesis-weight:none}
+.top .logo,body:not(.home) :is(h1,h2,h3){font-family:var(--title);font-weight:500}.top .logo{font-weight:400}.top li a{font:500 17px/1.2 var(--plain)}@media(max-width:760px){.top li a{font-size:14.5px}}@media(max-width:350px){.top li a{font-size:13.5px}}
 body:not(.home) :is(h1,h2,h3){letter-spacing:.005em}
 body:not(.home) h3{font-size:max(22px,1em)}
 /* read out loud only: says that a link opens a new tab */
