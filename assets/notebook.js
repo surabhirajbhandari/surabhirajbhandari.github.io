@@ -4,15 +4,15 @@
 // The sheet is cut into thin slices that each tilt a little more than the last, so together they bend like paper.
 // The fold lines fan out slightly, which makes the bottom corner lift first.
 {
-  const TURN = 1800, SLICES = 26, CURL = .56, FAN = 12;
+  const TURN = 1950, SLICES = 26, CURL = .42, FAN = 12;
   const root = document.documentElement, stage = document.querySelector('.stage'), copy = stage.querySelector('.copy');
   const left = copy.querySelector('.left'), right = copy.querySelector('.right'), rad = Math.PI / 180;
-  const clamp = n => Math.min(1, Math.max(0, n)), smooth = n => (n = clamp(n)) * n * (3 - 2 * n), mix = (a, b, n) => a + (b - a) * n;
+  const clamp = n => Math.min(1, Math.max(0, n)), smooth = n => (n = clamp(n)) * n * (3 - 2 * n), ease = n => (1 - Math.cos(Math.PI * clamp(n))) / 2, mix = (a, b, n) => a + (b - a) * n;
   const make = (name, parent) => { const el = document.createElement('div'); el.className = name; parent.append(el); return el; };
   const latch = copy.querySelector('.unlatch');
-  const stacked = () => matchMedia('(max-width: 1199px)').matches;
+  const stacked = () => matchMedia('(max-width: 999px)').matches;
   const still = () => !root.classList.contains('anim') || root.classList.contains('quiet');
-  let sheet = null, cast = null, flat = null, pose = null, frame = 0, width = innerWidth;
+  let sheet = null, cast = null, flat = null, pose = null, frame = 0, size = 0;
   let state = root.classList.contains('opening') ? 'shut' : 'open'; // shut, turning or open
   // The shut book is far smaller than the open one, so the page below moves up to meet it. n = 1 is small, n = 0 full size.
   // hidden: how much of its height is still folded away (stacked layouts only).
@@ -23,10 +23,10 @@
 
   const clear = () => {
     cancelAnimationFrame(frame); sheet?.remove(); cast?.remove(); sheet = cast = flat = pose = null;
-    ['--shift', '--edge', '--tail'].forEach(name => copy.style.removeProperty(name)); tuck(0);
+    ['--shift', '--edge', '--tail', '--trim'].forEach(name => copy.style.removeProperty(name)); tuck(0);
   };
 
-  // Returns pose(t, near): t = 0 is the resting cover, t = 1 is flat open. near = 0 is small, 1 is full size.
+  // Returns pose(t, near): t turns the cover, 0 is shut and 1 is flat open. near brings the book closer, 0 is small and 1 is full size.
   const build = () => {
     const tall = stacked(), rim = tall ? 13 : 20;
     // "along" runs from the rings to the loose edge, "across" runs beside the rings.
@@ -64,11 +64,15 @@
     const h = across / 2, view = parseFloat(getComputedStyle(stage).perspective) || 2000;
     // How far the rings sit from the viewer's eye line, once open and while still closed. Needed to place the shadow.
     const eye = tall ? copy.offsetTop + left.offsetHeight - stage.offsetHeight / 2 : 0, closed = tall ? 8 - left.offsetHeight : -copy.offsetWidth / 4;
+    const small = parseFloat(getComputedStyle(stage).getPropertyValue('--small')) || 1, page = left.offsetHeight, above = copy.offsetTop;
+    // How far the book still is from its open place. The rings travel in one straight, even line on the screen while the book grows,
+    // so it never drifts one way and then back.
+    const away = near => { const size = mix(small, 1, near); return tall ? (above + page - mix(small * (above + 8), above + page, near) / size) / (page - 8) : small * (1 - near) / size; };
 
     return (t, near) => {
       const curl = mix(CURL, CURL * .55, smooth(t)), lift = s => 180 * smooth(t * (1 + curl) - curl * (1 - s));
       let m = new DOMMatrix(), before = 0, ridge = 0, slant = 0, height = 0;
-      const slide = smooth(t), rings = eye + closed * (1 - slide);
+      const shift = away(near), rings = eye + closed * shift;
       slices.forEach(({ el, fold, front, back }, i) => {
         const angle = lift(fold.s), [px, py] = tall ? [h, fold.at] : [fold.at, h];
         m = m.translate(px, py).rotateAxisAngle(fold.axis[0], fold.axis[1], 0, angle - before).translate(-px, -py); before = angle;
@@ -82,12 +86,14 @@
         back.style.opacity = (.26 * tilt + .1 * (1 - smooth(t * 1.02))).toFixed(3);
       });
       const landed = clamp((t - .74) / .26);
-      copy.style.setProperty('--shift', 1 - slide);
+      copy.style.setProperty('--shift', shift);
+      // Shut, the page is a little smaller than the ragged cover, so no white shows through at its edges.
+      copy.style.setProperty('--trim', 20 * (1 - smooth(t * 1.6)) + 'px');
       copy.style.setProperty('--edge', mix(8, along - 1, landed * landed * (3 - 2 * landed)) + 'px');
       // The long page only unfolds once the cover is well off it.
-      const folded = tail * (1 - smooth((t - .38) / .5));
+      const folded = tail * (1 - smooth((t - .25) / .75));
       copy.style.setProperty('--tail', folded + 'px');
-      tuck(1 - near, tall ? folded + (right.offsetHeight - 8 - tail) * (1 - slide) : 0);
+      tuck(1 - near, tall ? folded + (right.offsetHeight - 8 - tail) * shift : 0);
       const high = clamp(height / (along * .4));
       cast.style.opacity = (high * .9 * clamp(ridge / 90)).toFixed(3);
       cast.style.transform = tall ? `translateY(${ridge - 70}px) rotate(${-slant}deg)` : `translateX(${ridge - 70}px) rotate(${slant}deg)`;
@@ -99,14 +105,21 @@
   const lay = () => { stage.classList.remove('turning'); clear(); root.classList.remove('opening'); right.inert = false; state = 'open'; dispatchEvent(new Event('notebook-open')); };
   const prepare = () => { clear(); root.classList.add('opening'); copy.classList.add('set'); pose = build(); rest(); };
   const turn = () => {
-    state = 'turning'; stage.classList.add('turning'); flat.style.display = 'none'; let start = 0;
+    state = 'turning'; stage.classList.add('turning'); flat.style.display = 'none';
+    // The page scrolls to the book as part of the same movement, unless the visitor scrolls themself.
+    let y = 14; for (let el = stage; el; el = el.offsetParent) y += el.offsetTop;
+    const from = scrollY, to = y - (parseFloat(getComputedStyle(root).scrollPaddingTop) || 24); let led = Math.abs(to - from) > 2, last = 0, gone = 0;
+    const free = () => { led = false; }, hands = ['wheel', 'touchstart', 'keydown'];
+    hands.forEach(name => addEventListener(name, free, { passive: true, once: true }));
     const tick = now => {
-      start ||= now;
-      const n = clamp((now - start) / TURN);
-      if (n === 1) return lay();
-      // First the book comes closer, then the cover turns, unhurried. The two overlap a little.
-      const q = clamp((n - .17) / .83);
-      pose(mix(q, smooth(q), .4), smooth((n / .56) ** .85)); frame = requestAnimationFrame(tick);
+      if (state !== 'turning') return;
+      // A late frame slows the turn a little instead of making it jump.
+      gone += Math.min(now - (last || now), 34); last = now;
+      const n = clamp(gone / TURN), near = ease(n);
+      if (n < 1) pose(n, near);
+      if (led) scrollTo({ top: mix(from, to, near), behavior: 'instant' });
+      if (n < 1) { frame = requestAnimationFrame(tick); return; }
+      hands.forEach(name => removeEventListener(name, free)); lay();
     };
     frame = requestAnimationFrame(tick);
   };
@@ -119,9 +132,7 @@
     right.inert = false; if (byKey) right.focus({ preventScroll: true });
     still() ? lay() : turn();
   };
-  latch.addEventListener('click', () => {
-    scrollTo({ top: stage.getBoundingClientRect().top + scrollY - (parseFloat(getComputedStyle(root).scrollPaddingTop) || 24), behavior: still() ? 'instant' : 'smooth' }); open();
-  });
+  latch.addEventListener('click', open);
   // From Profile it can be a long way down: it opens once it is on the screen and the page stands still, so nobody misses it.
   const arrive = () => {
     const eye = new IntersectionObserver(([e]) => {
@@ -141,8 +152,10 @@
   document.querySelectorAll('a[href="#about"]').forEach(a => a.addEventListener('click', arrive));
   // The words on the right page can still change height while the book is shut.
   new ResizeObserver(() => { if (state === 'shut') tuck(1); }).observe(right);
-  // Only a change of width matters: phones also "resize" when their address bar slides away.
-  addEventListener('resize', () => { if (innerWidth === width) return; width = innerWidth; if (state === 'turning') lay(); else if (state === 'shut') pose ? prepare() : tuck(1); });
+  // Only a new size of the pages matters: phones also "resize" when their address bar slides away.
+  const measure = () => left.offsetWidth + 'x' + left.offsetHeight;
+  addEventListener('resize', () => { const now = measure(); if (now === size) return; size = now; if (state === 'turning') lay(); else if (state === 'shut') pose ? prepare() : tuck(1); });
+  size = measure();
   // Pause while it is turning: jump to the end of the turn.
   document.querySelector('.hush').addEventListener('click', () => { if (state === 'turning') lay(); });
 

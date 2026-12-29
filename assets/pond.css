@@ -82,8 +82,8 @@ html{scroll-padding-bottom:128px;}
 /* a paper tab that says what a click does */
 .unlatch span{position:absolute;left:calc(100% - 8px);top:13%;padding:.5em .8em .55em 1em;border-radius:0 .5em .5em 0;background:#fffaf0;color:var(--ink);font:500 calc(17px/var(--small))/1 var(--plain);white-space:nowrap;box-shadow:0 .2em .5em #1b270e59;transition:opacity .2s}.turning .unlatch span{opacity:0}
 @media(hover:hover){.opening .stage:not(.turning):has(.unlatch:hover){translate:0 -8px}.unlatch:hover span{background:#f9d3de}}
-@media(max-width:1199px){.stage{--small:.4}}@media(max-width:599px){.stage{--small:.62}.unlatch span{left:auto;right:-30px;top:5%;border-radius:.5em;font-size:calc(17px/var(--small))}}
-.right h2{margin-bottom:2px;font-size:clamp(35px,3.2vw,45px);line-height:1.15;color:#a5173f}
+@media(min-width:1000px){.stage{--small:.56}}@media(max-width:999px){.stage{--small:.4}}@media(max-width:599px){.stage{--small:.62}.unlatch span{left:auto;right:-30px;top:5%;border-radius:.5em;font-size:calc(17px/var(--small))}}
+.right h2{margin-bottom:2px;font-size:clamp(35px,3.2vw,45px);line-height:1.15;color:#a5173f}@media(min-width:1000px){.right h2{font-size:clamp(30px,min(3.2vw,5.2svh),45px)}}
 
 /* icon bar. The icons are painted like the fairy, brown ink and watercolor */
 .dock{position:fixed;z-index:29;left:50%;bottom:14px;translate:-50% 0;padding:9px 14px 7px;border-radius:16px;background:#fffcf4;box-shadow:0 0 0 1px #64122b2e,0 2px 3px #3a142026,0 12px 30px #3a14204d}

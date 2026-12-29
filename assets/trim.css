@@ -16,7 +16,7 @@
 @media(max-width:699px){.home .picked,.home .board h2{gap:9px}.home :is(.picked,.board h2,.so h3)::before,.home :is(.picked,.board h2,.so h3)::after{flex:0 1 60px;width:auto;margin-block:0;aspect-ratio:26/15;-webkit-mask-image:url(ascii-small.svg?v=5);mask-image:url(ascii-small.svg?v=5)}.home .so h3{gap:6px;white-space:nowrap}.home .so h3::before,.home .so h3::after{flex-basis:50px}}
 @media(max-width:349px){.home :is(.picked,.board h2,.so h3)::before,.home :is(.picked,.board h2,.so h3)::after{display:none}}
 /* the flourishes grow from the inside out: from the word, from the middle, from the corner of a folder. The left ones are mirrored, so one direction fits both sides */
-.anim .plot{--at:0% 50%;--full:142%;--plot:1.9s cubic-bezier(.45,.1,.5,1)}.anim .so .plot{--plot:1.2s ease-in-out}.anim .mail-line.plot{--plot:1.2s ease-in-out}.anim .sheet-in.plot{--at:8% 8%;--full:135%;--plot:1.7s .25s cubic-bezier(.45,.1,.5,1)}
+.anim .plot{--at:0% 50%;--full:142%;--plot:1.9s cubic-bezier(.45,.1,.5,1)}.anim .so .plot{--plot:1.2s ease-in-out}.anim .mail-line.plot{--plot:1.2s ease-in-out}
 .anim .plot:not(.drawn)::before,.anim .plot:not(.drawn)::after{clip-path:circle(0 at var(--at))}
 .anim .plot.drawn::before,.anim .plot.drawn::after{animation:plot var(--plot) backwards}@keyframes plot{from{clip-path:circle(0 at var(--at))}to{clip-path:circle(var(--full) at var(--at))}}
 /* the folder in the back waits, so its corners grow again when it comes to the front */

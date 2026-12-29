@@ -31,7 +31,7 @@ b,strong{color:var(--ink);font-weight:600}
 /* the one column */
 main,.links{width:min(920px,100vw - 330px);margin-left:max(284px,(100vw - 920px)/2 + 36px)}
 main{padding-top:112px}
-section{padding-top:150px}
+section{padding-top:72px}
 section>.eyebrow:first-child{border-top:1px solid var(--line);padding-top:28px}
 /* the facts already end with a line, so the first section needs neither its own line nor the big gap */
 .facts+section{padding-top:44px}.facts+section>.eyebrow:first-child{border-top:0;padding-top:0}
@@ -39,7 +39,7 @@ section>.eyebrow{max-width:none}.eyebrow{font-size:15px;color:var(--meta);margin
 h1,h2{font-family:var(--serif);font-weight:400;color:var(--ink);letter-spacing:-.018em;text-wrap:balance}
 h1{font-size:clamp(34px,3.3vw,44px);line-height:1.1;margin-top:44px;max-width:18em}
 h2{font-size:clamp(31px,3vw,40px);line-height:1.14;max-width:17.5em}
-h2.next{margin-top:120px}
+h2.next{margin-top:72px}
 h3{font-size:18px;line-height:1.4;font-weight:600;color:var(--ink)}
 section>p,.text{max-width:700px}
 h2+p,h2+.text{margin-top:24px}section>p+p{margin-top:16px}
@@ -63,14 +63,14 @@ h2+p,h2+.text{margin-top:24px}section>p+p{margin-top:16px}
 .shot{display:grid;place-items:center;aspect-ratio:1/1.14;padding:28px 24px}
 .shot>.tag,.trio .tag{position:absolute;left:18px;top:16px}
 .phone{position:relative;width:min(46%,204px);border:5px solid #17151c;border-radius:30px;overflow:hidden;background:#17151c;box-shadow:0 22px 44px -18px #17151c73;aspect-ratio:390/844}
-.phone img,.phone video{width:100%;height:100%;object-fit:cover;border-radius:24px}
+.phone img,.phone video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:24px}
 .butter{background:var(--butter)}.blush{background:var(--blush)}.sky{background:var(--sky)}.lilac{background:var(--lilac)}
 .dusk{background:linear-gradient(#e6dcec,#f5ddd3)}
 .flows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px 32px;margin-top:56px}
 .flows h3{margin-top:18px}.flows figcaption p{margin-top:2px}
 .trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;padding:64px 48px 52px}
 .trio>div{display:grid;justify-items:center;gap:20px;align-content:start}.trio .phone{width:min(100%,214px)}.trio>div>.tag{position:static;text-align:center}
-.row{display:grid;grid-template-columns:55fr 35fr;gap:10%;align-items:end;margin-top:48px}.row .panel{margin-top:0}.row.flip{grid-template-columns:35fr 55fr}
+.row{display:grid;grid-template-columns:55fr 35fr;gap:10%;align-items:center;margin-top:48px}.row .panel{margin-top:0}.row.flip{grid-template-columns:35fr 55fr}
 .fit img{width:100%}.grid4.plan tbody th{width:78%}
 .play{position:absolute;z-index:3;top:8px;right:8px;width:44px;height:44px;padding:0;border:0;background:none;cursor:pointer;display:grid;place-items:center}
 .play::before{content:"";width:30px;height:30px;border-radius:50%;background:#222c}
@@ -115,7 +115,7 @@ h2+p,h2+.text{margin-top:24px}section>p+p{margin-top:16px}
 .more ol{columns:2;column-gap:56px;counter-reset:r}.more ol li{counter-increment:r;break-inside:avoid;padding:7px 0 7px 28px;position:relative}.more ol li::before{content:counter(r);position:absolute;left:0;color:var(--meta)}
 .more table{width:100%;border-collapse:collapse;font-size:15px}.more td,.more th{padding:9px 6px;border-top:1px solid var(--line);text-align:center;font-weight:400;line-height:1.35}.more th:first-child{text-align:left;padding-left:0}.more thead th{border:0;font-size:13px;color:var(--meta);vertical-align:bottom}
 
-.links{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:0 24px;padding:190px 0 44px;font-size:15px}.links a{display:inline-flex;align-items:center;min-height:44px;color:var(--meta);text-decoration:none}.links a:hover{color:var(--accent)}
+.links{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:0 24px;padding:88px 0 44px;font-size:15px}.links a{display:inline-flex;align-items:center;min-height:44px;color:var(--meta);text-decoration:none}.links a:hover{color:var(--accent)}
 
 /* motion: blur to sharp, once */
 @media(prefers-reduced-motion:no-preference){
@@ -135,7 +135,7 @@ h2+p,h2+.text{margin-top:24px}section>p+p{margin-top:16px}
   .toc.open{display:block}.toc a{padding:11px 0;font-size:17px}
 }
 @media(max-width:700px){
-  section{padding-top:104px}h1{margin-top:30px}.top-row{flex-direction:column;align-items:stretch;margin-top:30px}h2.next{margin-top:88px}
+  section{padding-top:56px}h1{margin-top:30px}.top-row{flex-direction:column;align-items:stretch;margin-top:30px}h2.next{margin-top:56px}
   .panel,.duo,.row,.say,.gap{margin-top:36px}.pad{padding:20px 18px 26px}
   .facts{grid-template-columns:1fr 1fr;gap:24px 20px}.facts div:first-child{grid-column:1/-1}
   .cover{aspect-ratio:4/5}.cover .phone{right:auto;left:50%;transform:translateX(-50%)}.cover>img{object-position:34% 50%}
@@ -147,7 +147,7 @@ h2+p,h2+.text{margin-top:24px}section>p+p{margin-top:16px}
   .line{grid-template-columns:minmax(0,1fr);margin-top:22px;gap:22px}.line::before{left:6px;right:auto;top:6px;bottom:30px;width:1px;height:auto}.line li{padding:0 0 0 32px}.line i{position:absolute;left:0;margin-top:5px}.line b{margin-top:0}.ends{display:none}
   .collage{padding-top:112%}.collage img:nth-of-type(1){left:6%;top:12%;width:72%;height:40%}.collage img:nth-of-type(2){left:8%;top:47%;width:41%;height:46%}.collage img:nth-of-type(3){left:46%;top:40%;width:47%;height:49%}
   .frames{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 14px}.more ol{columns:1}.more table{display:block;overflow-x:auto}
-  .links{justify-content:flex-start;padding-top:120px}
+  .links{justify-content:flex-start;padding-top:64px}
 }
 
 /* additions for Lantern Library: wide screens, five-stop line, status table, the FLEX deck */
@@ -179,4 +179,13 @@ h2+p,h2+.text{margin-top:24px}section>p+p{margin-top:16px}
 @media(max-width:700px){
   .cover.sage .phone{left:50%;top:9%;height:82%}.cover.sage .phone.l{left:4%}.cover.sage .phone.r{left:96%}
   .cut{grid-template-columns:minmax(0,1fr);gap:18px}.cut .arrow{transform:rotate(90deg);margin-inline:auto}
+}
+/* a phone and a few words on one colored card, so nothing beside the picture is empty */
+.row.duet{grid-template-columns:1fr 1fr;gap:0;align-items:center}
+.duet .shot{background:none;overflow:visible;aspect-ratio:1/1.1;padding:36px 24px}
+.duet>div:not(.panel){padding:40px 56px 40px 8px;max-width:420px}.duet.flip>div:not(.panel){padding:40px 8px 40px 56px;justify-self:end}
+.duet h3{font-size:21px;margin-bottom:8px}.duet p{color:var(--ink)}
+@media(max-width:700px){
+  .row.duet{grid-template-columns:minmax(0,1fr)}.duet .shot{aspect-ratio:auto;padding:36px 18px 8px}
+  .duet>div:not(.panel),.duet.flip>div:not(.panel){padding:20px 22px 32px;max-width:none;justify-self:auto}
 }

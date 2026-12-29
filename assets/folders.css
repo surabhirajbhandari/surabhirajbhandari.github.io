@@ -15,13 +15,11 @@ margin-top:clamp(40px,4vw,60px);padding:clamp(38px,3.8vw,56px) 0 clamp(40px,4vw,
 .file{--stock:#e9bfc8;position:relative;padding:10px;border-radius:14px 20px 16px 16px;background:var(--grain),var(--stock);box-shadow:0 1px 0 #ffffff80 inset,0 2px 3px #3a142026,0 20px 38px #4a55304d}
 .file.blue-stock{--stock:#bdd0dd}.file+.file{margin-top:48px}
 .sheet-in{position:relative;border-radius:8px 14px 10px 10px;background:var(--sheet);padding:clamp(28px,3.4vw,46px) clamp(16px,4vw,56px) clamp(30px,3.8vw,54px);box-shadow:0 0 0 1px #8a5a6a1f,0 1px 5px #8a5a6a33 inset}
-/* ASCII corners on the paper and a paperclip over the edge of the folder */
-.sheet-in::before,.sheet-in::after{content:"";position:absolute;top:11px;left:11px;width:90px;height:90px;background:#b27381;-webkit-mask:url(ascii-corner.svg?v=5) 0 0/100% 100% no-repeat;mask:url(ascii-corner.svg?v=5) 0 0/100% 100% no-repeat;pointer-events:none}
-.sheet-in::after{left:auto;right:11px;scale:-1 1}.tech.sheet-in::before,.tech.sheet-in::after{background:#6d90b3}
+/* A paperclip over the edge of the folder */
+
 .file::before{content:"";position:absolute;z-index:2;top:-27px;right:116px;width:23px;height:65px;background:url(paperclip.svg) 0 0/100% 100% no-repeat;rotate:5deg;pointer-events:none}.ready .file[inert]::before{display:none}
 @media(max-width:999px){.file::before{right:30px}}
-@media(max-width:899px){.file::before{display:none}.sheet-in::before,.sheet-in::after{top:9px;left:9px;width:66px;height:66px}.sheet-in::after{left:auto;right:9px}}
-@media(max-width:699px){.sheet-in.sheet-in.sheet-in{padding-top:74px}}
+@media(max-width:899px){.file::before{display:none}}
 .jot{max-width:none;font:400 19px/1.5 var(--plain);text-align:center;text-wrap:balance;color:var(--ink)}
 
 /* two tabs side by side: Design on the left and open first, Engineering right beside it */

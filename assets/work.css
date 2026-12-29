@@ -33,22 +33,19 @@
 .school .courses{display:block;columns:2;column-gap:clamp(20px,3vw,36px)}.school .courses li{break-inside:avoid;padding-bottom:5px}
 .courses{gap:5px;margin-top:8px}.courses li{font-size:16px;line-height:1.45}.courses li::before{top:.52em}
 
-/* Skills: the tools with their logos, then the other skills with small drawings, only the name under each. All pictures are in skills.svg, 8 in a row; --x and --y say which one, --n is the place in the pop-in, --c how many stand side by side */
-.kits{display:grid;grid-template-areas:"d m" "e a" "w w";grid-template-columns:minmax(0,6fr) minmax(0,4fr);row-gap:clamp(34px,3.4vw,44px);padding:clamp(38px,3.8vw,52px) clamp(12px,2.4vw,30px) clamp(32px,3.4vw,46px);text-align:center}
-.g-design{grid-area:d;--c:4}.g-pm{grid-area:m;--c:3}.g-data{grid-area:e;--c:6}.g-ai{grid-area:a;--c:4}.g-ways{grid-area:w;--c:6}
-/* a stitched line between the groups that stand side by side, and one over the last group */
-.g-pm,.g-ai{border-left:1.5px dashed #dccbb2}.g-ways{padding-top:clamp(28px,3vw,38px);border-top:1.5px dashed #dccbb2}
-.kit{display:flex;flex-wrap:wrap;justify-content:center;gap:22px 0;margin-top:18px}.kit li{box-sizing:border-box;width:calc(100%/var(--c) - .1px);padding:0 3px;font-size:15px;line-height:1.3;font-weight:500;text-wrap:balance}.g-ai li{padding:0;font-size:14.5px;letter-spacing:-.01em;white-space:nowrap}
-.chip{display:grid;place-items:center;width:68px;height:68px;margin:0 auto 10px;border-radius:50%;background:#fff;box-shadow:0 0 0 1px #3a14200f,0 1px 2px #3a14202b,0 6px 12px -3px #5a2f3c3d}
-.chip i{width:40px;height:40px;background:url(skills.svg?v=6) calc(var(--x)*-50px - 5px) calc(var(--y)*-50px - 5px)/400px 250px no-repeat}
-/* they pop in once, one by one. Pointing at one makes it wiggle */
-.anim .kit li.see.in{animation:pop .6s calc(var(--n)*45ms) cubic-bezier(.3,1.6,.5,1) backwards}@keyframes pop{from{opacity:0;scale:.3;rotate:-16deg}}
-@media(hover:hover){.anim:not(.quiet) .kit li:hover i{animation:wiggle .6s ease-in-out}}@keyframes wiggle{20%{rotate:-14deg;scale:1.12}50%{rotate:11deg;scale:1.12}80%{rotate:-5deg}}
-@media(max-width:900px){.kits{grid-template-areas:"d m" "e e" "a a" "w w";grid-template-columns:repeat(2,minmax(0,1fr))}.g-ai{border-left:0}.g-ai{--c:7}
+/* Skills: one row for each group, its name on the left, then every skill with its picture beside the name, all in the same four columns. Pictures are in skills.svg, 8 in a row; --x and --y say which one */
+.skillset{padding:clamp(8px,1vw,14px) clamp(20px,3.6vw,52px)}
+.sk-row{display:grid;grid-template-columns:190px minmax(0,1fr);gap:0 clamp(16px,2.4vw,32px);align-items:start;padding-block:clamp(20px,2.1vw,27px)}.sk-row+.sk-row{border-top:1.5px solid #e9dcc6}
+.board .sk-row h3{padding-top:5px;font-size:20px}
+.sk-row ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 14px}.sk-row li{display:flex;align-items:center;gap:11px;min-height:34px;font-size:17px;line-height:1.25;font-weight:500}
+.sk-row i{--s:30px;flex:none;width:var(--s);height:var(--s);background:url(skills.svg?v=6) calc(var(--x)*var(--s)*-1.25 - var(--s)*.125) calc(var(--y)*var(--s)*-1.25 - var(--s)*.125)/calc(var(--s)*10) calc(var(--s)*6.25) no-repeat}
+@media(min-width:901px) and (max-width:1100px){.sk-row{grid-template-columns:160px minmax(0,1fr)}.sk-row li{font-size:16px}}
+@media(max-width:900px){.sk-row{grid-template-columns:minmax(0,1fr);row-gap:12px}.sk-row ul{grid-template-columns:repeat(4,minmax(0,1fr))}.board .sk-row h3{padding:0}
 .job h3{font-size:17.5px}.job summary{grid-template-columns:minmax(0,1fr) 20px}.job .when{grid-area:2/1;margin-top:3px}.job summary::after{grid-area:1/2}}
 @media(max-width:760px){
 .marks{gap:9px;max-width:380px;margin-top:24px}.mark{padding:7px}.mark.drexel{padding:7px 11px}.job-in{padding-right:0}.job h3{font-size:18px}
-.school{grid-template-columns:minmax(0,1fr);gap:12px}.crest{width:auto;height:54px;margin:0;justify-self:start}.school .courses{columns:1}.kits{grid-template-areas:"d" "m" "e" "a" "w";grid-template-columns:minmax(0,1fr);row-gap:30px}.g-pm{border-left:0}.g-data,.g-ai{--c:4}.g-ways{--c:3}.kit{gap:18px 0;margin-top:14px}.kit li{padding:0;font-size:14px}.g-ai li{white-space:normal}.anim .kit li.see.in{animation-delay:calc(var(--p)*70ms)}.chip{width:60px;height:60px;margin-bottom:8px}
+.school{grid-template-columns:minmax(0,1fr);gap:12px}.crest{width:auto;height:54px;margin:0;justify-self:start}.school .courses{columns:1}
+.skillset{padding-inline:20px}.sk-row ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px}.sk-row li{gap:9px;font-size:16px}.sk-row i{--s:27px}
 }
 @media(prefers-reduced-motion:reduce){.mark,.job summary::after{transition:none}}.quiet .mark,.quiet .job summary::after{transition:none}
-@media(max-width:360px){.kit li,.g-ai li{font-size:12.5px}}
+@media(max-width:360px){.skillset{padding-inline:14px}.sk-row ul{column-gap:8px}.sk-row li{gap:7px;font-size:14.5px}.sk-row i{--s:22px}}
