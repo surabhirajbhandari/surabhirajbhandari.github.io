@@ -6,14 +6,14 @@ html{scroll-padding-bottom:128px;}
 /* section titles */
 .home h2{font:500 clamp(40px,4.7vw,64px)/1.06 var(--serif);letter-spacing:.01em}
 
-/* intro */
-.hero{position:relative;display:grid;min-height:max(560px,100vh);min-height:max(560px,100svh);padding:calc(var(--bar) + 16px) var(--gut) 132px;background:linear-gradient(#16383a,#2c6059 55%,#558676);color:#fff6e4;overflow:hidden;isolation:isolate}
+/* intro. --shoal: extra water below the first screen, where the shore begins, so that screen is all water */
+.hero{position:relative;display:grid;--shoal:calc(var(--hem)*.675);min-height:calc(max(560px,100vh) + var(--shoal));min-height:calc(max(560px,100svh) + var(--shoal));padding:calc(var(--bar) + 16px) var(--gut) 132px;grid-template-rows:minmax(0,1fr) var(--shoal);background:linear-gradient(#16383a,#2c6059 55%,#558676);color:#fff6e4;overflow:hidden;isolation:isolate}
 .hero canvas{z-index:-1}
-/* the water melts into the cream of Projects, right below it. --melt is how far that takes; the title already stands on the light part */
-.hero+.wrap{position:relative;display:flow-root}.hero+.wrap>.garden{--melt:clamp(300px,42vh,400px);margin-top:0;padding-top:calc(var(--melt)*.56);scroll-margin-top:calc(var(--melt)*-.42)}
-.garden::before{top:-2px;background:linear-gradient(#558676,#6b9786 10%,#8fb1a0 24%,#b7cebe 40%,#d6e3d7 57%,#eaeee0 77%,#f5f1e4) 0 0/100% var(--melt) no-repeat,linear-gradient(#f5f1e4,#f5f1e4) 0 calc(var(--melt) - 1px)/100% 100% no-repeat}
+/* the water ends in a soft wave (vine-shore.svg) and the vine grows along it. The lowest point of the wave lies on the lower edge of the water */
+.hero+.wrap{position:relative;display:flow-root}.hero+.wrap>.garden{margin-top:0;padding-top:calc(var(--hem)*.26 + var(--under));scroll-margin-top:calc(24px - var(--hem)*.26 - var(--under))}
+.hero+.wrap::before{content:"";position:absolute;left:calc(50% - 50vw);width:100vw;top:calc(var(--hem)*-.675);height:var(--hem);background:url(vine-lotus-a.webp) 50% 0/auto var(--hem) no-repeat,var(--vine) 50% 0/auto var(--hem) repeat-x,url(vine-shore.svg?v=1) 50% 0/auto var(--hem) repeat-x;pointer-events:none;transition:opacity .8s}.gate .hero+.wrap::before{opacity:0}
 /* the notebook lies at the end, between Beyond Class and the typewriter, on very light sage */
-.me{position:relative;display:flow-root;padding-bottom:clamp(24px,3vw,48px)}.me::before{content:"";position:absolute;z-index:-1;inset:0 auto 0 calc(50% - 50vw);width:100vw;background:linear-gradient(#f7f0e2,var(--sage) 180px)}
+.me{position:relative;display:flow-root;padding-bottom:var(--over)}.me::before{content:"";position:absolute;z-index:-1;inset:0 auto 0 calc(50% - 50vw);width:100vw;background:url(vine-lotus-e.webp) 50% 0/auto var(--hem) no-repeat,var(--vine) 50% 0/auto var(--hem) repeat-x}
 .hero :focus-visible{outline-color:#ffd3df}
 /* The first screen, after her own picture of December 28, 2026: her name on an arch over the lotus, all words centered below it, on the dark water.
    Two fonts: Fleur De Leah for the greeting and “Product Designer and Engineer”, Fraunces for all the rest. --arc is the width of the arch, --k is one pixel of a 1440 by 900 design.
@@ -29,7 +29,7 @@ html{scroll-padding-bottom:128px;}
 /* the second half of a sentence moves down as one piece */
 @media(min-width:350px){.how span{display:inline-block}}
 /* one row for each degree */
-.who span{display:block;text-wrap:balance}
+.who span{display:block;text-wrap:balance}.who :is(b,i){font-weight:400;font-style:normal}
 /* small dotted curls hold the two degrees together from both sides (ascii-degree.svg, drawn by mockups/curls.rb) */
 .hello-in .who{position:relative;width:fit-content;margin-inline:auto}
 .who::before,.who::after{content:"";position:absolute;top:50%;left:calc(100% + .7em);height:3.7em;aspect-ratio:70/112;translate:0 -50%;background:url(ascii-degree.svg?v=1) 50%/contain no-repeat;pointer-events:none}.who::before{left:auto;right:calc(100% + .7em);scale:-1 1}
@@ -55,9 +55,12 @@ html{scroll-padding-bottom:128px;}
 .hero{padding:0}
 .hello-in{--k:min(100vw/1440,(100svh - 108px)/792,1.6px);--arc:calc(var(--k)*1040);align-self:start;align-content:start;height:calc(var(--k)*792);margin-top:calc((100svh - 108px - var(--k)*792)*.42);padding-top:calc(var(--k)*45)}
 .seat{width:calc(var(--k)*236);margin-top:calc(var(--k)*-52)}
-.hello-in .say{margin-top:calc(var(--k)*30);font-size:calc(var(--k)*80)}.hello-in .how{margin-top:calc(var(--k)*28);font-size:max(17px,var(--k)*26);line-height:1.35;white-space:nowrap}
-.hello-in .who{max-width:none;margin-top:calc(var(--k)*22);font-size:max(16px,var(--k)*22);line-height:1.5;text-wrap:balance}
-.hello-in .seeks{margin-top:calc(var(--k)*26);font-size:max(16px,var(--k)*22)}.seeks br{display:none}}
+/* laptops: the title in Fraunces, the two degrees side by side with the school below, so it doesn't read like a paragraph */
+.hello-in .say{margin-top:calc(var(--k)*34);font:400 calc(var(--k)*62)/1.1 var(--title);letter-spacing:-.012em;word-spacing:0;-webkit-text-stroke:0}
+.hello-in .how{margin-top:calc(var(--k)*12);font-size:max(17px,var(--k)*26);line-height:1.35;white-space:nowrap}
+.hello-in .who{display:grid;grid-template-columns:auto auto;column-gap:calc(var(--k)*56);max-width:none;margin-top:calc(var(--k)*42);font-size:max(15px,var(--k)*19);line-height:1.5;white-space:nowrap}.who b{display:block}.who b:first-child{font-weight:500}.who i{display:none}
+.hello-in .seeks{max-width:none;margin-top:calc(var(--k)*40);font-size:max(15.5px,var(--k)*21);white-space:nowrap}.seeks br{display:none}}
+@media(min-width:800px) and (max-width:920px) and (min-height:560px) and (orientation:landscape){.hello-in .seeks{font-size:14px}}
 .home .hush{right:auto;left:16px}.home .tidy{font-family:var(--plain);font-weight:500}.home .hush,.home .dock a,.home .top li a{font-family:var(--title);font-weight:400}
 
 /* A first visit: only the closed lotus, waiting for a tap (.gate). Her name, Resume, LinkedIn and Email stay in reach at the top.
@@ -77,26 +80,30 @@ html{scroll-padding-bottom:128px;}
 .hello-in h1:focus{outline:0}
 
 /* the notebook lies shut and small near the end of the page, and grows as it opens. --shut goes from 1 to 0 */
-.stage{--small:.42;margin-top:clamp(56px,6vw,84px);scroll-margin-top:0}
-.opening .stage{scale:calc(1 - var(--shut,1)*(1 - var(--small)));rotate:calc(var(--shut,1)*-3deg);transform-origin:50% 0;opacity:0;transition:opacity .7s,translate .35s cubic-bezier(.3,1.4,.5,1)}.opening .stage:has(.set){opacity:1}
+.stage{--small:.42;margin-top:calc(var(--hem) + var(--under));scroll-margin-top:0}
+.opening .stage{--near:calc(1 - var(--shut,1)*(1 - var(--small)));--thin:calc(1 - var(--shut,1)*(1 - var(--slim,1)));scale:calc(var(--near)*var(--thin)) var(--near);rotate:calc(var(--shut,1)*-3deg);transform-origin:50% 0;opacity:0;transition:opacity .7s,translate .35s cubic-bezier(.3,1.4,.5,1)}.opening .stage:has(.set){opacity:1}
 /* a paper tab that says what a click does */
+/* shut it is slim (--slim, notebook.js) and gets wider as it opens; the carving and the tab keep their shape while shut. Fixed, not following the turn: that would redraw every slice on every frame */
+.opening .front img{scale:calc(1/var(--slim,1)) 1}.opening .unlatch span{scale:calc(1/var(--slim,1)) 1;transform-origin:0 50%}
 .unlatch span{position:absolute;left:calc(100% - 8px);top:13%;padding:.5em .8em .55em 1em;border-radius:0 .5em .5em 0;background:#fffaf0;color:var(--ink);font:500 calc(17px/var(--small))/1 var(--plain);white-space:nowrap;box-shadow:0 .2em .5em #1b270e59;transition:opacity .2s}.turning .unlatch span{opacity:0}
 @media(hover:hover){.opening .stage:not(.turning):has(.unlatch:hover){translate:0 -8px}.unlatch:hover span{background:#f9d3de}}
-@media(min-width:1000px){.stage{--small:.56}}@media(max-width:999px){.stage{--small:.4}}@media(max-width:599px){.stage{--small:.62}.unlatch span{left:auto;right:-30px;top:5%;border-radius:.5em;font-size:calc(17px/var(--small))}}
-.right h2{margin-bottom:2px;font-size:clamp(35px,3.2vw,45px);line-height:1.15;color:#a5173f}@media(min-width:1000px){.right h2{font-size:clamp(30px,min(3.2vw,5.2svh),45px)}}
+@media(min-width:720px){.stage{--small:.8}}@media(max-width:719px){.stage{--small:.52}}@media(max-width:599px){.stage{--small:.62}.unlatch span{left:auto;right:-30px;top:5%;border-radius:.5em;font-size:calc(17px/var(--small))}}
+.right h2{margin-bottom:2px;font-size:clamp(35px,3.2vw,45px);line-height:1.15;color:#a5173f}@media(min-width:720px){.right h2{font-size:clamp(30px,min(3.2vw,5.2svh),45px)}}
 
-/* icon bar. The icons are painted like the fairy, brown ink and watercolor */
-.dock{position:fixed;z-index:29;left:50%;bottom:14px;translate:-50% 0;padding:9px 14px 7px;border-radius:16px;background:#fffcf4;box-shadow:0 0 0 1px #64122b2e,0 2px 3px #3a142026,0 12px 30px #3a14204d}
-.dock ul{display:flex;gap:clamp(2px,.8vw,10px)}
-.dock a{display:grid;justify-items:center;gap:3px;width:90px;padding:4px 0 3px;border-radius:14px;color:#3a1420;text-decoration:none;font:550 14px/1.35 "Source Serif 4",Georgia,serif}
-.dock a>img,.mini{width:50px;height:50px;filter:drop-shadow(0 2px 2px #3a142033);transition:translate .28s cubic-bezier(.3,1.7,.5,1),scale .28s cubic-bezier(.3,1.7,.5,1),rotate .28s;transform-origin:50% 100%}
-.mini{display:block;padding:4px 4px 9px;background:#fff;rotate:-4deg}.mini img{width:100%;height:100%;object-fit:cover}
-.dock span{padding:0 8px;border-radius:6px;white-space:nowrap}.dock a:hover{color:#3a1420}.dock a:hover>img,.dock a:hover .mini{translate:0 -7px;scale:1.14}
-.dock [aria-current] span{background:#f9dbe3;color:var(--wine)}.dock a:focus-visible{outline-color:#a5173f;outline-offset:1px}
+/* icon bar: a plain light bar with flat, simple icons, drawn in index.html. A small dot marks the section you are in */
+.dock{position:fixed;z-index:29;left:50%;bottom:14px;translate:-50% 0;padding:10px 16px 8px;border-radius:24px;background:linear-gradient(#fff,#fcfdfa);box-shadow:0 0 0 1px #3a42221a,0 1px 2px #2f3a231f,0 12px 28px #2f3a2333}
+.dock ul{display:flex;gap:clamp(0px,.5vw,6px)}
+.dock a{position:relative;display:grid;justify-items:center;gap:4px;width:88px;padding:3px 0 7px;border-radius:14px;color:#1f1a17;text-decoration:none;font:550 14px/1.35 "Source Serif 4",Georgia,serif}
+.ic{display:block;box-sizing:border-box;width:50px;height:50px;transition:translate .28s cubic-bezier(.3,1.5,.5,1)}.ic svg,.ic img{display:block;width:100%;height:100%;object-fit:cover}
+.ic.tile{overflow:hidden;border-radius:14px;background:#e9f1e2;box-shadow:inset 0 0 0 1px #3a42221a,0 1px 3px #2f3a2326}
+.ic.tile img{scale:1.42;transform-origin:56% 24%}
+.dock span{white-space:nowrap}.dock a:hover{color:#1f1a17}.dock a:hover .ic{translate:0 -4px}
+.dock a::after{content:"";position:absolute;left:50%;bottom:-1px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--wine);scale:0;transition:scale .2s}.dock [aria-current]{color:var(--wine)}.dock [aria-current]::after{scale:1}
+.dock a:focus-visible{outline-color:#a5173f;outline-offset:1px}
 @media(max-width:1020px){.hush{bottom:16px;width:44px;padding:0;justify-content:center}.hush span{display:none}}
 
 @media(max-width:760px){
 .hero{padding:calc(var(--bar) + 12px) 20px 112px}
-.dock{bottom:8px;padding:6px 6px 5px}.dock ul{gap:0}.dock a{width:clamp(58px,18vw,82px);font-size:12.5px}.dock span{padding:0 3px}.dock a>img,.mini{width:42px;height:42px}
+.dock{bottom:8px;padding:7px 6px 6px;border-radius:21px}.dock ul{gap:0}.dock a{width:clamp(57px,18vw,80px);font-size:12.5px}.ic{width:42px;height:42px}.ic.tile{border-radius:12px}
 .home .hush{left:10px;bottom:104px}
 }

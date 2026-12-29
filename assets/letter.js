@@ -34,7 +34,7 @@
   }
 
   /* ---------- opened big ---------- */
-  const NAMES = { momo: 'Momo', lotus: 'Lotus', pup: 'Puppy', fairy: 'Fairy', peak: 'Mountain', matcha: 'Matcha', heart: 'Heart', berry: 'Strawberry' };
+  const NAMES = { momo: 'Momo', star: 'Star', lotus: 'Lotus', fairy: 'Fairy', teddy: 'Teddy', bow: 'Bow', sushi: 'Sushi', matcha: 'Matcha', pup: 'Puppy', heart: 'Heart', peak: 'Mountain', berry: 'Strawberry' };
   let big, press, text, feed, paper, sheet, say, stuck = [], typing = 0, art;
   const $ = q => big.querySelector(q);
 
@@ -96,7 +96,7 @@
 
   /* ---------- stickers ---------- */
   // their drawings, as pictures that a canvas can use too
-  const drawings = () => art ||= fetch('assets/pixels.svg').then(r => r.text()).then(t => { const doc = new DOMParser().parseFromString(t, 'image/svg+xml'); return Object.fromEntries(Object.keys(NAMES).map(n => { const s = doc.getElementById(n); return [n, 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="${s.getAttribute('viewBox')}" shape-rendering="crispEdges">${s.innerHTML}</svg>`)]; })); });
+  const drawings = () => art ||= fetch('assets/pixels.svg?v=3').then(r => r.text()).then(t => { const doc = new DOMParser().parseFromString(t, 'image/svg+xml'); return Object.fromEntries(Object.keys(NAMES).map(n => { const s = doc.getElementById(n); return [n, 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="${s.getAttribute('viewBox')}" shape-rendering="crispEdges">${s.innerHTML}</svg>`)]; })); });
   const on = (x, y) => { const r = paper.getBoundingClientRect(), f = feed.getBoundingClientRect(); return x > r.left && x < r.right && y > Math.max(r.top, f.top) && y < Math.min(r.bottom, f.bottom); };
   const wide = () => paper.offsetWidth * .17;
   // x and y are the middle of the sticker, in parts of the paper’s width

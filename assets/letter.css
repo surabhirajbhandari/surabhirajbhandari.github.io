@@ -17,9 +17,9 @@
 
 /* ---------- on the page ---------- */
 /* her email address above the paper, in the reading font (the 1 of Fraunces looks like an l), with the same dotted curls as “Connect on socials” */
-.home .letters{padding-top:clamp(92px,8vw,112px)}
+.home .letters{padding-top:calc(var(--hem) + var(--under))}
 .home .foot .mail-line{display:flex;align-items:center;justify-content:center;gap:clamp(8px,1.2vw,16px);max-width:none;margin:0 0 clamp(16px,2vw,28px);font:600 clamp(26px,2.75vw,37px)/1.2 var(--plain);letter-spacing:.02em}
-.mail-line a{padding:6px 4px;color:var(--ink);text-decoration:none;white-space:nowrap;transition:color .2s}.home .foot .mail-line a:hover{color:#8a1c45}
+.mail-line a{padding:6px 4px;color:#3a1420;text-decoration:none;white-space:nowrap;transition:color .2s}.home .foot .mail-line a:hover{color:#8a1c45}
 .mail-line::before,.mail-line::after{content:"";flex:none;width:clamp(46px,5.4vw,78px);aspect-ratio:26/15;background:#5f7047;-webkit-mask:url(ascii-small.svg?v=5) 50%/100% 100% no-repeat;mask:url(ascii-small.svg?v=5) 50%/100% 100% no-repeat}.mail-line::before{scale:-1 1}
 @media(max-width:359px){.home .foot .mail-line{font-size:23px;gap:6px}.mail-line::before,.mail-line::after{width:36px}}
 .home .letters{padding-bottom:132px}.letters .wrap{display:grid;justify-items:center}
@@ -31,13 +31,11 @@
 .home .letters .btn:hover,.lt .btn:hover{background:#66733f;color:#fff}.letters .btn:active,.lt .btn:active{scale:.97}.home .letters .btn:focus-visible{outline:3px solid #a5173f;outline-offset:3px}
 .letters .tw.away{visibility:hidden}
 
-/* her profiles, on round typewriter keys */
-.so{margin-top:26px;text-align:center}.home .so h3{margin:0;font:500 26px/1.2 var(--title);color:var(--ink)}
-.so ul{display:flex;flex-wrap:wrap;justify-content:center;gap:10px clamp(6px,2.4vw,26px);margin:14px 0 0;padding:0;list-style:none}.so li[hidden]{display:none}
-.home .so a{display:grid;justify-items:center;gap:11px;min-width:76px;font:500 16px/1.2 "Source Serif 4",Georgia,serif;color:#3a4222;text-decoration:none}
-.so-key{display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:radial-gradient(circle at 38% 28%,#fffefa,#f6efe0 62%,#e6dac3);box-shadow:0 0 0 3px #8f9b7b,0 0 0 4.5px #6f7c5b,0 7px 0 1px #65724f,0 12px 12px 1px #2f3a2359;color:var(--ink);transition:translate .12s,box-shadow .12s}.so-key svg{display:block;width:26px;height:26px;overflow:visible}
-.home .so a:hover{color:var(--wine)}.so a:hover .so-key{translate:0 2px;box-shadow:0 0 0 3px #8f9b7b,0 0 0 4.5px #6f7c5b,0 5px 0 1px #65724f,0 9px 10px 1px #2f3a2359}.so a:active .so-key{translate:0 6px;box-shadow:0 0 0 3px #8f9b7b,0 0 0 4.5px #6f7c5b,0 1px 0 1px #65724f,0 3px 4px 1px #2f3a2359}
-.so a:focus-visible{outline:3px solid #a5173f;outline-offset:8px;border-radius:10px}@media(prefers-reduced-motion:reduce){.so-key{transition:none}}.quiet .so-key{transition:none}
+/* her other profiles, in words only: icons here looked like the icon bar right below */
+.home .foot .so{max-width:none;margin:clamp(22px,2.4vw,32px) 0 0;text-align:center;text-wrap:balance;font:500 clamp(23px,2.2vw,31px)/1.3 var(--title);color:#3a1420}
+.so a{display:inline-block;padding:6px 1px;color:#8a1c45;text-decoration:underline;text-decoration-color:#d99bb0;text-decoration-thickness:2px;text-underline-offset:6px;transition:color .2s,text-decoration-color .2s}.home .foot .so a:hover{color:#64122b;text-decoration-color:currentColor}.so a:focus-visible{outline:3px solid #a5173f;outline-offset:2px;border-radius:6px}
+/* two lines on tablets and phones: the fairy stands at the right */
+@media(max-width:999px){.so>span{display:block}.home .foot .so{font-size:clamp(16px,5.2vw,25px)}.so a{padding:11px 0}}
 
 /* ---------- opened big ---------- */
 html:has(.lt[open]){overflow:hidden}
@@ -45,7 +43,7 @@ html:has(.lt[open]){overflow:hidden}
 .lt [hidden]{display:none!important}
 .lt-back{position:absolute;inset:0;background:radial-gradient(90% 70% at 50% 34%,#eff4e6,#dbe5cd)}
 /* the whole machine shows, so its width follows the height of the window. --see: how much of it is above the lower edge */
-.lt{--w:min(700px,75svh);--see:calc(var(--w)*.771 + 10px)}
+.lt{--w:min(700px,75svh,100vw - 330px);--see:calc(var(--w)*.771 + 10px)}
 .lt .tw{--w:inherit;position:absolute;left:50%;bottom:calc(var(--see) - var(--w)*.771);margin-left:calc(var(--w)/-2);height:calc(100% - var(--see) + var(--w)*.771);transform-origin:0 0}
 .lt .tw-m{position:absolute;left:0;bottom:0;width:100%}/* only the keys catch clicks: the box around them also lies over the paper */
 .lt .tw-keys i{pointer-events:auto;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none}
@@ -56,13 +54,13 @@ html:has(.lt[open]){overflow:hidden}
 .lt-sign{display:flex;align-items:baseline;gap:10px;font:400 17px/1.4 "Courier Prime",Courier,monospace;color:#5e3a43}.lt-sign input{flex:1;min-width:0;min-height:44px;box-sizing:border-box;padding:4px 2px;border:0;border-bottom:1px dashed #64122b80;border-radius:0;background:none;font:inherit;color:#2f1119}.lt-sign input:focus-visible{outline:none;border-bottom:2px solid #a5173f}.lt-sign input[aria-invalid=true]{border-bottom:2px solid #a5173f;background:#fbe3e6}
 .lt-shut{position:absolute;z-index:4;left:20px;top:16px;min-height:44px;padding:0 20px;border:0;border-radius:22px;background:#fffaf0;box-shadow:0 1px 3px #3a142033;font:500 16.5px/1 var(--plain);color:var(--wine);cursor:pointer}.lt-shut:hover{background:#fbe9ea}.lt :is(.lt-shut,.btn):focus-visible{outline:3px solid #a5173f;outline-offset:3px}
 .lt-side{position:absolute;z-index:4;left:calc(50% + var(--w)/2 + 22px);top:max(84px,calc(50% - 330px));display:grid;gap:22px;justify-items:center}
-.lt-pack{position:relative;display:grid;grid-template-columns:repeat(2,68px);gap:10px 16px;padding:26px 20px 16px;border-radius:5px;background:linear-gradient(118deg,transparent 30%,#fff 44%,transparent 58%),#f9f7f1;box-shadow:0 1px 2px #3a1f0a59,0 14px 22px -10px #3a1f0a66;rotate:1.5deg}
+.lt-pack{position:relative;display:grid;grid-template-columns:repeat(3,64px);gap:12px;padding:24px 22px 20px;border-radius:5px;background:linear-gradient(118deg,transparent 30%,#fff 44%,transparent 58%),#f9f7f1;box-shadow:0 1px 2px #3a1f0a59,0 14px 22px -10px #3a1f0a66;rotate:1.5deg}
 .lt-pack p{grid-column:1/-1;margin:0;font:500 18.5px/1.2 var(--title);text-align:center;color:var(--wine)}
-.lt-pack button{width:68px;height:68px;padding:0;border:0;border-radius:12px;background:none;cursor:grab;touch-action:none}.lt-pack button:focus-visible,.lt-stuck:focus-visible{outline:3px solid #a5173f;outline-offset:2px}.lt-pack button:active{cursor:grabbing}
+.lt-pack button{width:64px;height:64px;padding:0;border:0;border-radius:12px;background:none;cursor:grab;touch-action:none}.lt-pack button:focus-visible,.lt-stuck:focus-visible{outline:3px solid #a5173f;outline-offset:2px}.lt-pack button:active{cursor:grabbing}
 .lt-stuck{position:absolute;z-index:2;width:17%;aspect-ratio:1;padding:0;border:0;border-radius:12px;background:none;cursor:grab;touch-action:none}.lt-stuck.held{cursor:grabbing}.lt-stuck img{display:block;width:100%;height:100%;filter:drop-shadow(0 1px 1px #3a1f0a59);pointer-events:none}
 .lt-say{position:absolute;z-index:5;left:50%;bottom:22px;translate:-50% 0;width:max-content;max-width:min(560px,100vw - 32px);box-sizing:border-box;margin:0;padding:12px 20px;border-radius:14px;background:#4b2030;color:#fff;font:500 17px/1.4 "Source Serif 4",Georgia,serif;text-align:center;box-shadow:0 10px 24px -8px #3a142080}.lt-say:empty{display:none}.lt-say button{min-height:44px;margin:0 0 0 8px;padding:0 6px;border:0;background:none;font:inherit;font-weight:500;color:#fff;text-decoration:underline;text-underline-offset:4px;cursor:pointer}.lt-say button:focus-visible{outline:2px solid #fff}
 .lt.sent .lt-pack{visibility:hidden}
-@media(max-width:1199px){.lt-side{left:auto;right:24px}.lt .tw{margin-left:calc(var(--w)/-2 - 90px)}}
+@media(max-width:1279px){.lt-side{left:auto;right:24px}.lt .tw{margin-left:calc(var(--w)/-2 - 120px)}}
 /* phones and tablets: stickers in a row under the buttons, the sides of the machine run off the screen */
 @media(max-width:899px){.lt{--w:min(700px,68svh,116vw)}.lt .tw{margin-left:calc(var(--w)/-2)}.lt-feed{top:124px}
 .lt-side{left:0;right:0;top:14px;display:block}.lt-side .btn{position:absolute;right:16px;top:0;min-height:44px;font-size:17px}.lt-shut{left:16px;top:14px}

@@ -2,9 +2,8 @@
 .garden{--rose:#c23a68;
 --sheet:#fffaf0;
 --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .22 0 0 0 0 .2 0 0 0 .55 -.2'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
-margin-top:clamp(40px,4vw,60px);padding:clamp(38px,3.8vw,56px) 0 clamp(40px,4vw,60px)}
+margin-top:clamp(40px,4vw,60px);padding:clamp(38px,3.8vw,56px) 0 var(--over)}
 /* a linen runner, edge to edge. The sage above melts into it */
-.garden::before{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:calc(50% - 50vw);width:100vw;background:linear-gradient(#f5f1e400,#f5f1e4 180px)}
 
 /* title */
 .home .picked{display:flex;align-items:center;justify-content:center;gap:.26em;font-size:clamp(46px,5.6vw,78px);color:var(--ink)}
@@ -20,7 +19,7 @@ margin-top:clamp(40px,4vw,60px);padding:clamp(38px,3.8vw,56px) 0 clamp(40px,4vw,
 .file::before{content:"";position:absolute;z-index:2;top:-27px;right:116px;width:23px;height:65px;background:url(paperclip.svg) 0 0/100% 100% no-repeat;rotate:5deg;pointer-events:none}.ready .file[inert]::before{display:none}
 @media(max-width:999px){.file::before{right:30px}}
 @media(max-width:899px){.file::before{display:none}}
-.jot{max-width:none;font:400 19px/1.5 var(--plain);text-align:center;text-wrap:balance;color:var(--ink)}
+.jot{max-width:none;font:400 14.5px/1.55 "IBM Plex Mono",ui-monospace,Menlo,monospace;text-align:center;text-wrap:balance;color:#74414f}
 
 /* two tabs side by side: Design on the left and open first, Engineering right beside it */
 .desk.ready{padding-top:70px}
@@ -61,8 +60,9 @@ margin-top:clamp(40px,4vw,60px);padding:clamp(38px,3.8vw,56px) 0 clamp(40px,4vw,
 .look .wide{width:84%;left:8%;top:50%;translate:0 -50%;border-radius:8px}
 .home .entry h3{margin-top:14px;font:500 clamp(25px,2.2vw,29px)/1.18 var(--serif);letter-spacing:.005em;color:var(--ink)}
 /* Source Serif, from Subi's Toss a Wish card in Figma */
-.entry .sub{margin-top:5px;font:600 15px/1.6 "Source Serif 4",Georgia,serif;color:var(--ink)}
-.entry .what{margin-top:16px;font:400 clamp(18px,1.32vw,19px)/1.4 "Source Serif 4",Georgia,serif;color:var(--ink);text-wrap:pretty}
+/* the small lines have the font of the Engineering cards, in soft wine instead of navy */
+.entry .sub{margin-top:6px;font:400 14px/1.55 "IBM Plex Mono",ui-monospace,Menlo,monospace;letter-spacing:-.02em;text-wrap:wrap;color:#74414f}
+.entry .what{margin-top:12px;font:400 17px/1.52 "Source Serif 4",Georgia,serif;color:#2e2226;text-wrap:pretty}
 /* the title is the link, and the whole card opens the case study */
 .entry h3 a{color:inherit;text-decoration:none}.entry h3 a::before{content:"";position:absolute;z-index:1;inset:0;border-radius:4px}
 .entry h3 a:focus-visible{outline:0}.entry h3 a:focus-visible::before{outline:3px solid #a5173f;outline-offset:4px}
@@ -73,7 +73,7 @@ margin-top:clamp(40px,4vw,60px);padding:clamp(38px,3.8vw,56px) 0 clamp(40px,4vw,
 @media(max-width:899px){.desk.ready{padding-top:66px}}
 @media(min-width:700px) and (max-width:899px){.home .entry h3{font-size:21px}}
 @media(max-width:699px){
-.entries{grid-template-columns:minmax(0,1fr)}.entry:nth-child(n+2){margin-top:42px}.jot{font-size:18px}
+.entries{grid-template-columns:minmax(0,1fr)}.entry:nth-child(n+2){margin-top:42px}
 .ready{--behind:translate(5px,-7px) rotate(.25deg)}
 .desk.ready{padding-top:62px}.ready .file[inert]{top:66px}.tab{width:205px;height:88px;transform-origin:50% 66px}#tab-design{left:12px}#tab-engineering{left:205px}.file#design{--ox:114px}.file#engineering{--ox:307px}
 .tab span{font-size:25px;top:20px}.tab:focus-visible span{left:18px;right:18px}
@@ -96,7 +96,7 @@ margin-top:clamp(40px,4vw,60px);padding:clamp(38px,3.8vw,56px) 0 clamp(40px,4vw,
 
 /* Engineering: a clean, even spec sheet instead of a scrapbook page */
 .tech,.brief{--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;--navy:#16294d;--blue:#1d5597;--rule:#cbd9e8;color:var(--navy)}
-.tech.sheet-in{background:radial-gradient(#8fb0d052 1.1px,transparent 1.6px) 50% 0/22px 22px,#fbfdff;padding:clamp(28px,3.4vw,44px) clamp(14px,3vw,40px) clamp(32px,3.4vw,44px)}
+.tech.sheet-in{background:#fbfdff;padding:clamp(28px,3.4vw,44px) clamp(14px,3vw,40px) clamp(32px,3.4vw,44px)}
 #tab-engineering i::after{background:#fbfdff}
 .mono{font:14.5px/1.55 var(--mono);color:#41587c}
 .tech .lead{max-width:none;text-align:center;text-wrap:balance}

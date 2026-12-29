@@ -140,11 +140,11 @@
   };
 
   /* ---------- the scene ---------- */
-  const BLOOM = 1.15, START = .6; // seconds: how long the bud takes to open, and when it starts by itself
+  const BLOOM = 1.15, SHUT = .5, START = .65; // seconds: how long the bud takes to open. After a click on the open lotus: how long it takes to close, and when it opens again
   const TRIP = 2, GLIDE = [.95, .8], AWAKE = 2700; // after a tap: the flight of the glitter, when the lotus moves to its place and for how long, and when all is done (ms)
   const scene = (box, { layout, paint }) => {
     const back = box.querySelector('.still'), over = box.querySelector('.pads'), live = box.querySelector('.live'), g = live.getContext('2d'), button = box.querySelector('.wake');
-    let W = 0, H = 0, D = 1, plan = null, dust = [], frame = 0, start = 0, last = 0, seen = false, state = root.classList.contains('gate') ? 'gate' : 'bud', cache = null, leaf = null, path = null, trip = 0, near = 0, over_ = false, dropped = false;
+    let W = 0, H = 0, D = 1, plan = null, dust = [], frame = 0, start = 0, last = 0, seen = false, state = root.classList.contains('gate') ? 'gate' : 'open', cache = null, leaf = null, path = null, trip = 0, near = 0, over_ = false, dropped = false;
     const fit = c => { c.width = W * D; c.height = H * D; const q = c.getContext('2d'); q.setTransform(D, 0, 0, D, 0, 0); return q; };
     const measure = () => {
       W = live.clientWidth; H = live.clientHeight; if (!W || !H) return false;
@@ -158,7 +158,7 @@
     // ripple.js draws the rings around this place
     const at = f => { box.lotusAt = [f.x, f.y + f.s * .2, f.s * 1.12]; };
     // A slow load can finish after Pause or the reduced-motion still was drawn.
-    heroFrames.addEventListener('load', () => { cache = null; if (plan && (state === 'bud' || state === 'open')) still(state === 'bud' ? 0 : 1); }, { once: true });
+    heroFrames.addEventListener('load', () => { cache = null; if (plan && state === 'open') still(1); }, { once: true });
     const bloom = (f, open) => {
       const k = f.s * 1.12 / leaf.r; g.drawImage(leaf, f.x - leaf.r * 1.15 * k, f.y + f.s * .2 - leaf.r * .46 * k, leaf.r * 2.3 * k, leaf.r * 1.1 * k);
       if (open < 1 || f !== plan.home) return flower(g, f.x, f.y, f.s, Math.min(1, open), heroFrames);
@@ -185,7 +185,7 @@
         if (trip < 1) for (let i = 0; i < steps; i++) { const o = path(mix(trip, next, i / steps)); for (let j = 0; j < n; j++) puff(o.x + bell() * S * .13, o.y + bell() * S * .13, { vx: rand(-9, 9), vy: rand(-3, 17), fade: rand(.8, 1.7), s: rand(.8, 1.8) * (Math.random() < .06 ? 1.9 : 1), c: pick(['#ffffff', '#ffffff', '#fff3b8', '#ffd3ec']), behind: o.behind }); }
         trip = next; if (next < 1) tail = [q.x, q.y, S * .34, Math.atan2(soon.y - q.y, soon.x - q.x), q.behind];
         plan.write(q.leg >= plan.sweep ? q.x : -1e4); busy = t < AWAKE / 1000;
-      } else { const u = t - START; open = clamp(u / BLOOM); busy = u <= BLOOM + .5; if (u > .1 && u < 1 && Math.random() < dt * 14) twinkle(f, clamp(u * 1.3), 12); }
+      } else { const u = t - START; open = t < SHUT ? 1 - clamp(t / SHUT) : clamp(u / BLOOM); busy = u <= BLOOM + .5; if (!busy) state = 'open'; if (u > .1 && u < 1 && Math.random() < dt * 14) twinkle(f, clamp(u * 1.3), 12); }
       for (let i = dust.length; i--;) { const d = dust[i]; d.life -= dt * d.fade; if (d.life <= 0) { dust[i] = dust[dust.length - 1]; dust.pop(); continue; } d.x += d.vx * dt; d.y += d.vy * dt; }
       g.clearRect(0, 0, W, H);
       glitter(now, true); if (tail?.[4]) head(g, ...tail); bloom(f, open); glitter(now, false); if (tail && !tail[4]) head(g, ...tail);
@@ -210,24 +210,25 @@
       box.addEventListener('click', wake); addEventListener('hashchange', wake); addEventListener('wheel', wake, { passive: true, once: true }); addEventListener('touchmove', wake, { passive: true, once: true });
       addEventListener('keydown', e => { if (['ArrowDown', 'PageDown', 'End'].includes(e.key) || e.key === ' ' && e.target === document.body) wake(); });
     }
-    if (!moving()) finish(); else if (state === 'gate') { still(0); go(); } else still(0);
+    if (!moving()) finish(); else if (state === 'gate') { still(0); go(); } else still(1);
     // the seat can move a little once the fonts are here
     document.fonts?.ready.then(() => { if (state !== 'run' && state !== 'wake' && measure()) still(state === 'open' ? 1 : 0); });
-    // It blooms when it comes into view, and goes back to a bud once it has scrolled completely away.
+    // Once the pond is open the lotus stays open, also after scrolling away. Only a click on it closes it, and it blooms again.
     new IntersectionObserver(([e]) => {
       seen = e.isIntersecting; if (!plan) return;
-      if (e.intersectionRatio > .42) { if (moving() && state === 'bud') play(); }
-      else if (!seen && moving() && (state === 'run' || state === 'open')) { cancelAnimationFrame(frame); frame = 0; dust = []; state = 'bud'; still(0); }
       if (seen && !frame && (state === 'run' || state === 'gate' || state === 'wake')) { last = performance.now() / 1000; frame = requestAnimationFrame(draw); }
-    }, { threshold: [0, .1, .45, .7] }).observe(box);
+    }).observe(box);
     let width = innerWidth, height = innerHeight, timer = 0;
     addEventListener('resize', () => { clearTimeout(timer); timer = setTimeout(() => { if (innerWidth === width && (state !== 'gate' || innerHeight === height)) return; width = innerWidth; height = innerHeight; if (measure() && state !== 'gate') finish(); }, 160); });
     document.querySelector('.hush').addEventListener('click', () => { if (!root.classList.contains('quiet')) finish(); /* pausing always leaves the flowers open */ });
     box.addEventListener('click', e => {
       if (!moving() || state !== 'open' || e.target.closest('a,button')) return; const r = live.getBoundingClientRect(), q = plan.home;
-      if (Math.hypot(e.clientX - r.left - q.x, e.clientY - r.top - q.y + q.s * .3) < q.s) { state = 'bud'; play(); }
+      if (Math.hypot(e.clientX - r.left - q.x, e.clientY - r.top - q.y + q.s * .3) < q.s) play();
     });
   };
+
+  // for the screen of the TV in Skills (twirl.js)
+  window.pondKit = { water, seeded };
 
   const hero = document.querySelector('.hero');
   if (hero) scene(hero, {

@@ -2,7 +2,7 @@
 // shape stays on the sheet, and a fresh one takes its place. peel() is used
 // by the letter in the typewriter (letter.js). The drawings come from pixels.svg.
 {
-  const root = document.documentElement, FILE = new URL('pixels.svg', document.currentScript.src);
+  const root = document.documentElement, FILE = new URL('pixels.svg?v=3', document.currentScript.src);
   const moves = () => root.classList.contains('anim') && !root.classList.contains('quiet');
   const N = 240, HALF = N / 2, CURL = [-.8, -.6]; // N: pixels in one finished drawing. CURL: which way a corner folds by itself
   const blank = n => { const c = document.createElement('canvas'); c.width = c.height = n; return c; };

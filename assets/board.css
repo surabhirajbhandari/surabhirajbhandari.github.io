@@ -1,5 +1,5 @@
-/* Beyond Class: a big sheet of light beige squared paper, edge to edge. Papers are pinned to it, and the photos and little things can be moved. Its little boxes are CSS lines, so they stay sharp, and they fade out at the top and the bottom */
-.home .page{margin:clamp(56px,6vw,88px) calc(50% - 50vw) 0;padding:clamp(32px,3.6vw,52px) max(var(--gut),50vw - 500px) clamp(56px,6vw,88px);border-radius:0;--box:#a8825a2b;background:linear-gradient(#f1e7d6,#f1e7d600) 0 0/100% 200px no-repeat,linear-gradient(#f7f0e200,#f7f0e2) 0 100%/100% 200px no-repeat,linear-gradient(var(--box) 1px,transparent 1px) 50% 0/28px 28px,linear-gradient(90deg,var(--box) 1px,transparent 1px) 50% 0/28px 28px,#f7f0e2}
+/* Beyond Class: papers pinned straight to the page, which is one light sage from Projects to the end. The photos and little things can be moved */
+.home .page{margin:var(--over) calc(50% - 50vw) 0;padding:calc(var(--hem) + var(--under)) max(var(--gut),50vw - 500px) var(--over);scroll-margin-top:calc(24px - var(--hem) - var(--under));border-radius:0;background:url(vine-lotus-d.webp) 50% 0/auto var(--hem) no-repeat,var(--vine) 50% 0/auto var(--hem) repeat-x}
 /* the title looks like the other section titles (.picked) */
 .home .page h2{margin:0;font-size:clamp(40px,4.5vw,64px)}
 .home .page .lead{margin:clamp(8px,1vw,14px) auto 0;text-align:center;text-wrap:balance;font:400 18px/1.45 var(--plain);color:var(--ink);max-width:44ch}
@@ -56,16 +56,13 @@
 @media(max-width:1439px){.album>.loose{display:none}}
 @media(max-width:899px){.b1{left:-8px}.b2{right:-8px}}
 
-/* “Read more”: an oval button with a small lotus in its lower edge. It opens the Canva page of that story. It sits in the middle of every paper */
-.more-tag{position:relative;z-index:0;display:flex;align-items:center;justify-content:center;gap:5px;width:164px;height:53px;margin:12px auto 0;padding-bottom:10px;font:500 16px/1 var(--plain);color:var(--wine);text-decoration:none;white-space:nowrap}
-.more-tag .out{font-size:.92em}
-.more-tag::before{content:"";position:absolute;inset:0;background:currentColor;-webkit-mask:url(board/oval.svg?v=2) 50%/100% 100% no-repeat;mask:url(board/oval.svg?v=2) 50%/100% 100% no-repeat;pointer-events:none}
-.more-tag::after{content:"";position:absolute;z-index:-1;inset:1px 1px 11px;border-radius:99px;background:#fbe9ea;transition:background .25s;pointer-events:none}
-.more-tag:hover::after,.more-tag:focus-visible::after{background:#f3cdd5}.more-tag:focus-visible{outline-offset:4px}.quiet .more-tag::after{transition:none}
+/* “Learn more”: a plain rectangle with a thin line and barely soft corners (no half circles), nothing drawn on it. It opens the page of that story and sits in the middle of every paper */
+.more-tag{display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:156px;min-height:44px;margin:16px auto 0;border:1.25px solid #64122b8c;border-radius:5px;font:500 16px/1 var(--plain);color:var(--wine);text-decoration:none;white-space:nowrap;transition:background-color .2s,border-color .2s}
+.more-tag:hover,.more-tag:focus-visible{background:#fbe9ea;border-color:var(--wine)}.more-tag:focus-visible{outline-offset:4px}.quiet .more-tag{transition:none}
 /* words on the left, three lines at most (five for study abroad). .wide-w is the end of a sentence that phones and tablets leave out */
 .memo .cap{text-align:left;text-wrap:pretty}@media(max-width:1099px){.memo .wide-w{display:none}}
 @media(min-width:900px) and (max-width:1199px){.side .cap{padding-inline:16px}}
-@media(prefers-reduced-motion:reduce){.more-tag::after{transition:none}}
+@media(prefers-reduced-motion:reduce){.more-tag{transition:none}}
 /* study abroad: a paper with the role, like the two above it, and Subi’s notebook beside it, or under it on phones. The notebook is her own collage, cut into its pieces. From 1100px up it lies open, below that it is one small upright page with fewer pieces */
 .abroad{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:clamp(56px,6.4vw,78px);align-items:center}
 .sa{margin:0}.sa img{display:block;width:100%;height:auto;pointer-events:none;user-select:none}.loose.sa{aspect-ratio:auto}.loose.sa>img:only-child,.sa>img,.sa-map img{height:auto;filter:drop-shadow(0 1px 1px #3a1f0a59) drop-shadow(0 3px 4px #3a1f0a40)}

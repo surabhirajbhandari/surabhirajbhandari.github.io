@@ -23,7 +23,7 @@
 .tack .big{grid-column:span 2;grid-row:span 2}.tack .say{grid-column:span 2;padding:clamp(22px,2.6vw,34px);transform:rotate(.8deg)}.say h3{color:var(--wine);font-size:26px}
 .tack .sea{grid-column:span 2}.page>p{margin-top:28px;max-width:none}
 /* the end of the page */
-.home .foot{position:relative;margin-top:0;background:linear-gradient(var(--sage),var(--sky) 180px);color:var(--wine);padding-block:clamp(64px,7vw,100px) 150px;overflow:hidden}
+.home .foot{position:relative;margin-top:0;background:url(vine-lotus-f.webp) 50% 0/auto var(--hem) no-repeat,var(--vine) 50% 0/auto var(--hem) repeat-x;color:var(--wine);padding-block:clamp(64px,7vw,100px) 150px;overflow:hidden}
 .home .foot h2{color:var(--ink);max-width:15ch;line-height:1.02}.home .foot p{margin-top:20px;font-size:clamp(18px,1.8vw,22px);max-width:32ch;line-height:1.45}.home .foot a:hover{color:var(--accent)}.home .foot :focus-visible{outline-color:var(--wine)}
 .home .foot .wrap{position:relative;z-index:1}
 @media(max-width:899px){.mine{order:-1}.spread{grid-template-columns:1fr;padding-bottom:24px;min-height:0}}
@@ -72,13 +72,14 @@
 .photos::after,.right::before{content:"";position:absolute;top:0;bottom:0;width:46px;pointer-events:none}.photos::after{right:0;background:linear-gradient(270deg,#8a5a6a38,transparent)}.right::before{left:0;background:linear-gradient(90deg,#8a5a6a38,transparent)}
 .right{position:relative;transform:translateZ(-3px);background:#fffdf5;border-radius:0 12px 12px 0;padding:clamp(26px,2.8vw,40px) clamp(24px,3.4vw,50px) clamp(26px,2.8vw,40px) clamp(46px,5vw,74px);display:flex;flex-direction:column;justify-content:center}
 .rings{position:absolute;left:50%;top:14px;bottom:14px;width:58px;transform:translateX(-50%) translateZ(3px);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='58' height='36'%3E%3Cdefs%3E%3ClinearGradient id='a' x2='0' y2='1'%3E%3Cstop stop-color='%23fff3d0'/%3E%3Cstop offset='.45' stop-color='%23cfa055'/%3E%3Cstop offset='1' stop-color='%23765020'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='8' cy='20' r='5' fill='%233d2413' opacity='.55'/%3E%3Ccircle cx='50' cy='20' r='5' fill='%233d2413' opacity='.55'/%3E%3Crect x='6' y='10' width='46' height='9' rx='4.5' fill='url(%23a)'/%3E%3C/svg%3E") center/58px 36px repeat-y;pointer-events:none}
-.right blockquote{position:relative;margin:0 0 20px;padding:18px 22px 16px;background:#fbeef0;color:#6b1730;font:400 clamp(23px,1.9vw,28px)/1.32 var(--serif);text-align:center;text-wrap:balance;rotate:-.7deg;box-shadow:0 2px 6px #3a142024}
+.right blockquote{position:relative;margin:0 0 20px;padding:18px 22px 16px;background:#fbeef0;color:#6b1730;font:400 31px/1.12 "Fleur De Leah",cursive;-webkit-text-stroke:.014em;text-align:center;text-wrap:balance;rotate:-.7deg;box-shadow:0 2px 6px #3a142024}
 .right>p{margin-top:12px;font-size:clamp(16.5px,1.2vw,17.5px);line-height:1.52;max-width:46ch}
-.right p.seek{margin-top:16px;padding-top:12px;border-top:1.5px solid #c4405f80}.seek b{color:#a5173f;font-weight:650}
+.right p.seek{margin-top:16px;padding-top:12px;border-top:1.5px solid #c4405f80;color:#a5173f}.seek b{color:#a5173f;font-weight:650}
 .mypage{width:100%;margin-top:32px;border-radius:14px;rotate:-.6deg;box-shadow:0 14px 30px #3a142040}.mypage+.tack{margin-top:56px}
-/* laptops: both pages fit between the top bar and the icon bar, whatever the height of the window (--page) */
-@media(min-width:1000px){.stage{--page:clamp(440px,100svh - 215px,720px);--wide:min(100vw - 72px,1240px);width:var(--wide);margin-left:calc((100% - var(--wide))/2)}.left::before{height:var(--page);padding:0}.right>p{max-width:none;margin-top:clamp(9px,1.5svh,14px);font-size:clamp(16px,min(1.3vw,2.25svh),18.5px);line-height:1.48}.right{padding:14px clamp(28px,2.7vw,38px) 14px clamp(44px,4.2vw,60px)}.right blockquote{margin-bottom:clamp(10px,1.8svh,20px);padding:12px 18px 10px;font-size:clamp(20px,min(1.75vw,3svh),25px)}.right p.seek{margin-top:clamp(10px,1.7svh,16px);padding-top:clamp(9px,1.4svh,13px)}}
-@media(max-width:999px){.stage{perspective:1500px;--lid:calc((100vw - 2*var(--gut) - 24px)*1.25 + 48px)}.collage{--side:26px;--ends:64px;left:50%;top:calc(50% - 12px)}.copy{grid-template-columns:minmax(0,1fr)}.copy{max-width:800px;margin-inline:auto}.copy::before{inset:-13px}
+/* from 720px up: two pages side by side that fit between the top bar and the icon bar, whatever the height of the window (--page) */
+@media(min-width:720px){.stage{--page:clamp(410px,100svh - 250px,720px);--wide:min(100vw - 72px,1120px);width:var(--wide);margin-left:calc((100% - var(--wide))/2)}.left::before{height:var(--page);padding:0}.right>p{max-width:none;margin-top:clamp(9px,1.5svh,14px);font-size:clamp(15.5px,min(1.3vw,2.15svh),18.5px);line-height:1.46}.right{padding:14px clamp(28px,2.7vw,38px) 14px clamp(44px,4.2vw,60px)}.right blockquote{margin-bottom:clamp(10px,1.8svh,20px);padding:13px 16px 8px;font-size:clamp(26px,min(2.1vw,3.7svh),31px)}.right p.seek{margin-top:clamp(10px,1.7svh,16px);padding-top:clamp(9px,1.4svh,13px)}}
+@media(min-width:720px) and (max-width:999px){.stage{--page:clamp(410px,min(100svh - 250px,78vw),720px);--wide:calc(100vw - 48px)}.right{padding:12px 16px 12px 36px}.right>p{font-size:clamp(14px,min(2vw,2svh),18px);line-height:1.4;margin-top:clamp(7px,1.2svh,14px)}.right p.seek{margin-top:9px;padding-top:8px}.right blockquote{margin-bottom:8px;padding:12px 8px 5px;font-size:clamp(22px,min(3vw,3.2svh),29px)}.collage{--side:30px;top:50%}}
+@media(max-width:719px){.stage{perspective:1500px;--lid:calc((100vw - 2*var(--gut) - 24px)*1.25 + 48px)}.collage{--side:26px;--ends:64px;left:50%;top:calc(50% - 12px)}.copy{grid-template-columns:minmax(0,1fr)}.copy{max-width:800px;margin-inline:auto}.copy::before{inset:-13px}
 .left{height:var(--lid)}.left::before{content:none}.sheet{left:-13px;top:var(--lid)}.unlatch{left:-13px;top:var(--lid);width:calc(100% + 26px);height:calc(var(--lid) + 13px)}.aft{transform:rotateX(180deg)}.aft .pane{background-size:100% var(--whole)}.aft .photos{inset:13px 13px 0}.aft .shade{inset:0 13px}
 .cast{left:-10%;top:0;width:120%;height:190px;background:linear-gradient(180deg,#4a183059 30%,#4a183024 55%,transparent)}
 .opening .copy{transform:translateY(calc(var(--shift,1)*(8px - var(--lid))))}.opening .copy::before{left:-13px;top:calc(var(--lid) - var(--edge,8px));bottom:calc(var(--tail,0px) - 13px)}.opening .right{clip-path:inset(var(--trim,20px) var(--trim,20px) calc(var(--tail,0px) + var(--trim,20px)))}
@@ -91,7 +92,7 @@ main{overflow-x:clip}
 /* the folder sits in the middle of the page like every other section */
 @media(min-width:900px){.garden .wrapin{padding-inline:80px}}@media(min-width:1240px){.garden .wrapin{padding-inline:65px}}
 /* tablets: the page would be taller than the screen, so it gets a height of its own */
-@media(min-width:600px) and (max-width:999px){.stage{--lid:clamp(480px,100svh - 200px,780px)}.right{padding-inline:clamp(40px,9vw,110px)}.right>p{max-width:none}}
+@media(min-width:600px) and (max-width:719px){.stage{--lid:clamp(480px,100svh - 200px,780px)}.copy{max-width:max(500px,var(--lid)*.78)}.right{padding-inline:clamp(40px,9vw,110px)}.right>p{max-width:none}}
 
 /* While shut, the hidden pages still reach over the intro and the projects on stacked layouts, so only the cover takes clicks */
 .opening .stage{pointer-events:none}.opening .copy .unlatch{pointer-events:auto}

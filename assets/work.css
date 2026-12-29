@@ -1,7 +1,13 @@
 /* Experience, Education and Skills: title in the middle, paper under it */
-.board{position:relative;margin-top:clamp(56px,6vw,84px)}.squared{--above:clamp(48px,5vw,76px);position:relative;margin-top:var(--above)}.squared>.board:first-child{margin-top:0}
+.board{position:relative;margin-top:clamp(56px,6vw,84px)}.squared{--above:calc(var(--hem) + var(--under));position:relative;margin-top:var(--above)}.squared>.board:first-child{margin-top:0}
+/* a painted vine runs edge to edge over the top of every section, straight on the page (vine.webp, painted by mockups/vine.html). In its middle a lotus opens
+   from section to section, vine-lotus-a (a bud, at the pond) to -f (full bloom, at the typewriter). --hem is its height, --over and --under the air above and below it */
+:root{--vine:url(vine.webp?v=2);--hem:150px;--over:clamp(76px,8vw,124px);--under:clamp(60px,6.4vw,100px)}@media(max-width:999px){:root{--hem:126px}}@media(max-width:599px){:root{--hem:104px}}
 /* plain soft beige, edge to edge, from Projects, whose cream melts into it, to the squared paper of Beyond Class */
-.squared::before{content:"";position:absolute;z-index:-2;left:calc(50% - 50vw);width:100vw;top:calc(var(--above)*-1);bottom:calc(clamp(72px,8vw,112px)*-1);background:linear-gradient(#f5f1e4,#f1e7d6 180px)}
+.squared::before{content:"";position:absolute;z-index:-2;left:calc(50% - 50vw);width:100vw;top:calc(var(--above)*-1);bottom:calc(var(--over)*-1 - 2px);background:url(vine-lotus-b.webp) 50% 0/auto var(--hem) no-repeat,var(--vine) 50% 0/auto var(--hem) repeat-x}
+/* the icon bar brings the titles to the top, so there is room for what comes below them */
+.home #work{scroll-margin-top:24px}.home #skills{margin-top:0;padding-top:calc(var(--over) + var(--hem) + var(--under));scroll-margin-top:calc(24px - var(--over) - var(--hem) - var(--under))}
+#skills::before{content:"";position:absolute;z-index:-1;left:calc(50% - 50vw);width:100vw;top:var(--over);height:var(--hem);background:url(vine-lotus-c.webp) 50% 0/auto var(--hem) no-repeat,var(--vine) 50% 0/auto var(--hem) repeat-x}
 .squared .sheet-p{box-shadow:0 0 0 1px #8a5a6a14,0 1px 2px #3a14201f,0 20px 26px -18px #5a2f3c66,0 8px 18px #5a2f3c1a}
 .board section,.board.split{padding:0}.board section+section{margin-top:clamp(56px,6vw,84px)}
 .split{display:grid;grid-template-columns:minmax(0,1000px);justify-content:center;gap:clamp(30px,3vw,42px)}
@@ -33,19 +39,51 @@
 .school .courses{display:block;columns:2;column-gap:clamp(20px,3vw,36px)}.school .courses li{break-inside:avoid;padding-bottom:5px}
 .courses{gap:5px;margin-top:8px}.courses li{font-size:16px;line-height:1.45}.courses li::before{top:.52em}
 
-/* Skills: one row for each group, its name on the left, then every skill with its picture beside the name, all in the same four columns. Pictures are in skills.svg, 8 in a row; --x and --y say which one */
-.skillset{padding:clamp(8px,1vw,14px) clamp(20px,3.6vw,52px)}
-.sk-row{display:grid;grid-template-columns:190px minmax(0,1fr);gap:0 clamp(16px,2.4vw,32px);align-items:start;padding-block:clamp(20px,2.1vw,27px)}.sk-row+.sk-row{border-top:1.5px solid #e9dcc6}
-.board .sk-row h3{padding-top:5px;font-size:20px}
-.sk-row ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 14px}.sk-row li{display:flex;align-items:center;gap:11px;min-height:34px;font-size:17px;line-height:1.25;font-weight:500}
-.sk-row i{--s:30px;flex:none;width:var(--s);height:var(--s);background:url(skills.svg?v=6) calc(var(--x)*var(--s)*-1.25 - var(--s)*.125) calc(var(--y)*var(--s)*-1.25 - var(--s)*.125)/calc(var(--s)*10) calc(var(--s)*6.25) no-repeat}
-@media(min-width:901px) and (max-width:1100px){.sk-row{grid-template-columns:160px minmax(0,1fr)}.sk-row li{font-size:16px}}
-@media(max-width:900px){.sk-row{grid-template-columns:minmax(0,1fr);row-gap:12px}.sk-row ul{grid-template-columns:repeat(4,minmax(0,1fr))}.board .sk-row h3{padding:0}
+/* Skills: a pink vintage TV after a picture Subi sent, drawn for this site (twirl.js, tv/). The logos turn on its screen, the buttons are its channels.
+   Logos are in skills.svg, 8 in a row; --x and --y say which one */
+.twl{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;width:100%;margin-inline:auto;color:#fff6e4;--v:clamp(320px,100svh - 548px,352px)}
+.twl i{--s:40px;flex:none;display:block;width:var(--s);height:var(--s);background:url(skills.svg?v=8) calc(var(--x)*var(--s)*-1.25 - var(--s)*.125) calc(var(--y)*var(--s)*-1.25 - var(--s)*.125)/calc(var(--s)*10) calc(var(--s)*6.25) no-repeat}
+/* without a script: plain lists */
+.twl-group ul{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 24px;margin:10px 0 20px}.twl-group li{display:flex;align-items:center;gap:8px}.twl-group h3{text-align:center}.twl-group{min-width:0}
+.twl-on .twl-group{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.twl-ears{height:clamp(44px,7.4svh,70px);aspect-ratio:260/150;margin:clamp(12px,2svh,20px) 0 -3px;background:url(tv/ears.svg?v=1) 50%/contain no-repeat}
+.twl-tv{position:relative;z-index:1;box-sizing:border-box;width:min(100%,(var(--v) + 44px)*1.75);display:grid;grid-template-columns:minmax(0,1fr) 184px;gap:15px;padding:20px 22px 24px;border-radius:54px 54px 50px 50px/50px}
+.twl-tv::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:radial-gradient(110% 100% at 46% 0,#dcaab7,#c78e9e 46%,#b37889);box-shadow:inset 0 2px 2px #f6d6dd,inset 0 14px 20px -8px #f0c5cf99,inset 0 -16px 22px -8px #74405299,inset 12px 0 16px -10px #8c556799,inset -12px 0 16px -10px #8c556799,0 20px 24px -16px #5a2f3d80}
+.twl-screen{position:relative;height:var(--v);border-radius:48px;background:#3a3032;transition:background .7s .1s;box-shadow:0 0 0 3px #935e70,0 3px 2px 3px #f0c9d3}
+.twl-screen::after{content:"";position:absolute;inset:6px;z-index:2;border-radius:43px;box-shadow:0 0 0 7px #3a3032,inset 0 0 30px #0d2a2c80,inset 0 6px 10px #0d2a2c80;pointer-events:none}
+.twl-view{position:absolute;inset:6px;isolation:isolate;border-radius:43px;overflow:hidden;background:#38756f;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;clip-path:inset(49.6% 8% round 4px);opacity:0;transition:clip-path .6s cubic-bezier(.3,.7,.2,1),opacity .2s}.twl-lit .twl-view{clip-path:inset(0 round 43px);opacity:1}
+.twl-lake{position:absolute;inset:0;width:100%;height:100%}.twl-view::before{content:"";position:absolute;inset:0;z-index:1;background:repeating-linear-gradient(#0a26280d 0 1px,#0000 1px 4px),linear-gradient(158deg,#ffffff1f,#fff0 34%);pointer-events:none}.twl-one{z-index:2}
+.twl:not(.twl-on){box-sizing:border-box;max-width:780px;padding:24px;border-radius:30px;background:#38756f}
+.twl-feet{grid-area:3/1;width:min(80%,(var(--v) + 44px)*1.4);height:14px;margin-top:-2px;display:flex;justify-content:space-between}.twl-feet::before,.twl-feet::after{content:"";width:40px;background:linear-gradient(90deg,#2a2526,#5a5455 40%,#272223);clip-path:polygon(0 0,100% 0,84% 100%,10% 100%);border-radius:0 0 4px 4px}.twl-feet::after{scale:-1 1}
+.twl-held{cursor:grabbing}.twl-sorted{cursor:default}
+/* a bit of snow between two channels */
+.twl-snow{position:absolute;inset:-64px;z-index:1;opacity:0;pointer-events:none;background-size:192px}.twl-snow.go{animation:twl-snow .5s linear}@keyframes twl-snow{0%{opacity:0}25%{opacity:.5;transform:translate(20px,-30px)}50%{opacity:.5;transform:translate(-40px,26px)}75%{opacity:.3;transform:translate(34px,12px)}100%{opacity:0;transform:none}}
+.twl-plate{box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;align-content:space-between;justify-content:center;gap:6px 16px;padding:14px 9px 15px;border-radius:26px;background:linear-gradient(90deg,#4d4849,#655f60 45%,#4f4a4b);box-shadow:inset 0 3px 7px #1f1a1b99,0 0 0 2px #935e70,0 3px 2px 2px #f0c9d3}
+.twl-knob{flex:none;width:58px;aspect-ratio:1;background:url(tv/knob.svg?v=1) 50%/contain no-repeat;border-radius:50%;cursor:pointer;rotate:var(--turn,-60deg);transition:rotate .4s cubic-bezier(.4,1.5,.6,1)}
+.twl-round{flex:none;width:50px;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 38% 30%,#fde3d7,#f0c1ad 55%,#d59d87);border:5px solid #2f2b2c;box-sizing:border-box;box-shadow:0 0 0 1px #8b848499;cursor:pointer;transition:scale .12s}.twl-round:active{scale:.93}
+.twl-picks{display:grid;gap:7px;width:100%}
+.twl-pick{min-height:44px;margin:0;padding:6px 3px;border:0;border-radius:6px;background:linear-gradient(#f9d5c6,#ecbba6);box-shadow:inset 0 1px 0 #fff0e8,0 3px 0 #a4705e;color:#1f0f12;font:500 15px/1.15 var(--plain);cursor:pointer;transition:background .2s,translate .12s,box-shadow .2s}
+@media(hover:hover){.twl-pick:hover{background:#fbe3d8}}.twl-pick[aria-pressed=true]{background:#fffaf0;translate:0 3px;box-shadow:0 0 0 1.5px #fff3cf,0 0 14px #ffe6a8b3}.twl-pick:focus-visible{outline:3px solid #fff;outline-offset:2px}
+@media(min-width:700px) and (max-height:890px){.twl-pick{min-height:38px;padding-block:4px}.twl-picks{gap:6px}.twl-plate{padding-block:11px 13px}}
+/* what grows on it: wildflowers and ferns behind the upper edge, moss over the corners. --g and --b: one pixel of the painted pictures */
+.twl{--g:.8px}.twl-on .twl-ears{grid-area:1/1}.twl-tv{grid-area:2/1}
+.twl-grow{position:absolute;z-index:3;width:calc(var(--w)*var(--u,var(--g)));height:calc(var(--h)*var(--u,var(--g)));background:var(--pic) 0 0/100% 100% no-repeat;pointer-events:none}
+.twl-moss-left{--w:500;--h:230;--pic:url(tv/moss-left.webp?v=2);left:calc(var(--g)*-20);top:calc(var(--g)*-24)}.twl-moss-right{--w:500;--h:250;--pic:url(tv/moss-right.webp?v=2);right:calc(var(--g)*-20);top:calc(var(--g)*-24)}
+.twl-moss-low-left{--w:240;--h:130;--pic:url(tv/moss-low-left.webp?v=2);left:calc(var(--g)*-20);bottom:calc(var(--g)*-20)}.twl-moss-low-right{--w:210;--h:120;--pic:url(tv/moss-low-right.webp?v=2);right:calc(var(--g)*-20);bottom:calc(var(--g)*-20)}
+@media(max-width:699px){.twl{--g:.62px}}
+.twl-one{position:absolute;left:50%;top:50%;width:94px;height:76px;margin:-38px 0 0 -47px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;font:500 13.5px/1.12 var(--plain);will-change:transform,opacity;pointer-events:none}.twl-one>*{pointer-events:auto}.twl-one span{text-shadow:0 1px 3px #0d2a2ccc}
+.twl-big .twl-one{width:132px;height:80px;margin:-40px 0 0 -66px;gap:7px;font-size:15.5px}.twl-big .twl-one span{max-width:98px}.twl-big i{--s:46px}
+.twl-one i{transition:scale .25s cubic-bezier(.3,1.5,.5,1)}@media(hover:hover){.twl-one:hover i{scale:1.14}}
+.quiet .twl :is(.twl-view,.twl-knob,.twl-pick,.twl-one i){transition:none}.quiet .twl-snow{animation:none}
+@media(max-width:699px){.twl{width:calc(100% + 20px);max-width:none;margin-inline:-10px}.twl-tv{grid-template-columns:minmax(0,1fr);gap:12px;padding:13px 13px 16px;border-radius:46px}.twl-screen{height:clamp(346px,100svh - 484px,388px);border-radius:38px}.twl-screen::after{inset:4px;border-radius:34px}.twl-view{inset:4px;border-radius:34px}.twl-ears{height:62px;margin-top:14px}
+.twl-knob,.twl-round{display:none}.twl-plate{padding:11px 6px 14px;border-radius:24px}.twl-picks{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 6px}.twl-pick{padding-inline:11px;font-size:15px}}
+@media(max-width:375px){.twl-pick{padding-inline:9px;font-size:14px}}
+@media(max-width:900px){
 .job h3{font-size:17.5px}.job summary{grid-template-columns:minmax(0,1fr) 20px}.job .when{grid-area:2/1;margin-top:3px}.job summary::after{grid-area:1/2}}
 @media(max-width:760px){
 .marks{gap:9px;max-width:380px;margin-top:24px}.mark{padding:7px}.mark.drexel{padding:7px 11px}.job-in{padding-right:0}.job h3{font-size:18px}
 .school{grid-template-columns:minmax(0,1fr);gap:12px}.crest{width:auto;height:54px;margin:0;justify-self:start}.school .courses{columns:1}
-.skillset{padding-inline:20px}.sk-row ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px}.sk-row li{gap:9px;font-size:16px}.sk-row i{--s:27px}
 }
-@media(prefers-reduced-motion:reduce){.mark,.job summary::after{transition:none}}.quiet .mark,.quiet .job summary::after{transition:none}
-@media(max-width:360px){.skillset{padding-inline:14px}.sk-row ul{column-gap:8px}.sk-row li{gap:7px;font-size:14.5px}.sk-row i{--s:22px}}
+@media(prefers-reduced-motion:reduce){.twl :is(.twl-view,.twl-knob,.twl-pick,.twl-one i){transition:none}.twl-snow{animation:none}.mark,.job summary::after{transition:none}}.quiet .mark,.quiet .job summary::after{transition:none}
+/* low laptop windows: the title lands higher and the antennas are shorter, so the icon bar doesn't cover the last row of names */
+@media(min-width:700px) and (max-height:800px){.home #skills{scroll-margin-top:calc(-4px - var(--over) - var(--hem) - var(--under))}.twl-ears{height:38px;margin-top:2px}}

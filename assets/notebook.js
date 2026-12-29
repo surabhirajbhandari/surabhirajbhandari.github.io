@@ -10,15 +10,17 @@
   const clamp = n => Math.min(1, Math.max(0, n)), smooth = n => (n = clamp(n)) * n * (3 - 2 * n), ease = n => (1 - Math.cos(Math.PI * clamp(n))) / 2, mix = (a, b, n) => a + (b - a) * n;
   const make = (name, parent) => { const el = document.createElement('div'); el.className = name; parent.append(el); return el; };
   const latch = copy.querySelector('.unlatch');
-  const stacked = () => matchMedia('(max-width: 999px)').matches;
+  const stacked = () => matchMedia('(max-width: 719px)').matches;
   const still = () => !root.classList.contains('anim') || root.classList.contains('quiet');
   let sheet = null, cast = null, flat = null, pose = null, frame = 0, size = 0;
   let state = root.classList.contains('opening') ? 'shut' : 'open'; // shut, turning or open
   // The shut book is far smaller than the open one, so the page below moves up to meet it. n = 1 is small, n = 0 full size.
   // hidden: how much of its height is still folded away (stacked layouts only).
+  // Shut it is a tall book, about 3 wide and 4 high. Open, the pages need more room, so on laptops it widens on the way.
+  const slim = () => stacked() ? 1 : Math.min(1, .74 * (left.offsetHeight + 40) / (left.offsetWidth + 20));
   const tuck = (n, hidden = n && stacked() ? right.offsetHeight - 8 : 0) => {
     const small = parseFloat(getComputedStyle(stage).getPropertyValue('--small')) || 1, whole = stage.offsetHeight;
-    stage.style.setProperty('--shut', n); stage.style.marginBottom = n || hidden ? (whole - hidden) * (1 - n * (1 - small)) - whole + 'px' : '';
+    stage.style.setProperty('--shut', n); if (n === 1) stage.style.setProperty('--slim', slim()); stage.style.marginBottom = n || hidden ? (whole - hidden) * (1 - n * (1 - small)) - whole + 'px' : '';
   };
 
   const clear = () => {
@@ -64,10 +66,10 @@
     const h = across / 2, view = parseFloat(getComputedStyle(stage).perspective) || 2000;
     // How far the rings sit from the viewer's eye line, once open and while still closed. Needed to place the shadow.
     const eye = tall ? copy.offsetTop + left.offsetHeight - stage.offsetHeight / 2 : 0, closed = tall ? 8 - left.offsetHeight : -copy.offsetWidth / 4;
-    const small = parseFloat(getComputedStyle(stage).getPropertyValue('--small')) || 1, page = left.offsetHeight, above = copy.offsetTop;
+    const small = parseFloat(getComputedStyle(stage).getPropertyValue('--small')) || 1, page = left.offsetHeight, above = copy.offsetTop, thin = slim();
     // How far the book still is from its open place. The rings travel in one straight, even line on the screen while the book grows,
     // so it never drifts one way and then back.
-    const away = near => { const size = mix(small, 1, near); return tall ? (above + page - mix(small * (above + 8), above + page, near) / size) / (page - 8) : small * (1 - near) / size; };
+    const away = near => { const size = mix(small, 1, near); return tall ? (above + page - mix(small * (above + 8), above + page, near) / size) / (page - 8) : small * thin * (1 - near) / (size * mix(thin, 1, near)); };
 
     return (t, near) => {
       const curl = mix(CURL, CURL * .55, smooth(t)), lift = s => 180 * smooth(t * (1 + curl) - curl * (1 - s));
