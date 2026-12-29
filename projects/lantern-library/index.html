@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lantern Library and FLEX | Surabhi Rajbhandari</title>
-<meta name="description" content="Case study: a book finder and a card game that help parents and kids read together. Made in three hours at Conflux with Amazon and Reading Partners.">
+<meta name="description" content="A school library prototype where children choose a book with a parent, plus a card game they can play together after reading. Designed at Conflux.">
 <meta property="og:title" content="Lantern Library and FLEX | Surabhi Rajbhandari">
-<meta property="og:description" content="A book finder and a card game that help parents and kids read together. Made in three hours at Conflux with Amazon and Reading Partners.">
+<meta property="og:description" content="A school library prototype where children choose a book with a parent, plus a card game they can play together after reading. Designed at Conflux.">
 <meta property="og:image" content="https://surabhirajbhandari.github.io/assets/preview.jpg">
 <meta property="og:url" content="https://surabhirajbhandari.github.io/projects/lantern-library/">
 <meta property="og:type" content="website">
@@ -22,10 +22,10 @@
 <nav class="toc" id="toc" aria-label="On this page">
   <a href="#overview">Overview</a>
   <a href="#solution">Solution</a>
-  <a href="#flows">Core flows</a>
+  <a href="#flows">Book choice</a>
   <a href="#flex">FLEX</a>
-  <a href="#framing">Framing</a>
-  <a href="#ideas">Ideas</a>
+  <a href="#framing">Reading together</a>
+  <a href="#ideas">Concepts</a>
   <a href="#constraints">Constraints</a>
   <a href="#tradeoff">Trade-off</a>
   <a href="#outcome">Outcome</a>
@@ -45,26 +45,27 @@
 
 <section id="overview">
   <p class="eyebrow">Overview</p>
-  <h2>Parents want to help their kids read. They aren’t sure how.</h2>
-  <p>Amazon and Reading Partners brought students together around falling literacy. We were six students and two Amazon employees, and <b>we had three hours</b>. That left no time for our own interviews, so we worked from research shared at the event, based on four families.</p>
-  <div class="cols"><div><h3>They want help in the moment.</h3><p>Parents want support while they’re reading, not a lesson on how to teach it.</p></div><div><h3>They doubt themselves.</h3><p>When a child gets stuck, parents have ways to help. They aren’t sure they’re doing it right.</p></div><div><h3>They can’t find a good fit.</h3><p>Free advice is too general. Tutoring and paid apps cost more than they can afford.</p></div></div>
+  <h2>When a child gets stuck on a word, what should a parent do?</h2>
+  <p>Sound it out together? Give a hint? Wait a few seconds? In research shared at Conflux, parents already had ways to help. <b>They weren’t sure whether they were helping.</b></p>
+  <p>Amazon and Reading Partners gave us three hours to design for families reading at home. Our team of six students and two Amazon employees worked from the event’s research with four families. We didn’t conduct our own interviews.</p>
+  <div class="cols"><div><h3>Timing</h3><p>Parents wanted guidance they could use with a book open in front of them.</p></div><div><h3>Confidence</h3><p>They wanted to know whether the help they offered was working.</p></div><div><h3>Cost</h3><p>Free advice often felt too general. Tutoring and paid apps could be out of reach.</p></div></div>
   <div class="panel pad">
-    <span class="tag">A parent’s journey, from the event’s research</span>
+    <span class="tag">How families approached reading at home</span>
     <ul class="line five">
       <li><i></i><b>Notice</b><span>My child needs support</span></li>
       <li><i></i><b>Look</b><span>Search for advice</span></li>
-      <li class="us"><i></i><b>Choose</b><span>The child joins, to pick books</span></li>
+      <li class="us"><i></i><b>Choose</b><span>Pick a book together</span></li>
       <li><i></i><b>Read</b><span>Read together</span></li>
       <li><i></i><b>Repeat</b><span>Build a routine</span></li>
     </ul>
   </div>
-  <p style="margin-top:28px">The child isn’t involved until the third stage, when it’s time to pick books. <b>That’s where Lantern Library starts.</b></p>
+  <p style="margin-top:28px">One detail stood out to me in the journey map. <b>Choosing a book was the first decision the parent and child made together.</b> That’s where we started.</p>
 </section>
 
 <section id="solution">
   <p class="eyebrow">Solution</p>
-  <h2>Lantern Library finds the book. FLEX turns it into time together.</h2>
-  <p>One is a website a parent and child go through side by side. The other is a card game for the table, once the book is open.</p>
+  <h2>Kids choose a library book and lead a game about it.</h2>
+  <p><b>Lantern Library</b> suggests three books based on a child’s interests and reading level. The child picks one to borrow from school. After reading, they can use <b>FLEX</b> cards to act out a scene, draw a setting or talk about a favorite character with their grown-up.</p>
   <div class="duo">
     <div class="panel pic"><img src="images/picks.jpg" width="1500" height="937" alt="Lantern Library screen reading Maya, I found 3 books just for you, with three illustrated books and the middle one chosen"></div>
     <div class="panel pic"><img src="images/rule-book.jpg" width="1500" height="924" alt="Handwritten sheet titled Rule Book and Designs, FLEX card game, with the rules and six small cards drawn in marker"></div>
@@ -73,28 +74,30 @@
 </section>
 
 <section id="flows">
-  <p class="eyebrow">Core flows</p>
-  <h2>The child answers, the parent adds a score, and the child picks</h2>
-  <p>It takes about five minutes on the couch. A firefly named Glow asks the questions and can read them out loud. <b>Partway through, Glow asks the child to pass the screen to their grown-up</b>, then the child gets the final say.</p>
+  <p class="eyebrow">Choosing a book</p>
+  <h2>The phone changes hands twice.</h2>
+  <p>Glow, a firefly who can read the questions aloud, guides the family through a five-minute activity. The child picks interests, then passes the phone to a grown-up for the school report. <b>The phone goes back to the child for the final choice.</b></p>
   <div class="flows">
-    <figure><div class="panel shot butter"><span class="tag">Child</span><div class="phone tall"><img src="images/interests.jpg" width="600" height="1200" loading="lazy" alt="Phone screen asking What do you love to read about, with picture tiles for animals, dinosaurs, space and more"></div></div><figcaption><h3>Pick what you love</h3><p>Big pictures, so kids who can’t read yet can answer too.</p></figcaption></figure>
-    <figure><div class="panel shot blush"><span class="tag">Child</span><div class="phone tall"><img src="images/books.jpg" width="600" height="1200" loading="lazy" alt="Phone screen asking Have you read any of these, with illustrated book covers and hearts on two of them"></div></div><figcaption><h3>Heart the good ones</h3><p>Books they already liked help shape the picks.</p></figcaption></figure>
-    <figure><div class="panel shot sky"><span class="tag">Parent</span><div class="phone tall"><img src="images/score.jpg" width="600" height="1200" loading="lazy" alt="Phone screen for grown-ups showing a sample school reading report and the score 640L"></div></div><figcaption><h3>Add a reading score</h3><p>The parent adds a school report and checks the number.</p></figcaption></figure>
-    <figure><div class="panel shot sun"><span class="tag">Child</span><img style="width:94%;border-radius:8px;box-shadow:0 18px 36px -18px #4a2f0a80" src="images/picks.jpg" width="1500" height="937" loading="lazy" alt="Three illustrated books with the middle one, Zoey and Sassafras, chosen, and a line saying why each was suggested"></div><figcaption><h3>Choose one of three</h3><p>Each book comes with a reason. The child decides.</p></figcaption></figure>
+    <figure><div class="panel shot butter"><span class="tag">Child</span><div class="phone tall"><img src="images/interests.jpg" width="600" height="1200" loading="lazy" alt="Phone screen asking What do you love to read about, with picture tiles for animals, dinosaurs, space and more"></div></div><figcaption><h3>Pick an interest</h3><p>Picture tiles let early readers answer on their own.</p></figcaption></figure>
+    <figure><div class="panel shot blush"><span class="tag">Child</span><div class="phone tall"><img src="images/books.jpg" width="600" height="1200" loading="lazy" alt="Phone screen asking Have you read any of these, with illustrated book covers and hearts on two of them"></div></div><figcaption><h3>Mark familiar favorites</h3><p>A heart tells Glow which books the child enjoyed.</p></figcaption></figure>
+    <figure><div class="panel shot sky"><span class="tag">Parent</span><div class="phone tall"><img src="images/score.jpg" width="600" height="1200" loading="lazy" alt="Phone screen for grown-ups showing a sample school reading report and the score 640L"></div></div><figcaption><h3>Check the reading score</h3><p>A parent adds a school report and confirms the score.</p></figcaption></figure>
+    <figure><div class="panel shot sun"><span class="tag">Child</span><img style="width:94%;border-radius:8px;box-shadow:0 18px 36px -18px #4a2f0a80" src="images/picks.jpg" width="1500" height="937" loading="lazy" alt="Three illustrated books with the middle one, Zoey and Sassafras, chosen, and a line saying why each was suggested"></div><figcaption><h3>Choose one of three books</h3><p>Each recommendation explains why it might fit.</p></figcaption></figure>
   </div>
-  <h2 class="next">Then the parent gets help for the reading part</h2>
+  <h2 class="next">What can a parent do once the book comes home?</h2>
+  <p>A printable packet gives parents a place to start the conversation. They can also read suggestions from other parents and a school librarian, or look at how their child’s reading level has changed.</p>
   <div class="panel trio lilac">
     <div><div class="phone tall"><img src="images/packet.jpg" width="600" height="1200" loading="lazy" alt="Phone screen titled Parent packet with a download button, a reading plan, discussion questions and activities"></div><span class="tag">A packet to print</span></div>
     <div><div class="phone tall"><img src="images/chat.jpg" width="600" height="1200" loading="lazy" alt="Phone screen with a book chat where a school librarian and a parent have posted messages"></div><span class="tag">Tips from other parents</span></div>
     <div><div class="phone tall"><img src="images/progress.jpg" width="600" height="1200" loading="lazy" alt="Phone screen showing a child’s reading level over time as a line chart"></div><span class="tag">Reading level over time</span></div>
   </div>
-  <p style="margin-top:28px">The family, school, scores and messages are made up for the prototype. The covers were drawn for it too, and aren’t the publishers’ art.</p>
+  <p style="margin-top:28px">The family, school, scores and messages are fictional. The book covers are illustrations made for the prototype.</p>
 </section>
 
 <section id="flex">
   <p class="eyebrow">FLEX</p>
-  <h2>A card game that works with any book, and needs no screen</h2>
-  <p>FLEX checks reading comprehension without feeling like a quiz. We wrote the rules and drew the first six cards by hand at the event.</p>
+  <h2>FLEX turns a question about the story into a game.</h2>
+  <p>Imagine pulling the “Draw the setting” card after reading a chapter set in a castle. The child sketches towers and flags. Their grown-up guesses the place, and together they flip back to see where the flags appeared.</p>
+  <p>That’s one way to play FLEX. <b>The child knows the answer, and the adult gets to guess.</b> We wrote the rules and drew the first six cards by hand at the event.</p>
   <ul class="panel deck night" aria-label="FLEX cards">
     <li class="charades"><span>Charades</span><p>Mimic the protagonist</p><svg viewBox="139 268 330 254" aria-hidden="true"><path d="M194 540L188 420C188 392 204 379 222 377C205 355 196 336 196 315C197 290 224 277 250 278C275 280 288 304 293 330C296 350 294 366 298 380L323 418C346 400 361 382 370 358C366 345 374 341 386 338C400 330 411 332 416 345C423 361 418 373 404 373L391 371C389 395 385 415 375 432C360 456 345 466 330 466C312 466 303 452 298 440L310 540Z" fill="#dcf20a"/><path d="M298 440L310 540M221 440L227 540M219 333L221 318Q232 315 239 323M255 320L260 303Q269 306 273 315M234 356L268 334L270 360Q262 372 252 371Q241 370 234 356ZM305 299L325 279M310 317L340 307M314 337L343 341"/></svg></li>
     <li class="charades"><span>Charades</span><p>Mimic the antagonist</p><svg viewBox="116 785 330 257" aria-hidden="true"><path d="M225 795C217 816 222 846 250 850L264 838C245 838 230 820 225 795ZM339 795C344 805 351 820 350 838C346 855 330 859 316 859L310 842C330 840 342 825 339 795Z" fill="#6ed22e"/><path d="M205 1060L203 930C205 915 215 910 230 907L255 903C240 885 238 870 243 855C250 838 265 828 285 828C305 828 318 845 322 860C326 880 325 895 327 908L370 906C382 908 386 925 390 950L404 1060Z" fill="#6ed22e"/><path d="M261 853L281 877M312 859L293 873M276 897Q292 921 308 895M256 955C260 985 275 995 298 997L346 1008M360 942L302 981Q288 1000 294 1012Q312 1016 344 1011M373 969Q362 970 358 985L346 1008M238 1022Q250 1038 270 1036L334 1026M375 815Q378 835 362 837M387 806Q388 825 411 821M370 850Q390 848 392 862M402 862Q403 842 420 838M173 883Q173 902 148 898M190 890Q180 910 201 906M141 924Q160 922 160 945M170 950Q178 931 190 927"/><circle cx="265" cy="879" r="5.5" fill="#17161b" stroke="none"/><circle cx="309" cy="880" r="5.5" fill="#17161b" stroke="none"/></svg></li>
@@ -109,51 +112,53 @@
     <li class="heart"><span>Heart</span><p>Who was your favorite character? Why?</p><svg viewBox="14 8 362 252" aria-hidden="true"><g transform="translate(72 0)"><path d="M-46 275L-45 205C-43 186 -34 179 -18 176C-32 160 -35 143 -29 128C-22 110 -4 106 8 109C27 115 34 134 33 152C33 164 29 171 26 176C42 181 49 194 50 210L52 275Z" fill="#dcf20a"/><path d="M-14 156Q0 170 14 154"/><circle cx="-13" cy="137" r="5" fill="#17161b" stroke="none"/><circle cx="11" cy="135" r="5" fill="#17161b" stroke="none"/></g><g transform="translate(318 0)"><path d="M-46 275L-45 205C-43 186 -34 179 -18 176C-32 160 -35 143 -29 128C-22 110 -4 106 8 109C27 115 34 134 33 152C33 164 29 171 26 176C42 181 49 194 50 210L52 275Z" fill="#4db2e6"/><path d="M-10 160L12 158"/><circle cx="-13" cy="140" r="5" fill="#17161b" stroke="none"/><circle cx="11" cy="138" r="5" fill="#17161b" stroke="none"/></g><g transform="translate(195 0)"><path d="M-24 118C-46 112 -48 88 -40 78C-38 96 -28 104 -12 108ZM22 118C46 112 48 88 40 78C38 96 28 102 12 108Z" fill="#6ed22e"/><path d="M-46 275L-45 205C-43 186 -34 179 -18 176C-32 160 -35 143 -29 128C-22 110 -4 106 8 109C27 115 34 134 33 152C33 164 29 171 26 176C42 181 49 194 50 210L52 275Z" fill="#6ed22e"/><path d="M-20 128L-5 138M20 126L6 137M-13 156Q1 172 15 154"/><circle cx="-12" cy="146" r="5" fill="#17161b" stroke="none"/><circle cx="12" cy="144" r="5" fill="#17161b" stroke="none"/></g><path d="M195 66C178 53 168 41 171 29C176 18 191 19 195 31C199 19 214 18 219 29C222 41 212 53 195 66Z" fill="#17161b"/></svg></li>
     <li class="sticker"><span>Sticker card</span><p>Collect mini stickers</p><svg viewBox="18 40 354 240" aria-hidden="true"><circle cx="195" cy="215" r="38" stroke-width="5" stroke-dasharray="9 12"/><circle cx="305" cy="215" r="38" stroke-width="5" stroke-dasharray="9 12"/><circle cx="305" cy="105" r="38" stroke-width="5" stroke-dasharray="9 12"/><path d="M85 62L98 92L130 95L106 116L114 148L85 131L56 148L64 116L40 95L72 92Z" fill="#dcf20a"/><path d="M195 142C166 120 152 101 157 82C165 64 189 67 195 86C201 67 225 64 233 82C238 101 224 120 195 142Z" fill="#6ed22e"/><path d="M85 192C74 182 58 181 44 185V240C58 236 74 238 85 248C96 238 112 236 126 240V185C112 181 96 182 85 192ZM85 192V248" fill="#4db2e6"/></svg></li>
   </ul>
-  <p style="margin-top:24px">Six cards are traced from our original drawings. The other six were drawn afterward, from the rules we wrote.</p>
-  <div class="cols two"><div><h3>Charades</h3><p>Act out a character, the ending, the scariest moment, the problem or a friendship.</p></div><div><h3>Vocabulary</h3><p>The parent picks a new word from the book. The child guesses it, then uses it in a sentence.</p></div><div><h3>Pictionary</h3><p>The child draws a place from the story, and the parent guesses what it is.</p></div><div><h3>Heart</h3><p>Share what you learned from the hero, or your favorite character and why.</p></div></div>
+  <p style="margin-top:24px">Six of these cards are tracings of our original sketches. The other six were drawn later using the rules we wrote at Conflux.</p>
+  <div class="cols two"><div><h3>Charades</h3><p>Act out a character, a friendship or a moment from the story. See if your partner recognizes it.</p></div><div><h3>Vocabulary</h3><p>The grown-up picks a new word from the book. The child guesses what it means and uses it in a sentence.</p></div><div><h3>Pictionary</h3><p>The child draws a place from the book. The grown-up guesses where the scene takes place.</p></div><div><h3>Heart</h3><p>Choose a favorite character and explain why, or talk about something the main character taught you.</p></div></div>
 </section>
 
 <section id="framing">
   <p class="eyebrow">Framing the problem</p>
-  <h2>We wrote the problem the way a parent would say it</h2>
-  <p>We put every frustration on a sticky note, grouped the similar ones and chose one problem to work on.</p>
-  <blockquote class="say"><p>“As a parent, I am trying to support my child’s reading goals but they struggle with being self-driven because there is a lack of incentive for the child and clarity of where they’re at for the parents, which makes me feel overwhelmed.”</p><footer>Our problem statement, from the sheet on our table</footer></blockquote>
+  <h2>What would make a parent feel like a reading partner?</h2>
+  <p>We grouped the frustrations from the research on sticky notes. Two kept showing up together. Parents wanted to know how their child was doing, and children needed a reason to pick up a book on their own.</p>
+    <blockquote class="say"><p>How might we help parents become empowering reading buddies?</p><footer>Our team’s design question at Conflux</footer></blockquote>
   <div class="duo">
     <div class="panel pic"><img src="images/sticky-notes.jpg" width="960" height="700" loading="lazy" alt="Pink, yellow and teal sticky notes with handwriting, spread across a table between paper, pens and markers"></div>
     <div class="panel pic"><img src="images/problem.jpg" width="770" height="430" loading="lazy" alt="The problem statement handwritten on white paper, lying on a table with sticky notes and pens"></div>
   </div>
-  <p style="margin-top:40px">It holds two people’s problems at once: a child with no reason to read, and a parent who can’t see where they stand. So we asked: <b>How might we help parents become empowering reading buddies?</b></p>
-  <div class="cols two"><div><h3>Motivation</h3><p>Some kids don’t feel like reading on their own.</p></div><div><h3>Clarity</h3><p>Parents can’t always see where their child stands.</p></div><div><h3>Access</h3><p>Not every family has new technology or money for subscriptions.</p></div><div><h3>Closeness</h3><p>Parents want to help without turning into the teacher.</p></div></div>
+  <p style="margin-top:40px">Our worksheet described an overwhelmed parent. I found it useful to read each idea from both sides. <b>What would the child get to decide, and where could the adult help?</b></p>
+  <div class="cols two"><div><h3>Motivation</h3><p>Let the child choose a story they actually want to read.</p></div><div><h3>Clarity</h3><p>Give parents a way to see what their child has read and how they’re progressing.</p></div><div><h3>Access</h3><p>Keep the activities usable without a new device or a subscription.</p></div><div><h3>Closeness</h3><p>Give the adult a turn to play, too.</p></div></div>
 </section>
 
 <section id="ideas">
   <p class="eyebrow">Exploring ideas</p>
-  <h2>We had 64 ideas, and kept two that work together</h2>
-  <p>We each filled a Crazy 8s sheet. Pieces of both ideas were already there: friends reading the same book, progress a child can unlock, and a game to play after each book.</p>
-  <div class="panel fit"><img src="images/crazy-8s.jpg" width="1500" height="596" loading="lazy" alt="Two sheets of paper folded into eight boxes. One has written ideas such as a reading club and a board game after each book. The other has drawings of a progress path, a parent and child reading, and friends sharing a book."></div>
+  <h2>We chose two ideas from 64 sketches.</h2>
+  <p>In our Crazy 8s sketches, we explored reading clubs, rewards for progress and a game to play after finishing a book. The book finder gave the child a choice at the library. <b>The card game gave them another turn to lead at home.</b></p>
+    <div class="panel fit"><img src="images/crazy-8s.jpg" width="1500" height="596" loading="lazy" alt="Two sheets of paper folded into eight boxes. One has written ideas such as a reading club and a board game after each book. The other has drawings of a progress path, a parent and child reading, and friends sharing a book."></div>
+  <p style="margin-top:32px">We left the shared reading list and the library art display for a later version.</p>
   <div class="panel pad">
-    <span class="tag">Our plan for Lantern Library, and what we built</span>
+    <span class="tag">Which parts of Lantern Library did we prototype?</span>
     <table class="grid4 plan"><thead><tr><td></td><th scope="col">In the prototype</th></tr></thead><tbody>
       <tr><th scope="row">Get to know the child<small style="display:block;color:#5f6368;font-size:14px;line-height:1.4">The child picks interests, and a parent adds a reading score.</small></th><td><svg viewBox="0 0 14 14" role="img" aria-label="Yes"><circle cx="7" cy="7" r="6.5" fill="currentColor"/></svg></td></tr>
       <tr><th scope="row">Suggest three books<small style="display:block;color:#5f6368;font-size:14px;line-height:1.4">Each one should interest and challenge the child.</small></th><td><svg viewBox="0 0 14 14" role="img" aria-label="Yes"><circle cx="7" cy="7" r="6.5" fill="currentColor"/></svg></td></tr>
-      <tr><th scope="row">Pick one up at school<small style="display:block;color:#5f6368;font-size:14px;line-height:1.4">The book comes from the school library, so it’s free.</small></th><td><svg viewBox="0 0 14 14" role="img" aria-label="Yes"><circle cx="7" cy="7" r="6.5" fill="currentColor"/></svg></td></tr>
+      <tr><th scope="row">Pick one up at school<small style="display:block;color:#5f6368;font-size:14px;line-height:1.4">The prototype shows how a family would borrow the book for free.</small></th><td><svg viewBox="0 0 14 14" role="img" aria-label="Yes"><circle cx="7" cy="7" r="6.5" fill="currentColor"/></svg></td></tr>
       <tr><th scope="row">Give parents a packet<small style="display:block;color:#5f6368;font-size:14px;line-height:1.4">Prompts, conversation starters and activities they can print.</small></th><td><svg viewBox="0 0 14 14" role="img" aria-label="Yes"><circle cx="7" cy="7" r="6.5" fill="currentColor"/></svg></td></tr>
       <tr><th scope="row">Show who else is reading it<small style="display:block;color:#5f6368;font-size:14px;line-height:1.4">Kids see the names of others with the same book.</small></th><td><svg viewBox="0 0 14 14" role="img" aria-label="Not yet"><circle cx="7" cy="7" r="6" fill="none" stroke="#8a8a86"/></svg></td></tr>
-      <tr><th scope="row">Bring it back to the library<small style="display:block;color:#5f6368;font-size:14px;line-height:1.4">The child makes a drawing to hang there.</small></th><td><svg viewBox="0 0 14 14" role="img" aria-label="Not yet"><circle cx="7" cy="7" r="6" fill="none" stroke="#8a8a86"/></svg></td></tr>
+      <tr><th scope="row">Share a drawing at school<small style="display:block;color:#5f6368;font-size:14px;line-height:1.4">The child makes a drawing to hang there.</small></th><td><svg viewBox="0 0 14 14" role="img" aria-label="Not yet"><circle cx="7" cy="7" r="6" fill="none" stroke="#8a8a86"/></svg></td></tr>
     </tbody></table>
   </div>
 </section>
 
 <section id="constraints">
   <p class="eyebrow">Constraints</p>
-  <h2>The event set six conditions. Here’s where each one shows up.</h2>
-  <div class="cols"><div><h3>Costs nothing</h3><p>Books come from the school library. There’s no subscription.</p></div><div><h3>Gives parents clear feedback</h3><p>A progress page shows every book their child finishes.</p></div><div><h3>Comes through the school</h3><p>Families pick books up there, and the school librarian joins the chat.</p></div><div><h3>Makes reading level visible</h3><p>The parent adds a school report, and sees the level change over time.</p></div><div><h3>Mixes online and offline</h3><p>The website finds the book. The packet prints out, and FLEX needs no screen.</p></div><div><h3>Feels engaging, not like homework</h3><p>Kids choose their own book, and a parent can play along without teaching a lesson.</p></div></div>
+  <h2>How could a school offer this to families for free?</h2>
+  <p>The brief gave us six constraints. Building around the school library meant we could start with books families could already borrow and put the activities in a packet they could take home.</p>
+  <div class="cols"><div><h3>Free to borrow</h3><p>Families would borrow books through school without paying for a subscription.</p></div><div><h3>Feedback for parents</h3><p>A reading history shows which books the child has finished.</p></div><div><h3>School support</h3><p>The school would handle pickup. The prototype also shows a librarian joining the parent chat.</p></div><div><h3>Reading level</h3><p>Parents can see how scores from school reports change over time.</p></div><div><h3>Offline activities</h3><p>The reading packet can be printed, and FLEX needs only the cards and drawing supplies.</p></div><div><h3>Child-led play</h3><p>The child can choose a book, then take the lead in a game about it.</p></div></div>
 </section>
 
 <section id="tradeoff">
   <p class="eyebrow">Trade-off</p>
-  <h2>Finding the book needs a screen. Reading it doesn’t.</h2>
-  <p>A website can match a book to a child in minutes, but not every family has new technology. <b>So the screen does the finding, and the reading can happen away from it.</b> The gap is still there, though: a family with no device can play FLEX, but can’t get matched to a book.</p>
+  <h2>FLEX works offline. The book finder still needs a device.</h2>
+  <p>A family with a library book and a paper deck can play without opening the website. But <b>families without a device still miss out on the recommendations</b>, and the packet only helps if someone can print it. I’d want to explore what a school could provide at checkout.</p>
   <div class="panel pad">
     <div class="ends"><span class="tag">On a screen</span><span class="tag">On paper</span></div>
     <ul class="line">
@@ -167,18 +172,18 @@
 
 <section id="outcome">
   <p class="eyebrow">Outcome</p>
-  <h2>We left with a website to click through and a game to play</h2>
+  <h2>We presented a website and a hand-drawn game.</h2>
   <div class="duo">
     <div class="panel pic"><img src="images/team-prototype.jpg" style="aspect-ratio:4/3" width="1600" height="1200" loading="lazy" alt="Seven teammates smiling in an event hall. One holds a laptop showing the Lantern Library home page, and two others hold up the FLEX rule book."></div>
     <div class="panel pic"><img src="images/team.jpg" style="aspect-ratio:4/3" width="1600" height="1200" loading="lazy" alt="Seven teammates standing side by side on a stage, under a large screen that reads Conflux"></div>
   </div>
-  <p style="margin-top:40px"><b>Both are first versions, and neither has been tested with families yet.</b> The next step would be to sit with a few parents and kids while they choose a book and play a round of FLEX.</p>
+  <p style="margin-top:40px"><b>Neither prototype has been tested with families.</b> In a first session, I’d watch who makes the final book choice, whether the family can start a round without help and when they turn back to the book.</p>
 </section>
 
 <section id="reflection">
   <p class="eyebrow">Reflection</p>
   <h2>What I learned</h2>
-  <div class="cols two"><div><h3>Two users can share one screen.</h3><p>The parent and child need different things from the same five minutes. Handing the screen over partway gave each of them a job, and kept the final choice with the child.</p></div><div><h3>Not every answer has to be an app.</h3><p>Some families don’t have new technology. Half of our answer is a deck of cards you could draw at the kitchen table.</p></div></div>
+  <div class="cols two"><div><h3>Who gets the phone back matters.</h3><p>If the recommendations appeared while the parent held the phone, the parent could easily pick the book. That made the handoff as important to me as the recommendations themselves.</p></div><div><h3>The adult can be the one guessing.</h3><p>I like the drawing card because it gives the parent a real question to ask. If they guess the wrong place, the child gets to explain which details they noticed in the story.</p></div></div>
 </section>
 </main>
 <footer class="links"><a href="../../images/SurabhiR_Resume.pdf" target="_blank" rel="noopener">Resume<span class="sr"> (opens in a new tab)</span></a><a href="https://www.linkedin.com/in/surabhi-rajbhandari" target="_blank" rel="noopener">LinkedIn<span class="sr"> (opens in a new tab)</span></a><a href="mailto:surabhi1@uw.edu">Email</a><a href="https://surabhirajbhandari.substack.com/" target="_blank" rel="noopener">Substack<span class="sr"> (opens in a new tab)</span></a></footer>
