@@ -56,10 +56,10 @@ html{scroll-padding-bottom:128px;}
 .hello-in{--k:min(100vw/1440,(100svh - 108px)/792,1.6px);--arc:calc(var(--k)*1040);align-self:start;align-content:start;height:calc(var(--k)*792);margin-top:calc((100svh - 108px - var(--k)*792)*.42);padding-top:calc(var(--k)*45)}
 .seat{width:calc(var(--k)*236);margin-top:calc(var(--k)*-52)}
 /* laptops: the title in Fraunces, the two degrees smaller, one line each */
-.hello-in .say{margin-top:calc(var(--k)*34);font:400 calc(var(--k)*62)/1.1 var(--title);letter-spacing:-.012em;word-spacing:0;-webkit-text-stroke:0}
-.hello-in .how{margin-top:calc(var(--k)*12);font-size:max(17px,var(--k)*26);line-height:1.35;white-space:nowrap}
-.hello-in .who{max-width:none;margin-top:calc(var(--k)*38);font-size:max(15.5px,var(--k)*20);line-height:1.6;white-space:nowrap}
-.hello-in .seeks{max-width:none;margin-top:calc(var(--k)*36);font-size:max(15.5px,var(--k)*21);white-space:nowrap}.seeks br{display:none}}
+.hello-in .say{margin-top:calc(var(--k)*28);font:400 calc(var(--k)*68)/1.1 var(--title);letter-spacing:-.012em;word-spacing:0;-webkit-text-stroke:0}
+.hello-in .how{margin-top:calc(var(--k)*10);font-size:max(18px,var(--k)*32);line-height:1.35;white-space:nowrap}
+.hello-in .who{max-width:none;margin-top:calc(var(--k)*28);font-size:max(16px,var(--k)*25);line-height:1.5;white-space:nowrap}.who::before,.who::after{height:3.2em;left:calc(100% + .5em)}.who::before{left:auto;right:calc(100% + .5em)}
+.hello-in .seeks{max-width:none;margin-top:calc(var(--k)*28);font-size:max(15.5px,var(--k)*25.5);white-space:nowrap}.seeks br{display:none}}
 @media(min-width:800px) and (max-width:920px) and (min-height:560px) and (orientation:landscape){.hello-in .seeks{font-size:14px}}
 .home .hush{right:auto;left:16px}.home .tidy{font-family:var(--plain);font-weight:500}.home .hush,.home .dock a,.home .top li a{font-family:var(--title);font-weight:400}
 
