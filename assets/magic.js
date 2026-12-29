@@ -14,7 +14,7 @@
 
     // Titles stand still. Only their ASCII flourishes grow, from the word outwards (trim.css), once they are clear of the icon bar.
     const plot = new IntersectionObserver(entries => entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('drawn'); plot.unobserve(entry.target); } }), { rootMargin: '0px 0px -150px 0px' });
-    document.querySelectorAll('.picked, .board h2, .letters .tw-paper h2, .so h3, .sheet-in').forEach(el => { el.classList.add('plot'); plot.observe(el); });
+    document.querySelectorAll('.picked, .board h2, .mail-line, .so h3, .sheet-in').forEach(el => { el.classList.add('plot'); plot.observe(el); });
 
     const front = document.querySelector('.magic'), f = front.getContext('2d');
     const rand = (lo, hi) => lo + Math.random() * (hi - lo), pick = list => list[Math.random() * list.length | 0];
@@ -24,10 +24,10 @@
     // The twinkles: one small silver star for about every hand's width the mouse travels, never more than eight at once.
     const sparks = [], STEP = 85, MOST = 8; let from = null, way = 0;
     const ON_DARK = ['#ffffff', '#e4e7ee'], ON_LIGHT = ['#8f96a3', '#a3a9b5', '#7f8695'];
-    const inks = target => target.closest?.('.garden, .right, .left, .page, .board, .foot, .dock, .top.on') ? ON_LIGHT : ON_DARK;
+    const inks = target => target.closest?.('.garden, .right, .left, .page, .me, .board, .foot, .dock, .top.on') ? ON_LIGHT : ON_DARK;
     const sparkle = (x, y, ink, n = 1, push = 10) => { while (n-- && sparks.length < MOST) { const a = rand(0, 6.3), v = rand(.3, 1) * push; sparks.push({ x: x + rand(-7, 7), y: y + rand(-7, 7), vx: Math.cos(a) * v, vy: Math.sin(a) * v + 7, life: 1, s: rand(3, 5), c: pick(ink) }); } };
-    // none over the pond, from the top of the page down past the notebook, nor over the bars while the pond is behind them
-    const pond = document.querySelector('#about'), wet = e => e.clientY < pond.getBoundingClientRect().bottom;
+    // none over the pond at the top of the page, nor over the bars while the pond is behind them
+    const pond = document.querySelector('.hero'), wet = e => e.target.closest?.('.top') || e.clientY < pond.getBoundingClientRect().bottom;
     addEventListener('pointermove', e => {
       if (paused || wet(e) || e.pointerType !== 'mouse') { from = null; return; }
       if (from) way += Math.hypot(e.clientX - from[0], e.clientY - from[1]);

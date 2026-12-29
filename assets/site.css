@@ -1,8 +1,7 @@
-@font-face{font-family:"Schibsted Grotesk";src:url(schibsted-grotesk.woff2) format("woff2");font-weight:400 900;font-display:swap}
 :root{color-scheme:light;--ink:#17151c;--soft:#5b5763;--line:#dedbe2;--accent:#a01f66;--tint:#faeaf2;--water:#a8d5f0;--teal:#1f6d66;--navy:#1c2352;--leaf:#c9e2bd;--gut:clamp(20px,5vw,64px);--gap:clamp(72px,10vw,128px)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:24px}
-body{margin:0;background:#fff;color:var(--ink);font:400 17px/1.6 "Schibsted Grotesk",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{margin:0;background:#fff;color:var(--ink);font:400 17px/1.6 "Source Serif 4",Georgia,serif;-webkit-font-smoothing:antialiased}
 img,video{display:block;max-width:100%;height:auto}
 a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
 a:hover{color:var(--accent)}

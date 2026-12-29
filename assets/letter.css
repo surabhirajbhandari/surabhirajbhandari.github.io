@@ -16,11 +16,16 @@
 .tw-arm.hit{animation:tw-hit .13s}@keyframes tw-hit{45%{scale:1 1}}
 
 /* ---------- on the page ---------- */
-.home .letters{padding-block:clamp(112px,11vw,150px) 132px}.letters .wrap{display:grid;justify-items:center}
+/* her email address above the paper, in the reading font (the 1 of Fraunces looks like an l), with the same dotted curls as “Connect on socials” */
+.home .letters{padding-top:clamp(92px,8vw,112px)}
+.home .foot .mail-line{display:flex;align-items:center;justify-content:center;gap:clamp(8px,1.2vw,16px);max-width:none;margin:0 0 clamp(16px,2vw,28px);font:600 clamp(26px,2.75vw,37px)/1.2 var(--plain);letter-spacing:.02em}
+.mail-line a{padding:6px 4px;color:var(--ink);text-decoration:none;white-space:nowrap;transition:color .2s}.home .foot .mail-line a:hover{color:#8a1c45}
+.mail-line::before,.mail-line::after{content:"";flex:none;width:clamp(46px,5.4vw,78px);aspect-ratio:26/15;background:#5f7047;-webkit-mask:url(ascii-small.svg?v=5) 50%/100% 100% no-repeat;mask:url(ascii-small.svg?v=5) 50%/100% 100% no-repeat}.mail-line::before{scale:-1 1}
+@media(max-width:359px){.home .foot .mail-line{font-size:23px;gap:6px}.mail-line::before,.mail-line::after{width:36px}}
+.home .letters{padding-bottom:132px}.letters .wrap{display:grid;justify-items:center}
 .letters .tw.ready{cursor:pointer}
-.letters .tw-paper{display:grid;align-content:start;justify-items:center;padding:calc(var(--w)*.075) 8% calc(var(--w)*.2);text-align:center;transition:translate .35s}.letters .tw.ready:hover .tw-paper{translate:0 -6px}
-.home .letters h2{max-width:none;font-size:clamp(33px,calc(var(--w)*.092),50px);line-height:1.1}
-.home .letters .tw-line{max-width:none;width:100%;box-sizing:border-box;margin:calc(var(--w)*.028) 0 0;padding:calc(var(--w)*.012) 0 calc(var(--w)*.05);min-height:1.4em;font:400 clamp(16px,calc(var(--w)*.036),19px)/1.4 "Courier Prime",Courier,monospace;color:#3a1420}
+.letters .tw-paper{display:grid;align-content:start;justify-items:center;padding:calc(var(--w)*.1) 8% calc(var(--w)*.2);text-align:center;transition:translate .35s}.letters .tw.ready:hover .tw-paper{translate:0 -6px}
+.home .letters .tw-line{max-width:none;width:100%;box-sizing:border-box;margin:0;padding:0 0 calc(var(--w)*.05);min-height:1.4em;font:400 clamp(18px,calc(var(--w)*.05),23px)/1.4 "Courier Prime",Courier,monospace;color:#3a1420}
 .tw-line.on::after,.tw-thanks.on::after{content:"";display:inline-block;width:.09em;height:1.05em;margin-left:.08em;vertical-align:-.16em;background:currentColor;animation:tw-blink 1.1s steps(1) infinite}@keyframes tw-blink{50%{opacity:0}}
 .letters .btn,.lt .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border:0;border-radius:24px;background:#4b532f;font:500 17px/1.2 var(--plain);color:#fff;text-decoration:none;white-space:nowrap;cursor:pointer;transition:background-color .2s,scale .15s}
 .home .letters .btn:hover,.lt .btn:hover{background:#66733f;color:#fff}.letters .btn:active,.lt .btn:active{scale:.97}.home .letters .btn:focus-visible{outline:3px solid #a5173f;outline-offset:3px}
@@ -29,7 +34,7 @@
 /* her profiles, on round typewriter keys */
 .so{margin-top:26px;text-align:center}.home .so h3{margin:0;font:500 26px/1.2 var(--title);color:var(--ink)}
 .so ul{display:flex;flex-wrap:wrap;justify-content:center;gap:10px clamp(6px,2.4vw,26px);margin:14px 0 0;padding:0;list-style:none}.so li[hidden]{display:none}
-.home .so a{display:grid;justify-items:center;gap:11px;min-width:76px;font:500 16px/1.2 "Schibsted Grotesk",sans-serif;color:#3a4222;text-decoration:none}
+.home .so a{display:grid;justify-items:center;gap:11px;min-width:76px;font:500 16px/1.2 "Source Serif 4",Georgia,serif;color:#3a4222;text-decoration:none}
 .so-key{display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:radial-gradient(circle at 38% 28%,#fffefa,#f6efe0 62%,#e6dac3);box-shadow:0 0 0 3px #8f9b7b,0 0 0 4.5px #6f7c5b,0 7px 0 1px #65724f,0 12px 12px 1px #2f3a2359;color:var(--ink);transition:translate .12s,box-shadow .12s}.so-key svg{display:block;width:26px;height:26px;overflow:visible}
 .home .so a:hover{color:var(--wine)}.so a:hover .so-key{translate:0 2px;box-shadow:0 0 0 3px #8f9b7b,0 0 0 4.5px #6f7c5b,0 5px 0 1px #65724f,0 9px 10px 1px #2f3a2359}.so a:active .so-key{translate:0 6px;box-shadow:0 0 0 3px #8f9b7b,0 0 0 4.5px #6f7c5b,0 1px 0 1px #65724f,0 3px 4px 1px #2f3a2359}
 .so a:focus-visible{outline:3px solid #a5173f;outline-offset:8px;border-radius:10px}@media(prefers-reduced-motion:reduce){.so-key{transition:none}}.quiet .so-key{transition:none}
@@ -46,7 +51,6 @@ html:has(.lt[open]){overflow:hidden}
 .lt .tw-keys i{pointer-events:auto;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none}
 .lt-feed{position:absolute;z-index:1;left:0;right:0;top:0;bottom:calc(var(--w)*.518);display:flex;flex-direction:column;overflow:hidden auto;overscroll-behavior:contain;scroll-padding:24px 0 calc(var(--w)*.17);scrollbar-width:none}.lt-feed::-webkit-scrollbar{display:none}
 .lt .tw-paper{flex:none;margin:auto 0 0 16.87%;padding:calc(var(--w)*.05) calc(var(--w)*.05) calc(var(--w)*.15);box-shadow:0 1px 1px #3a142026,-6px 8px 14px -8px #2f3a2359}
-.home .lt h2{max-width:none;margin:0;padding-bottom:12px;border-bottom:1px solid #64122b66;font:500 clamp(32px,calc(var(--w)*.066),44px)/1.1 var(--title);text-align:center;color:var(--ink)}
 .lt textarea,.lt .tw-thanks{display:block;box-sizing:border-box;width:100%;min-height:9.6em;margin:16px 0 14px;padding:0 2px;border:0;border-radius:3px;resize:none;overflow:hidden;background:none;font:400 18px/1.6 "Courier Prime",Courier,monospace;color:#2f1119;caret-color:#a5173f;white-space:pre-wrap}
 .lt textarea:focus{outline:none}
 .lt-sign{display:flex;align-items:baseline;gap:10px;font:400 17px/1.4 "Courier Prime",Courier,monospace;color:#5e3a43}.lt-sign input{flex:1;min-width:0;min-height:44px;box-sizing:border-box;padding:4px 2px;border:0;border-bottom:1px dashed #64122b80;border-radius:0;background:none;font:inherit;color:#2f1119}.lt-sign input:focus-visible{outline:none;border-bottom:2px solid #a5173f}.lt-sign input[aria-invalid=true]{border-bottom:2px solid #a5173f;background:#fbe3e6}
@@ -56,7 +60,7 @@ html:has(.lt[open]){overflow:hidden}
 .lt-pack p{grid-column:1/-1;margin:0;font:500 18.5px/1.2 var(--title);text-align:center;color:var(--wine)}
 .lt-pack button{width:68px;height:68px;padding:0;border:0;border-radius:12px;background:none;cursor:grab;touch-action:none}.lt-pack button:focus-visible,.lt-stuck:focus-visible{outline:3px solid #a5173f;outline-offset:2px}.lt-pack button:active{cursor:grabbing}
 .lt-stuck{position:absolute;z-index:2;width:17%;aspect-ratio:1;padding:0;border:0;border-radius:12px;background:none;cursor:grab;touch-action:none}.lt-stuck.held{cursor:grabbing}.lt-stuck img{display:block;width:100%;height:100%;filter:drop-shadow(0 1px 1px #3a1f0a59);pointer-events:none}
-.lt-say{position:absolute;z-index:5;left:50%;bottom:22px;translate:-50% 0;width:max-content;max-width:min(560px,100vw - 32px);box-sizing:border-box;margin:0;padding:12px 20px;border-radius:14px;background:#4b2030;color:#fff;font:500 17px/1.4 "Schibsted Grotesk",sans-serif;text-align:center;box-shadow:0 10px 24px -8px #3a142080}.lt-say:empty{display:none}.lt-say button{min-height:44px;margin:0 0 0 8px;padding:0 6px;border:0;background:none;font:inherit;font-weight:500;color:#fff;text-decoration:underline;text-underline-offset:4px;cursor:pointer}.lt-say button:focus-visible{outline:2px solid #fff}
+.lt-say{position:absolute;z-index:5;left:50%;bottom:22px;translate:-50% 0;width:max-content;max-width:min(560px,100vw - 32px);box-sizing:border-box;margin:0;padding:12px 20px;border-radius:14px;background:#4b2030;color:#fff;font:500 17px/1.4 "Source Serif 4",Georgia,serif;text-align:center;box-shadow:0 10px 24px -8px #3a142080}.lt-say:empty{display:none}.lt-say button{min-height:44px;margin:0 0 0 8px;padding:0 6px;border:0;background:none;font:inherit;font-weight:500;color:#fff;text-decoration:underline;text-underline-offset:4px;cursor:pointer}.lt-say button:focus-visible{outline:2px solid #fff}
 .lt.sent .lt-pack{visibility:hidden}
 @media(max-width:1199px){.lt-side{left:auto;right:24px}.lt .tw{margin-left:calc(var(--w)/-2 - 90px)}}
 /* phones and tablets: stickers in a row under the buttons, the sides of the machine run off the screen */
@@ -83,5 +87,5 @@ html:has(.lt[open]){overflow:hidden}
 @media(max-width:760px){.home .letters{padding-bottom:166px}}
 /* bigger on laptops and desktops, also in a low window. Title, line and button grow with the machine */
 @media(min-width:900px){.letters>.wrap>.tw{--w:clamp(560px,70svh,740px)}
-.home .letters>.wrap>.tw h2{font-size:calc(var(--w)*.094)}.home .letters>.wrap>.tw .tw-line{font-size:calc(var(--w)*.036)}
+.home .letters>.wrap>.tw .tw-line{font-size:calc(var(--w)*.045)}
 .letters>.wrap>.tw .btn{min-height:calc(var(--w)*.092);padding:0 calc(var(--w)*.05);border-radius:99px;font-size:calc(var(--w)*.034)}}

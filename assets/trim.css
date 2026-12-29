@@ -1,6 +1,6 @@
 /* The small things that tie the scrapbook together: washi tape and paper */
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.hint{font:400 21px/1.2 "Jersey 10","Schibsted Grotesk",sans-serif;letter-spacing:.02em}
+.hint{font:400 21px/1.2 "Jersey 10","Source Serif 4",Georgia,serif;letter-spacing:.02em}
 
 /* washi tape over the quote in the notebook. None on the project cards */
 .right blockquote::before{content:"";position:absolute;z-index:2;left:50%;top:-15px;width:108px;height:29px;translate:-50% 0;rotate:-2deg;background:url(tape-rose.svg) 0 0/100% 100%}
@@ -9,16 +9,14 @@
 .sheet-p{position:relative;background:#fffcf4;border-radius:3px;box-shadow:0 1px 1px #3a14201f,0 1px 0 #fff inset,0 22px 26px -18px #2a331a8c,0 8px 18px #2a331a24}
 /* ASCII flourishes, drawn for this site on a grid of round dots: one on each side of a title */
 .home .picked,.home .board h2{gap:22px}
-.home :is(.picked,.board h2,.so h3)::before,.home :is(.picked,.board h2,.so h3)::after,.home .letters .tw-paper h2::after{content:"";flex:none;width:clamp(176px,18.6vw,268px);aspect-ratio:23/11;margin-block:-40px;background:var(--ascii,#84503f);-webkit-mask:url(ascii-wide.svg?v=5) 50%/100% 100% no-repeat;mask:url(ascii-wide.svg?v=5) 50%/100% 100% no-repeat}
+.home :is(.picked,.board h2,.so h3)::before,.home :is(.picked,.board h2,.so h3)::after{content:"";flex:none;width:clamp(176px,18.6vw,268px);aspect-ratio:23/11;margin-block:-40px;background:var(--ascii,#84503f);-webkit-mask:url(ascii-wide.svg?v=5) 50%/100% 100% no-repeat;mask:url(ascii-wide.svg?v=5) 50%/100% 100% no-repeat}
 .home :is(.picked,.board h2,.so h3)::before{scale:-1 1}
 .home .so h3{display:flex;align-items:center;justify-content:center;gap:14px}
 .home .so h3::before,.home .so h3::after{width:72px;aspect-ratio:26/15;margin-block:0;-webkit-mask-image:url(ascii-small.svg?v=5);mask-image:url(ascii-small.svg?v=5);--ascii:#5f7047}
-/* on the typewriter paper it takes the place of the line under the title */
-.home .letters .tw-paper h2::after{display:block;width:calc(var(--w)*.5);aspect-ratio:33/8;margin:2px 0 0 calc(50% - var(--w)*.25);-webkit-mask-image:url(ascii-middle.svg?v=5);mask-image:url(ascii-middle.svg?v=5)}
 @media(max-width:699px){.home .picked,.home .board h2{gap:9px}.home :is(.picked,.board h2,.so h3)::before,.home :is(.picked,.board h2,.so h3)::after{flex:0 1 60px;width:auto;margin-block:0;aspect-ratio:26/15;-webkit-mask-image:url(ascii-small.svg?v=5);mask-image:url(ascii-small.svg?v=5)}.home .so h3{gap:6px;white-space:nowrap}.home .so h3::before,.home .so h3::after{flex-basis:50px}}
 @media(max-width:349px){.home :is(.picked,.board h2,.so h3)::before,.home :is(.picked,.board h2,.so h3)::after{display:none}}
 /* the flourishes grow from the inside out: from the word, from the middle, from the corner of a folder. The left ones are mirrored, so one direction fits both sides */
-.anim .plot{--at:0% 50%;--full:142%;--plot:1.9s cubic-bezier(.45,.1,.5,1)}.anim .so .plot{--plot:1.2s ease-in-out}.anim .tw-paper h2.plot{--at:50% 78%;--full:78%;--plot:1.7s cubic-bezier(.45,.1,.5,1)}.anim .sheet-in.plot{--at:8% 8%;--full:135%;--plot:1.7s .25s cubic-bezier(.45,.1,.5,1)}
+.anim .plot{--at:0% 50%;--full:142%;--plot:1.9s cubic-bezier(.45,.1,.5,1)}.anim .so .plot{--plot:1.2s ease-in-out}.anim .mail-line.plot{--plot:1.2s ease-in-out}.anim .sheet-in.plot{--at:8% 8%;--full:135%;--plot:1.7s .25s cubic-bezier(.45,.1,.5,1)}
 .anim .plot:not(.drawn)::before,.anim .plot:not(.drawn)::after{clip-path:circle(0 at var(--at))}
 .anim .plot.drawn::before,.anim .plot.drawn::after{animation:plot var(--plot) backwards}@keyframes plot{from{clip-path:circle(0 at var(--at))}to{clip-path:circle(var(--full) at var(--at))}}
 /* the folder in the back waits, so its corners grow again when it comes to the front */

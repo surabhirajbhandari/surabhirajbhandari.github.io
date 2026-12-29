@@ -39,11 +39,11 @@
 
       const show = () => {
         gl.activeTexture(gl.TEXTURE1); if (rough) { gl.texImage2D(gl.TEXTURE_2D, 0, gl.RG16F, C, R, 0, gl.RG, gl.FLOAT, slope); }
-        gl.uniform1f(P.time, clock); gl.drawArrays(gl.TRIANGLES, 0, 3);
+        if (hero.lotusAt) place(); gl.uniform1f(P.time, clock); gl.drawArrays(gl.TRIANGLES, 0, 3);
       };
       const flat = () => { now.fill(0); before.fill(0); slope.fill(0); rough = true; show(); rough = false; };
       // Where the lotus pad is, and how wide
-      const place = () => { const o = hero.getBoundingClientRect(), s = hero.querySelector('.seat').getBoundingClientRect(), u = s.width / 2.15; gl.uniform3f(P.lotus, s.left - o.left + s.width / 2, s.bottom - o.top - u * .36, u * 1.12); };
+      const place = () => { if (hero.lotusAt) return gl.uniform3f(P.lotus, ...hero.lotusAt); const o = hero.getBoundingClientRect(), s = hero.querySelector('.seat').getBoundingClientRect(), u = s.width / 2.15; gl.uniform3f(P.lotus, s.left - o.left + s.width / 2, s.bottom - o.top - u * .36, u * 1.12); };
       const fit = () => {
         if (!paint.width || !paint.height || lost) return;
         W = paint.clientWidth || 1; H = paint.clientHeight || 1; canvas.width = paint.width; canvas.height = paint.height;
@@ -104,6 +104,8 @@
       }, { passive: true });
       hero.addEventListener('pointerleave', () => { from = null; });
       hero.addEventListener('pointerdown', e => { if (awake()) { press(...spot(e), 4.2, .85); wake(); } });
+      // the bud opens: one big ring (lotus.js)
+      hero.addEventListener('plunge', e => { if (awake()) { press(e.detail[0] / W * C, e.detail[1] / H * R, 9, 1.5); wake(); } });
       hero.addEventListener('painted', fit);
       new IntersectionObserver(([e]) => { seen = e.isIntersecting; go(); }).observe(hero);
       document.querySelector('.hush').addEventListener('click', () => setTimeout(() => { if (!C || lost) return; if (moves()) go(); else { from = null; flat(); } }));

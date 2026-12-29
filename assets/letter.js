@@ -1,9 +1,9 @@
-// The typewriter at the end of the page. A click opens it big: it types “Dear Subi,” by itself, the keys go down while a
+// The typewriter at the end of the page. A click opens it big: it types “Dear Surabhi,” by itself, the keys go down while a
 // visitor writes, stickers can be stuck on the paper, and the letter is sent to Subi’s email address.
 {
   // Where letters go. data-send on the footer is the web address of the script in tools/letters.gs, which emails them.
   // The visitor stays on the page. While it is empty, letters cannot be sent yet and the paper says so.
-  const foot = document.querySelector('.letters'), TO = 'surabhi1@uw.edu', HELLO = 'Dear Subi,', MOST = 3000, STICKERS_MOST = 14;
+  const foot = document.querySelector('.letters'), TO = 'surabhi1@uw.edu', HELLO = 'Dear Surabhi,', MOST = 3000, STICKERS_MOST = 14;
   const root = document.documentElement, small = foot.querySelector('.tw'), line = foot.querySelector('.tw-line'), opener = foot.querySelector('.tw-open');
   const moves = () => root.classList.contains('anim') && !root.classList.contains('quiet');
   const wait = t => new Promise(r => setTimeout(r, t));
@@ -42,8 +42,8 @@
     big = document.createElement('dialog'); big.className = 'lt'; big.setAttribute('aria-labelledby', 'lt-t');
     big.innerHTML = `<div class="lt-back"></div>
       <button class="lt-shut" type="button">Close</button>
-      <div class="tw"><div class="lt-feed"><div class="tw-paper"><h2 id="lt-t">Say hello</h2>
-        <textarea aria-label="Your letter to Subi" maxlength="${MOST}" spellcheck="true"></textarea>
+      <div class="tw"><div class="lt-feed"><div class="tw-paper"><h2 id="lt-t" class="sr-only">Say hello</h2>
+        <textarea aria-label="Your letter to Surabhi" maxlength="${MOST}" spellcheck="true"></textarea>
         <label class="lt-sign">From <input name="name" type="text" maxlength="60" autocomplete="name" placeholder="your name"></label>
         <label class="lt-sign lt-mail">Email <input name="email" type="email" maxlength="120" autocomplete="email" placeholder="your email" required></label></div></div>
         <div class="tw-m">${small.querySelector('.tw-m').innerHTML}</div></div>
@@ -137,7 +137,6 @@
     g.font = `${size}px "Courier Prime",Courier,monospace`; const lines = [], room = (T.width - 4) * k;
     for (const part of words.split('\n')) { let l = ''; for (const w of part.split(/(?<= )/)) { if (l && g.measureText((l + w).trimEnd()).width > room) { lines.push(l); l = ''; } let q = w; while (g.measureText(q.trimEnd()).width > room) { let n = q.length; while (g.measureText(q.slice(0, n)).width > room) n--; lines.push(q.slice(0, n)); q = q.slice(n); } l += q; } lines.push(l); }
     const top = (T.top - P.top) * k, h = Math.min(4000, Math.max(top + lines.length * step + 60, ...stuck.map(s => (s.y + .12) * W))); c.width = W; c.height = h; g.fillStyle = '#f6efe2'; g.fillRect(0, 0, W, h);
-    g.fillStyle = '#64122b'; g.textAlign = 'center'; g.font = `500 ${parseFloat(getComputedStyle($('h2')).fontSize) * k}px Fraunces,Georgia,serif`; g.fillText('Say hello', W / 2, top * .6); g.fillRect(60, top * .8, W - 120, 1.5);
     g.textAlign = 'left'; g.fillStyle = '#2f1119'; g.font = `${size}px "Courier Prime",Courier,monospace`; lines.forEach((l, i) => g.fillText(l, (T.left - P.left + 2) * k, top + step * (i + .7)));
     const pics = await drawings(); for (const s of stuck) { const i = new Image(); i.src = pics[s.name]; await i.decode(); g.save(); g.translate(s.x * W, s.y * W); g.rotate(s.r * Math.PI / 180); g.drawImage(i, -.085 * W, -.085 * W, .17 * W, .17 * W); g.restore(); }
     return c.toDataURL('image/png').split(',')[1];
@@ -165,7 +164,7 @@
     if (moves()) await paper.animate([{ translate: '0 0' }, { translate: '0 24px', offset: .2 }, { translate: `0 ${-innerHeight - paper.offsetHeight}px` }], { duration: 950, easing: 'ease-in' }).finished;
     big.classList.add('sent'); [...paper.children].forEach(x => { if (x.tagName !== 'H2') x.hidden = true; }); stuck.forEach(s => s.b.remove()); stuck = [];
     const p = document.createElement('p'); p.className = 'tw-thanks on'; paper.append(p); $('h2').textContent = 'Thank you'; $('.lt-send').textContent = 'Write another'; $('.lt-send').disabled = false; feed.scrollTop = 0;
-    const words = `Thank you${name ? ', ' + name : ''}!\nYour letter is in my inbox.\n\nSubi`; note('Your letter was sent.'); setTimeout(() => { if (big.classList.contains('sent')) note(''); }, 4000);
+    const words = `Thank you${name ? ', ' + name : ''}!\nYour letter is in my inbox.\n\nSurabhi`; note('Your letter was sent.'); setTimeout(() => { if (big.classList.contains('sent')) note(''); }, 4000);
     if (moves()) { await paper.animate([{ translate: '0 100%' }, { translate: '0 0' }], { duration: 600, easing: 'ease-out' }).finished; for (let i = 1; i <= words.length && big.classList.contains('sent'); i++) { if (!moves()) break; p.textContent = words.slice(0, i); press(words[i - 1]); await wait(55 + Math.random() * 40); } }
     p.textContent = words;
   };

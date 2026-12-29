@@ -9,39 +9,74 @@ html{scroll-padding-bottom:128px;}
 /* intro */
 .hero{position:relative;display:grid;min-height:max(560px,100vh);min-height:max(560px,100svh);padding:calc(var(--bar) + 16px) var(--gut) 132px;background:linear-gradient(#16383a,#2c6059 55%,#558676);color:#fff6e4;overflow:hidden;isolation:isolate}
 .hero canvas{z-index:-1}
-/* the water keeps fading behind the notebook until it is sage */
-.hero+.wrap{position:relative;display:flow-root}.hero+.wrap::before{content:"";position:absolute;z-index:-1;top:-2px;left:calc(50% - 50vw);width:100vw;height:clamp(460px,95vh,960px);background:linear-gradient(#558676,#6b9786 5%,#8fb1a0 13%,#b7cebe 22%,#d6e3d7 32%,#e8efe4 43%,var(--sage) 56%)}
+/* the water melts into the cream of Projects, right below it. --melt is how far that takes; the title already stands on the light part */
+.hero+.wrap{position:relative;display:flow-root}.hero+.wrap>.garden{--melt:clamp(300px,42vh,400px);margin-top:0;padding-top:calc(var(--melt)*.56);scroll-margin-top:calc(var(--melt)*-.42)}
+.garden::before{top:-2px;background:linear-gradient(#558676,#6b9786 10%,#8fb1a0 24%,#b7cebe 40%,#d6e3d7 57%,#eaeee0 77%,#f5f1e4) 0 0/100% var(--melt) no-repeat,linear-gradient(#f5f1e4,#f5f1e4) 0 calc(var(--melt) - 1px)/100% 100% no-repeat}
+/* the notebook lies at the end, between Beyond Class and the typewriter, on very light sage */
+.me{position:relative;display:flow-root;padding-bottom:clamp(24px,3vw,48px)}.me::before{content:"";position:absolute;z-index:-1;inset:0 auto 0 calc(50% - 50vw);width:100vw;background:linear-gradient(#f7f0e2,var(--sage) 180px)}
 .hero :focus-visible{outline-color:#ffd3df}
 /* The first screen, after her own picture of December 28, 2026: her name on an arch over the lotus, all words centered below it, on the dark water.
-   Two fonts: Fleur De Leah for the greeting, Fraunces for all the rest. --arc is the width of the arch, --k is one pixel of a 1440 by 900 design.
-   The notebook starts below */
+   Two fonts: Fleur De Leah for the greeting and “Product Designer and Engineer”, Fraunces for all the rest. --arc is the width of the arch, --k is one pixel of a 1440 by 900 design.
+   Projects starts below, the notebook is at the end of the page */
 .hello-in{align-self:center;display:grid;justify-items:center;width:100%;margin:0 auto;text-align:center;--arc:min(100vw - 24px,88svh,900px)}
 .hello-in h1{display:grid;justify-items:center;font-weight:400}
 .hello-in .hi{display:block;position:relative;z-index:1;width:var(--arc);aspect-ratio:104/25;overflow:visible;filter:drop-shadow(0 2px 7px #1b270e80)}.hello-in .hi.two{display:none}
 .hi path{fill:#ffd3ec} /* the letters of Fleur De Leah as one shape, made by mockups/arch.swift */
-.seat{display:block;width:clamp(120px,min(60vw,62svh - 300px),420px);aspect-ratio:1.36;margin-top:calc(var(--arc)*-.035)}
-.hello-in .say{margin-top:clamp(20px,4svh,44px);max-width:15em;font:500 clamp(24px,min(16px + 2vw,4.6svh),40px)/1.2 var(--title);text-wrap:balance}
+.seat{display:block;width:clamp(120px,min(34vw,62svh - 300px),300px);aspect-ratio:1.36;margin-top:calc(var(--arc)*-.035)}
+.hello-in .say{margin-top:clamp(20px,4svh,44px);font:400 clamp(40px,min(11vw,9svh),76px)/1 "Fleur De Leah",var(--title);color:#ffd3ec;white-space:nowrap;word-spacing:.1em;-webkit-text-stroke:.012em #ffd3ec;text-shadow:0 1px 5px #1b270e80}
 .hello-in p{font:400 clamp(16.5px,min(14.6px + .6vw,2.6svh),24px)/1.42 var(--title);text-wrap:balance}
-.who{max-width:32em;margin-top:clamp(8px,1.6svh,18px)}.hello-in .seeks{color:#ffd3ec;font-weight:500;display:flex;align-items:center;gap:.7em;margin-top:clamp(10px,2svh,22px);white-space:nowrap}
+.hello-in .how{margin-top:clamp(10px,1.8svh,20px);font-size:clamp(17px,min(15px + .8vw,3svh),30px)}
+/* the second half of a sentence moves down as one piece */
+@media(min-width:350px){.how span{display:inline-block}}
+/* one row for each degree */
+.who span{display:block;text-wrap:balance}
+/* small dotted curls hold the two degrees together from both sides (ascii-degree.svg, drawn by mockups/curls.rb) */
+.hello-in .who{position:relative;width:fit-content;margin-inline:auto}
+.who::before,.who::after{content:"";position:absolute;top:50%;left:calc(100% + .7em);height:3.7em;aspect-ratio:70/112;translate:0 -50%;background:url(ascii-degree.svg?v=1) 50%/contain no-repeat;pointer-events:none}.who::before{left:auto;right:calc(100% + .7em);scale:-1 1}
+@media(max-width:739px){.hello-in .who{width:19em}.who::before,.who::after{height:3.7em;left:calc(100% + .1em)}.who::before{left:auto;right:calc(100% + .1em)}}@media(max-width:349px){.hello-in .who{width:auto}.who::before,.who::after{display:none}}
+.who{max-width:32em;margin-top:clamp(8px,1.6svh,18px)}.hello-in .seeks{color:#ffd3ec;font-weight:500;margin-top:clamp(12px,2.2svh,24px)}
 /* the green dot says “available”. Its glow breathes slowly */
-.seeks::before{content:"";flex:none;width:.52em;height:.52em;margin-left:.3em;border-radius:50%;background:#c4f7b2;box-shadow:0 0 0 .28em #a5e69a4d,0 0 .9em .2em #a5e69a66}
-@keyframes glow{50%{box-shadow:0 0 0 .5em #a5e69a26,0 0 1.3em .4em #a5e69a80}}.anim:not(.quiet) .seeks::before{animation:glow 3.2s ease-in-out infinite}
-@media(min-width:600px){.hello-in .say{max-width:none;font-size:min(4.05vw,4.8svh,44px)}.hello-in p{font-size:clamp(18px,min(16.2px + .6vw,2.8svh),26px)}}
-@media(max-width:599px) and (max-height:700px){.seat{width:min(46vw,172px)}.hello-in .say{font-size:min(6.4vw,24px)}.hello-in p{font-size:16px;line-height:1.3}.hello-in .seeks{font-size:min(16px,4.7vw)}}
+.seeks .seek-d{display:inline-block;width:.5em;height:.5em;margin:0 .75em .1em 0;border-radius:50%;background:#c4f7b2;box-shadow:0 0 0 .26em #a5e69a4d,0 0 .9em .2em #a5e69a66}
+.hello-in .seeks{line-height:1.5}
+@media(max-width:349px){.hello-in .seeks{font-size:12.5px}}
+/* tall phones: a bit higher, clear of the Pause button and the fairy */
+@media(max-width:599px) and (min-height:781px) and (orientation:portrait){.hello-in{position:relative;top:-24px}}
+@keyframes glow{50%{box-shadow:0 0 0 .45em #a5e69a26,0 0 1.3em .4em #a5e69a80}}.anim:not(.quiet) .seeks .seek-d{animation:glow 3.2s ease-in-out infinite}
+@media(min-width:600px){.hello-in .say{font-size:min(9vw,8.6svh,80px)}.hello-in p{font-size:clamp(18px,min(16.2px + .6vw,2.8svh),26px)}.hello-in .who{max-width:none;font-size:clamp(16px,2.15vw,24px)}}
+@media(max-width:599px) and (max-height:700px){.seat{width:min(46vw,172px)}.hello-in p{line-height:1.3}}
 /* phones: her name in two rows, so it can be much bigger */
 @media(max-width:599px) and (orientation:portrait){.hello-in .hi{display:none}.hello-in .hi.two{display:block;width:min(100vw - 56px,44svh - 8px,420px);aspect-ratio:560/372}.seat{margin-top:-6px}}
-@media(max-width:599px) and (max-height:780px) and (orientation:portrait){.hello-in .hi.two{width:min(100vw - 56px,34svh)}.seat{width:min(46vw,19.5svh)}.hello-in .say{margin-top:18px}.who{margin-top:7px}.hello-in .seeks{margin-top:8px}}
-@media(max-width:340px){.hello-in .who{font-size:15px}}
+@media(max-width:599px) and (max-height:780px) and (orientation:portrait){header.hero{padding-bottom:150px}.hello-in .hi.two{width:min(100vw - 56px,27.5svh)}.hello-in .seat{width:min(46vw,15svh)}.hello-in .say{margin-top:12px}.hello-in .how{margin-top:9px}.who{margin-top:7px}.who span+span{margin-top:0}.hello-in .seeks{margin-top:7px}}
+/* phones: the main line stays on one line, the rest breaks into two short ones */
+@media(max-width:599px){.who span+span{margin-top:.25em}.hello-in .say{font-size:min(8.9vw,46px)}.hello-in .how{font-size:clamp(15.5px,4.25vw,18px);line-height:1.35;max-width:none}.hello-in .who{font-size:clamp(14.5px,4.05vw,17px);line-height:1.35;max-width:none}.hello-in .seeks{font-size:clamp(14px,3.85vw,17px);max-width:none}
+.hello-in .seat{width:min(41vw,19svh)}}
+@media(max-width:599px) and (max-height:620px) and (orientation:portrait){.hello-in .hi.two{width:min(100vw - 56px,25svh)}.hello-in .seat{width:min(34vw,12svh)}header.hero{padding-bottom:186px}.hello-in .say{margin-top:8px}.hello-in .how{margin-top:6px}.hero{padding-top:calc(var(--bar) + 2px)}}
 @media(min-width:800px) and (min-height:560px) and (orientation:landscape){
 .hero{padding:0}
 .hello-in{--k:min(100vw/1440,(100svh - 108px)/792,1.6px);--arc:calc(var(--k)*1040);align-self:start;align-content:start;height:calc(var(--k)*792);margin-top:calc((100svh - 108px - var(--k)*792)*.42);padding-top:calc(var(--k)*45)}
-.seat{width:calc(var(--k)*400);margin-top:calc(var(--k)*-50)}
-.hello-in .say{margin-top:calc(var(--k)*45);font-size:calc(var(--k)*37);font-weight:400;white-space:nowrap}
-.hello-in .who{max-width:none;margin-top:calc(var(--k)*9);font-size:max(17px,var(--k)*23.5);line-height:1.4}.who span{display:inline-block;white-space:nowrap}.who span:last-child{display:block}
-.hello-in .seeks{margin-top:calc(var(--k)*11);font-size:max(17px,var(--k)*24)}}
+.seat{width:calc(var(--k)*236);margin-top:calc(var(--k)*-52)}
+.hello-in .say{margin-top:calc(var(--k)*30);font-size:calc(var(--k)*80)}.hello-in .how{margin-top:calc(var(--k)*28);font-size:max(17px,var(--k)*26);line-height:1.35;white-space:nowrap}
+.hello-in .who{max-width:none;margin-top:calc(var(--k)*22);font-size:max(16px,var(--k)*22);line-height:1.5;text-wrap:balance}
+.hello-in .seeks{margin-top:calc(var(--k)*26);font-size:max(16px,var(--k)*22)}.seeks br{display:none}}
 .home .hush{right:auto;left:16px}.home .tidy{font-family:var(--plain);font-weight:500}.home .hush,.home .dock a,.home .top li a{font-family:var(--title);font-weight:400}
 
-/* the notebook lies shut in the intro, right under the words, and grows as it opens. --shut goes from 1 to 0 */
+/* A first visit: only the closed lotus, waiting for a tap (.gate). Her name, Resume, LinkedIn and Email stay in reach at the top.
+   While it opens (.waking) the greeting is written by the glitter (--w, set by lotus.js) and the words follow one after another */
+.wake{display:none}
+.gate{overflow:hidden}
+.gate .wake{display:block;position:absolute;z-index:2;left:var(--x);top:var(--y);width:calc(var(--s)*2.5);height:calc(var(--s)*2.1);translate:-50% -58%;padding:0;border:0;border-radius:50%;background:none;color:#fff6e4;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.wake span{position:absolute;left:50%;top:calc(100% + 6px);translate:-50% 0;white-space:nowrap;font:400 clamp(21px,2.9svh,28px)/1.3 var(--title);animation:beckon 2.8s ease-in-out infinite}
+.wake:focus-visible{outline-offset:-10px}
+@keyframes beckon{50%{opacity:.78}}
+.gate .hero{cursor:pointer}
+.gate :is(.hello-in,.dock,.fay,.hush){opacity:0;pointer-events:none}
+.waking .hi{-webkit-mask-image:linear-gradient(90deg,#000 var(--w,130%),#0000 calc(var(--w,130%) + 7%));mask-image:linear-gradient(90deg,#000 var(--w,130%),#0000 calc(var(--w,130%) + 7%))}
+.waking .hello-in p,.waking .say{animation:rise .6s calc(1.62s + var(--n,0)*.1s) cubic-bezier(.2,.7,.3,1) both}.waking .how{--n:1}.waking .who{--n:2}.waking .hello-in .seeks{--n:3}
+.waking .dock{animation:float-up .7s 1.6s cubic-bezier(.2,.8,.3,1) both}.waking :is(.fay,.hush){animation:show .5s 2.1s both}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}@keyframes float-up{from{opacity:0;transform:translateY(70px)}}@keyframes show{from{opacity:0}}
+.hello-in h1:focus{outline:0}
+
+/* the notebook lies shut and small near the end of the page, and grows as it opens. --shut goes from 1 to 0 */
 .stage{--small:.42;margin-top:clamp(56px,6vw,84px);scroll-margin-top:0}
 .opening .stage{scale:calc(1 - var(--shut,1)*(1 - var(--small)));rotate:calc(var(--shut,1)*-3deg);transform-origin:50% 0;opacity:0;transition:opacity .7s,translate .35s cubic-bezier(.3,1.4,.5,1)}.opening .stage:has(.set){opacity:1}
 /* a paper tab that says what a click does */
@@ -50,18 +85,18 @@ html{scroll-padding-bottom:128px;}
 @media(max-width:1199px){.stage{--small:.4}}@media(max-width:599px){.stage{--small:.62}.unlatch span{left:auto;right:-30px;top:5%;border-radius:.5em;font-size:calc(17px/var(--small))}}
 .right h2{margin-bottom:2px;font-size:clamp(35px,3.2vw,45px);line-height:1.15;color:#a5173f}
 
-/* icon bar */
+/* icon bar. The icons are painted like the fairy, brown ink and watercolor */
 .dock{position:fixed;z-index:29;left:50%;bottom:14px;translate:-50% 0;padding:9px 14px 7px;border-radius:16px;background:#fffcf4;box-shadow:0 0 0 1px #64122b2e,0 2px 3px #3a142026,0 12px 30px #3a14204d}
 .dock ul{display:flex;gap:clamp(2px,.8vw,10px)}
-.dock a{display:grid;justify-items:center;gap:3px;width:90px;padding:4px 0 3px;border-radius:14px;color:#3a1420;text-decoration:none;font:550 14px/1.35 "Schibsted Grotesk",sans-serif}
-.dock .tints{position:absolute;width:0;height:0}.dock a svg,.mini{width:50px;height:50px;filter:drop-shadow(0 2px 2px #3a142033);transition:translate .28s cubic-bezier(.3,1.7,.5,1),scale .28s cubic-bezier(.3,1.7,.5,1),rotate .28s;transform-origin:50% 100%}.dock a svg{overflow:visible}
+.dock a{display:grid;justify-items:center;gap:3px;width:90px;padding:4px 0 3px;border-radius:14px;color:#3a1420;text-decoration:none;font:550 14px/1.35 "Source Serif 4",Georgia,serif}
+.dock a>img,.mini{width:50px;height:50px;filter:drop-shadow(0 2px 2px #3a142033);transition:translate .28s cubic-bezier(.3,1.7,.5,1),scale .28s cubic-bezier(.3,1.7,.5,1),rotate .28s;transform-origin:50% 100%}
 .mini{display:block;padding:4px 4px 9px;background:#fff;rotate:-4deg}.mini img{width:100%;height:100%;object-fit:cover}
-.dock span{padding:0 8px;border-radius:6px;white-space:nowrap}.dock a:hover{color:#3a1420}.dock a:hover svg,.dock a:hover .mini{translate:0 -7px;scale:1.14}
+.dock span{padding:0 8px;border-radius:6px;white-space:nowrap}.dock a:hover{color:#3a1420}.dock a:hover>img,.dock a:hover .mini{translate:0 -7px;scale:1.14}
 .dock [aria-current] span{background:#f9dbe3;color:var(--wine)}.dock a:focus-visible{outline-color:#a5173f;outline-offset:1px}
 @media(max-width:1020px){.hush{bottom:16px;width:44px;padding:0;justify-content:center}.hush span{display:none}}
 
 @media(max-width:760px){
 .hero{padding:calc(var(--bar) + 12px) 20px 112px}
-.dock{bottom:8px;padding:6px 6px 5px}.dock ul{gap:0}.dock a{width:clamp(58px,18vw,82px);font-size:12.5px}.dock span{padding:0 3px}.dock a svg,.mini{width:42px;height:42px}
+.dock{bottom:8px;padding:6px 6px 5px}.dock ul{gap:0}.dock a{width:clamp(58px,18vw,82px);font-size:12.5px}.dock span{padding:0 3px}.dock a>img,.mini{width:42px;height:42px}
 .home .hush{left:10px;bottom:104px}
 }

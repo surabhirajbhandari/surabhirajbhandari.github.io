@@ -23,7 +23,7 @@
 .tack .big{grid-column:span 2;grid-row:span 2}.tack .say{grid-column:span 2;padding:clamp(22px,2.6vw,34px);transform:rotate(.8deg)}.say h3{color:var(--wine);font-size:26px}
 .tack .sea{grid-column:span 2}.page>p{margin-top:28px;max-width:none}
 /* the end of the page */
-.home .foot{position:relative;margin-top:0;background:linear-gradient(#f7f0e2,var(--sky) 180px);color:var(--wine);padding-block:clamp(64px,7vw,100px) 150px;overflow:hidden}
+.home .foot{position:relative;margin-top:0;background:linear-gradient(var(--sage),var(--sky) 180px);color:var(--wine);padding-block:clamp(64px,7vw,100px) 150px;overflow:hidden}
 .home .foot h2{color:var(--ink);max-width:15ch;line-height:1.02}.home .foot p{margin-top:20px;font-size:clamp(18px,1.8vw,22px);max-width:32ch;line-height:1.45}.home .foot a:hover{color:var(--accent)}.home .foot :focus-visible{outline-color:var(--wine)}
 .home .foot .wrap{position:relative;z-index:1}
 @media(max-width:899px){.mine{order:-1}.spread{grid-template-columns:1fr;padding-bottom:24px;min-height:0}}

@@ -39,7 +39,7 @@
     });
   });
   const fromLink = animate => { const i = files.findIndex(file => '#' + file.id === location.hash); if (i >= 0) { open(i, animate); desk.scrollIntoView(); } };
-  files.forEach((file, i) => { file.inert = i !== 0; });
+  files.forEach((file, i) => { file.inert = tabs[i].getAttribute('aria-selected') !== 'true'; });
   fromLink(false); addEventListener('hashchange', () => fromLink(true));
   // Pausing in the middle of a swap jumps straight to the end of it.
   document.querySelector('.hush').addEventListener('click', () => [...tabs, ...files, ...desk.querySelectorAll('.entry, .spec')].forEach(el => el.getAnimations().forEach(a => { if (!(a instanceof CSSTransition) && !(a instanceof CSSAnimation)) a.finish(); })));

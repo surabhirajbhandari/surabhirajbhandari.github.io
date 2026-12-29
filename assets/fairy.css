@@ -1,39 +1,33 @@
-/* The pixel fairy (fairy.js). She floats in the bottom right corner. On phones she is just above the icon bar. --u is one of her pixels */
-.fay{position:fixed;z-index:30;right:18px;bottom:16px;--u:1.5px;color:#3a1420}
-.fay-face{position:relative;display:block;width:calc(var(--u)*38);height:calc(var(--u)*36);padding:0;border:0;background:none;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-/* she is small, so the place to click is a little bigger than she is */
-.fay-face::after{content:"";position:absolute;inset:-8px -6px}
+/* The fairy (fairy.js), Subi's own watercolor picture. She floats in the bottom right corner of the homepage, on phones just above the icon bar. --h is her height */
+.fay{position:fixed;z-index:30;right:16px;bottom:14px;--h:128px;--ink:#4a2f26;color:#2b1a1f}
+.fay-face{position:relative;display:block;width:calc(var(--h)*.68);height:var(--h);padding:0;border:0;background:none;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .fay-face:focus-visible{outline:3px solid #a5173f;outline-offset:3px;border-radius:12px}
 .fay-body{position:absolute;inset:0;display:block;pointer-events:none}
-.fay svg{display:block;width:100%;height:100%;overflow:visible}
-/* which wings, arm and eyes show */
-.fay-wings-down,.fay-arm-up,.fay-eyes-shut,.fay-eyes-glad,.fay:is(:hover,.talks) :is(.fay-eyes-open,.fay-eyes-shut){visibility:hidden}.fay:is(:hover,.talks) .fay-eyes-glad{visibility:visible}
+.fay-body :is(img,canvas,svg){position:absolute;inset:0;display:block;width:100%;height:100%;max-width:none}
+.fay-wings{transform-origin:52% 38%}
+/* .sways: fairy.js moves her. The canvas for the dust is 1.5 times her size, with her in the middle */
+.fay.sways .fay-face{animation:none!important}.fay-air{position:absolute;left:-25%;top:-25%;width:150%;height:150%;max-width:none;pointer-events:none}
 @media(prefers-reduced-motion:no-preference){
-.fay.awake svg{animation:fay-float 2.4s steps(1) infinite}
-.fay.awake .fay-wings-up{animation:fay-on 1s steps(1) infinite}.fay.awake .fay-wings-down{animation:fay-on 1s -.5s steps(1) infinite}
-.fay.awake:not(:hover,.talks) .fay-eyes-open{animation:fay-look 4.4s steps(1) infinite}.fay.awake:not(:hover,.talks) .fay-eyes-shut{animation:fay-blink 4.4s steps(1) infinite}
-.fay-face:hover .fay-arm-rest{animation:fay-off .5s steps(1) 4}.fay-face:hover .fay-arm-up{animation:fay-on .5s steps(1) 4}}
-@keyframes fay-float{0%{transform:translateY(0)}25%,75%{transform:translateY(calc(var(--u,2px)*-1))}50%{transform:translateY(calc(var(--u,2px)*-2))}}
-@keyframes fay-on{0%{visibility:visible}50%,100%{visibility:hidden}}@keyframes fay-off{0%{visibility:hidden}50%,100%{visibility:visible}}
-@keyframes fay-look{0%,95%{visibility:visible}96%,100%{visibility:hidden}}@keyframes fay-blink{0%,95%{visibility:hidden}96%,100%{visibility:visible}}
-.quiet .fay *{animation:none!important}
-/* what she says */
-.fay-card{position:absolute;right:4px;bottom:calc(100% + 14px);width:min(292px,100vw - 32px);padding:16px 18px 14px;border-radius:4px;background:#fffdf6;box-shadow:0 0 0 2px #4a2a35,0 10px 22px -6px #3a142059}.fay-card[hidden]{display:none}
-.fay-card::after{content:"";position:absolute;right:calc(var(--u)*19 - 8px);scale:-1 1;top:100%;width:16px;height:14px;background:linear-gradient(#fffdf6 0 0) 2px 0/12px 6px no-repeat,linear-gradient(#fffdf6 0 0) 2px 6px/6px 6px no-repeat,linear-gradient(#4a2a35 0 0) 0 0/16px 8px no-repeat,linear-gradient(#4a2a35 0 0) 0 8px/10px 6px no-repeat}
-.fay-card p{margin:0;padding-right:26px;font:400 22px/1.22 "Jersey 10","Schibsted Grotesk",sans-serif;letter-spacing:.01em;text-wrap:pretty}.fay-card p:focus{outline:0}
-.fay-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.fay-acts :is(a,button){display:inline-flex;align-items:center;min-height:44px;padding:0 13px;border:0;border-radius:4px;background:#e1e9d4;color:#3a4222;font:400 20px/1 "Jersey 10","Schibsted Grotesk",sans-serif;text-decoration:none;cursor:pointer}.fay-acts :is(a,button):hover{background:#cfdcb9;color:#3a4222}
-.fay-acts a{background:#a5173f;color:#fff}.fay-acts a:hover{background:#8a1236;color:#fff}
+.fay.awake .fay-face{animation:fay-float 4s ease-in-out infinite}
+.fay.awake .fay-wings{animation:fay-flap 1.7s ease-in-out infinite}}
+@keyframes fay-float{50%{transform:translateY(-6px)}}
+@keyframes fay-flap{50%{transform:scaleX(.88)}}
+.quiet .fay *{animation:none!important;transition:none!important}
+/* what she says: a paper card at her open hand */
+.fay-card{position:absolute;right:calc(100% + 6px);bottom:calc(var(--h)*.66);width:min(312px,100vw - 32px);padding:18px 20px 16px;border:1.5px solid var(--ink);border-radius:18px;background:#fffdf6;box-shadow:0 10px 24px -8px #3a142059}.fay-card[hidden]{display:none}
+.fay-card::after{content:"";position:absolute;right:-8.5px;bottom:20px;width:14px;height:14px;background:inherit;border:solid var(--ink);border-width:1.5px 1.5px 0 0;transform:rotate(45deg)}
+.fay-card p{margin:0;padding-right:26px;font:400 17px/1.45 var(--plain,"Source Serif 4",Georgia,serif);text-wrap:pretty}.fay-card p:focus{outline:0}
+.fay-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.fay-acts :is(a,button){display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:0;border-radius:22px;background:#e3e5f8;color:#2f2c55;font:500 15px/1 var(--plain,"Source Serif 4",Georgia,serif);text-decoration:none;cursor:pointer}.fay-acts :is(a,button):hover{background:#d3d6f2;color:#2f2c55}
+.fay-acts a,.fay-acts button:has(+a){background:#a5173f;color:#fff}.fay-acts a:hover,.fay-acts button:has(+a):hover{background:#8a1236;color:#fff}
+/* her hello: the tour is the main button, the resume is the quiet one */
+.fay-acts button+a{background:#e3e5f8;color:#2f2c55}.fay-acts button+a:hover{background:#d3d6f2;color:#2f2c55}
 .fay-card :focus-visible{outline:3px solid #a5173f;outline-offset:2px}
-.fay-close{position:absolute;right:2px;top:2px;width:44px;height:44px;border:0;background:linear-gradient(45deg,transparent 46%,#4a2a35 46% 54%,transparent 54%) 50%/15px 15px no-repeat,linear-gradient(-45deg,transparent 46%,#4a2a35 46% 54%,transparent 54%) 50%/15px 15px no-repeat;cursor:pointer}
-@media(max-width:760px){.fay{--u:1.3334px}.home .fay{right:12px;bottom:94px}}
-/* case studies: a little smaller where the text is close to the corner */
-@media(max-width:1399px){body:not(.home) .fay{right:12px;bottom:12px}}
+.fay-close{position:absolute;right:4px;top:4px;width:44px;height:44px;border:0;background:linear-gradient(45deg,transparent 47%,var(--ink) 47% 53%,transparent 53%) 50%/14px 14px no-repeat,linear-gradient(-45deg,transparent 47%,var(--ink) 47% 53%,transparent 53%) 50%/14px 14px no-repeat;cursor:pointer}
+/* three links side by side */
+.fay-acts a:nth-child(3),.fay-acts a:has(~a:nth-child(3)){padding-inline:13px}
+.fay-dust{position:absolute;left:50%;bottom:calc(var(--h)*.5);width:5px;height:5px;border-radius:50%;pointer-events:none}
+@media(max-width:760px){.fay{--h:60px;right:8px;bottom:88px}.fay-card{right:4px;bottom:calc(100% + 14px)}.fay-card::after{right:22px;bottom:-8.5px;border-width:0 1.5px 1.5px 0}}
 .hero :is(.still,.ripple,.pads){z-index:-3}
 @media print{.fay{display:none}}
-/* three links side by side */
-.fay-acts a:nth-child(3),.fay-acts a:has(~a:nth-child(3)){padding-inline:10px}
-/* her hello: the tour is the main button, the resume is the quiet one */
-.fay-acts button:has(+a){background:#a5173f;color:#fff}.fay-acts button:has(+a):hover{background:#8a1236;color:#fff}
-.fay-acts button+a{background:#e1e9d4;color:#3a4222}.fay-acts button+a:hover{background:#cfdcb9;color:#3a4222}
-.fay-dust{position:absolute;left:50%;top:auto;bottom:calc(var(--u)*18);width:calc(var(--u)*2);height:calc(var(--u)*2);pointer-events:none}
+@media(max-width:340px){.fay{--h:46px}}

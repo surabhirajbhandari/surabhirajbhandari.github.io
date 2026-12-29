@@ -65,7 +65,7 @@
 
 /* FLEX cards (Lantern Library) */
 .deck{--ink:#17161b;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2.4vw,28px);margin-top:36px;padding:clamp(20px,4vw,48px);border-radius:16px;background:#262a5c}
-.deck li{display:flex;flex-direction:column;align-items:center;aspect-ratio:5/6.9;overflow:hidden;container-type:inline-size;background:#fff;color:var(--ink);border:4px solid var(--ink);border-radius:18px;box-shadow:0 0 0 5px #fff,0 10px 22px #0b0d2e66;text-align:center;font-family:"Mali","Schibsted Grotesk",sans-serif;font-weight:600;rotate:-1deg;transition:rotate .25s,translate .25s}
+.deck li{display:flex;flex-direction:column;align-items:center;aspect-ratio:5/6.9;overflow:hidden;container-type:inline-size;background:#fff;color:var(--ink);border:4px solid var(--ink);border-radius:18px;box-shadow:0 0 0 5px #fff,0 10px 22px #0b0d2e66;text-align:center;font-family:"Mali","Source Serif 4",Georgia,serif;font-weight:600;rotate:-1deg;transition:rotate .25s,translate .25s}
 .deck li:nth-child(even){rotate:1.2deg}.deck li:nth-child(3n){rotate:-.4deg}
 .deck li:hover{rotate:0deg;translate:0 -6px}
 .deck span{margin-top:6cqi;padding:0 .6em;font-size:max(12px,6.6cqi);line-height:1.5;border-radius:4px;background:#8fe356}
