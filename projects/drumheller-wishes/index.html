@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Toss a Wish | Surabhi Rajbhandari</title>
-<meta name="description" content="Case study: an AR coin toss that lets people leave a mark at UW’s Drumheller Fountain without damaging it.">
+<meta name="description" content="How 38 survey responses and five usability sessions shaped a mobile AR coin toss for UW’s Drumheller Fountain.">
 <meta property="og:title" content="Toss a Wish | Surabhi Rajbhandari">
-<meta property="og:description" content="Case study: an AR coin toss for UW’s Drumheller Fountain.">
+<meta property="og:description" content="How 38 survey responses and five usability sessions shaped a mobile AR coin toss for UW’s Drumheller Fountain.">
 <meta property="og:image" content="https://surabhirajbhandari.github.io/assets/preview.jpg">
 <meta property="og:url" content="https://surabhirajbhandari.github.io/projects/drumheller-wishes/">
 <meta property="og:type" content="website">
@@ -46,11 +46,11 @@
 
 <section id="overview">
   <p class="eyebrow">Overview</p>
-  <h2>Plaques cost too much. Stickers do damage.</h2>
-  <p>People want to leave something behind in the places they love. The formal ways, like a plaque or an endowed gift, cost more than most people can pay. The informal ways, like stickers and graffiti, damage the place. <b>Nothing we found was open to anyone, harmless and lasting.</b></p>
-  <p><b>I was the product designer and engineer</b> on a team of four in HCDE 518, a user-centered design class at UW. We did the research, sketches and testing together. I then designed and built the full-color version with Claude.</p>
+  <h2>How can students leave a lasting mark on campus?</h2>
+  <p>At UW, a carved stone commemorates the Class of 1912. Elsewhere on campus, we found layers of stickers and chalk messages. A plaque can be expensive, stickers can damage a surface, and chalk washes away. <b>What could someone leave today and come back to years later?</b></p>
+  <p>In HCDE 518, a user-centered design course at UW, I worked with three classmates on research, sketching and usability testing. After we tested our first prototype, <b>I designed and built the high-fidelity version</b> with Claude.</p>
   <div class="panel pad">
-    <span class="tag">The marks we found on campus</span>
+    <span class="tag">Ways people leave a mark at UW</span>
     <table class="grid4">
       <thead><tr><td></td><th scope="col">Anyone can do it</th><th scope="col">Does no harm</th><th scope="col">Lasts</th></tr></thead>
       <tbody>
@@ -65,8 +65,8 @@
 
 <section id="solution">
   <p class="eyebrow">Solution</p>
-  <h2>Meet Toss a Wish: engrave a coin, make a wish, toss it in.</h2>
-  <p>Scan the sign at Drumheller Fountain, sign a digital coin, write a wish and swipe it into the water. Then read what other people wished for. <b>Nothing is left in the fountain.</b></p>
+  <h2>Make a wish and toss a digital coin into the fountain.</h2>
+  <p>Toss a Wish opens in a phone browser. Scan the QR code on the sign, decorate a coin and write a wish. A swipe sends the coin into Drumheller Fountain in augmented reality. <b>The fountain itself stays untouched.</b></p>
   <div class="duo">
     <div class="panel shot dusk"><div class="phone"><img src="images/now-home.webp" width="600" height="1298" alt="Start screen: the fountain at dusk with Mount Rainier behind it and the words Make a wish. Leave your mark."></div></div>
     <div class="panel shot sky"><div class="phone"><img src="images/now-done.webp" width="600" height="1298" alt="A coin engraved with a lotus and the name Subi under the water, with the words Your wish is in the fountain"></div></div>
@@ -76,58 +76,59 @@
 
 <section id="flows">
   <p class="eyebrow">Core flows</p>
-  <h2>One visit, from the sky down to the water</h2>
-  <p>It opens at dusk, with the fountain in front of the brick halls and Mount Rainier. When you toss your coin, you follow it under the surface.</p>
+  <h2>What happens after you scan the sign?</h2>
+  <p>The first screen shows Drumheller Fountain at dusk, with Mount Rainier in the distance. After the toss, the view follows your coin underwater, where you can browse the collection.</p>
   <div class="flows">
-    <figure><div class="panel shot butter"><div class="phone"><video data-loop muted playsinline preload="metadata" poster="images/flow-sign.jpg" width="390" height="844" aria-label="Make it yours: a lotus is engraved on a gold coin, then a wish is typed below it"><source src="images/flow-sign.mp4" type="video/mp4"></video></div></div><figcaption><h3>Make it yours</h3><p>Sign the coin and write the wish on one screen.</p></figcaption></figure>
-    <figure><div class="panel shot blush"><div class="phone"><img src="images/now-camera.webp" width="600" height="1298" loading="lazy" alt="Screen reading Toss it into the real fountain. The camera is on only for the toss, and nothing is recorded. Buttons to turn on the camera or toss without it."></div></div><figcaption><h3>Know what’s coming</h3><p>The camera is explained before your phone asks for it.</p></figcaption></figure>
-    <figure><div class="panel shot sky"><div class="phone"><video data-loop muted playsinline preload="metadata" poster="images/flow-toss.jpg" width="390" height="844" aria-label="Toss it in: the coin flies into the fountain, ripples spread and the view sinks under the water"><source src="images/flow-toss.mp4" type="video/mp4"></video></div></div><figcaption><h3>Toss it in</h3><p>Swipe up, or tap, and watch it land.</p></figcaption></figure>
-    <figure><div class="panel shot lilac"><div class="phone"><video data-loop muted playsinline preload="metadata" poster="images/flow-read.jpg" width="390" height="844" aria-label="Read the others: coins sit in envelopes with each wish written underneath"><source src="images/flow-read.mp4" type="video/mp4"></video></div></div><figcaption><h3>Read the others</h3><p>Every wish sits right under its coin.</p></figcaption></figure>
+    <figure><div class="panel shot butter"><div class="phone"><video data-loop muted playsinline preload="metadata" poster="images/flow-sign.jpg" width="390" height="844" aria-label="Make it yours: a lotus is engraved on a gold coin, then a wish is typed below it"><source src="images/flow-sign.mp4" type="video/mp4"></video></div></div><figcaption><h3>Personalize a coin</h3><p>Draw or type on the coin and add a wish below it.</p></figcaption></figure>
+    <figure><div class="panel shot blush"><div class="phone"><img src="images/now-camera.webp" width="600" height="1298" loading="lazy" alt="Screen reading Toss it into the real fountain. The camera is on only for the toss, and nothing is recorded. Buttons to turn on the camera or toss without it."></div></div><figcaption><h3>Choose how to toss</h3><p>Use the camera or the illustrated fountain.</p></figcaption></figure>
+    <figure><div class="panel shot sky"><div class="phone"><video data-loop muted playsinline preload="metadata" poster="images/flow-toss.jpg" width="390" height="844" aria-label="Toss it in: the coin flies into the fountain, ripples spread and the view sinks under the water"><source src="images/flow-toss.mp4" type="video/mp4"></video></div></div><figcaption><h3>Toss the coin</h3><p>Swipe up or tap to send it into the water.</p></figcaption></figure>
+    <figure><div class="panel shot lilac"><div class="phone"><video data-loop muted playsinline preload="metadata" poster="images/flow-read.jpg" width="390" height="844" aria-label="Read the others: coins sit in envelopes with each wish written underneath"><source src="images/flow-read.mp4" type="video/mp4"></video></div></div><figcaption><h3>Browse the collection</h3><p>Read each wish directly below its coin.</p></figcaption></figure>
   </div>
 </section>
 
 <section id="framing">
   <p class="eyebrow">Framing the question</p>
-  <h2>We rewrote the question twice before it was worth answering.</h2>
-  <p>The class theme was collaboration in public spaces, which could be almost anything. Our first question already had an answer hiding in it, and <b>our classmates told us so</b>. We decided to narrow the problem and keep the solution open.</p>
+  <h2>Our first question assumed we’d build a monument.</h2>
+  <p>Our classmates caught that assumption in our first critique. We rewrote the question twice, moving from collaboration in public spaces across Seattle to <b>how people feel connected to UW over time</b>.</p>
   <div class="panel pad">
     <span class="tag">How might we help…</span>
     <div class="asks">
-      <div><span class="tag">First</span><p><s>visitors in Seattle</s> asynchronously co-create a <s>living monument</s> sustainably?</p><small>No real place, and “monument” had already picked the solution.</small></div>
-      <div><span class="tag">Second</span><p>members of the UW community build a shared, evolving creation as a means of <s>leaving a footprint</s> without damaging the physical space?</p><small>Now it had a place and a community. But a footprint wasn’t the point.</small></div>
-      <div><span class="tag">Final</span><p>members of the UW community build a shared, evolving creation to make <em>individual presence and belonging</em> felt over time without physically damaging the environment?</p><small>The feeling is the goal. The form is still open.</small></div>
+      <div><span class="tag">First</span><p><s>visitors in Seattle</s> asynchronously co-create a <s>living monument</s> sustainably?</p><small>We’d settled on a monument before choosing a site.</small></div>
+      <div><span class="tag">Second</span><p>members of the UW community build a shared, evolving creation as a means of <s>leaving a footprint</s> without damaging the physical space?</p><small>We’d found our community, but what would leaving a mark mean to them?</small></div>
+      <div><span class="tag">Final</span><p>members of the UW community build a shared, evolving creation to make <em>individual presence and belonging</em> felt over time without physically damaging the environment?</p><small>Belonging gave us a reason to design for people returning to campus.</small></div>
     </div>
   </div>
 </section>
 
 <section id="research">
   <p class="eyebrow">Research</p>
-  <h2>People wanted to leave something. 25 of 38 didn’t know how or where.</h2>
-  <p>We surveyed 38 people from the UW community, and each of us spent 30 minutes watching people in Suzzallo Library or around the fountain. <b>36 of 38 picked at least one reason they’d leave something behind.</b> Wanting to wasn’t the problem.</p>
+  <h2>25 of 38 respondents were unsure how or where to contribute.</h2>
+  <p>Of the 38 UW community members we surveyed, <b>36 chose at least one reason to leave something behind</b>. In a separate question, 23 agreed that they wanted to. We needed to understand what might make someone stop and take part.</p>
   <div class="panel pad">
-    <span class="tag">What held people back, out of 38</span>
+    <span class="tag">Potential barriers · 38 responses</span>
     <ul class="dots">
       <li><b>25 wouldn’t know how or where</b><svg viewBox="0 0 448 38" fill="#a01f66" aria-hidden="true"><circle cx="8" cy="8" r="7"/><circle cx="32" cy="8" r="7"/><circle cx="56" cy="8" r="7"/><circle cx="80" cy="8" r="7"/><circle cx="104" cy="8" r="7"/><circle cx="128" cy="8" r="7"/><circle cx="152" cy="8" r="7"/><circle cx="176" cy="8" r="7"/><circle cx="200" cy="8" r="7"/><circle cx="224" cy="8" r="7"/><circle cx="248" cy="8" r="7"/><circle cx="272" cy="8" r="7"/><circle cx="296" cy="8" r="7"/><circle cx="320" cy="8" r="7"/><circle cx="344" cy="8" r="7"/><circle cx="368" cy="8" r="7"/><circle cx="392" cy="8" r="7"/><circle cx="416" cy="8" r="7"/><circle cx="440" cy="8" r="7"/><circle cx="8" cy="30" r="7"/><circle cx="32" cy="30" r="7"/><circle cx="56" cy="30" r="7"/><circle cx="80" cy="30" r="7"/><circle cx="104" cy="30" r="7"/><circle cx="128" cy="30" r="7"/><circle cx="152" cy="30" r="7" fill="#cfcfca"/><circle cx="176" cy="30" r="7" fill="#cfcfca"/><circle cx="200" cy="30" r="7" fill="#cfcfca"/><circle cx="224" cy="30" r="7" fill="#cfcfca"/><circle cx="248" cy="30" r="7" fill="#cfcfca"/><circle cx="272" cy="30" r="7" fill="#cfcfca"/><circle cx="296" cy="30" r="7" fill="#cfcfca"/><circle cx="320" cy="30" r="7" fill="#cfcfca"/><circle cx="344" cy="30" r="7" fill="#cfcfca"/><circle cx="368" cy="30" r="7" fill="#cfcfca"/><circle cx="392" cy="30" r="7" fill="#cfcfca"/><circle cx="416" cy="30" r="7" fill="#cfcfca"/><circle cx="440" cy="30" r="7" fill="#cfcfca"/></svg></li>
-      <li><b>24 worry about getting in trouble</b><svg viewBox="0 0 448 38" fill="#5f6368" aria-hidden="true"><circle cx="8" cy="8" r="7"/><circle cx="32" cy="8" r="7"/><circle cx="56" cy="8" r="7"/><circle cx="80" cy="8" r="7"/><circle cx="104" cy="8" r="7"/><circle cx="128" cy="8" r="7"/><circle cx="152" cy="8" r="7"/><circle cx="176" cy="8" r="7"/><circle cx="200" cy="8" r="7"/><circle cx="224" cy="8" r="7"/><circle cx="248" cy="8" r="7"/><circle cx="272" cy="8" r="7"/><circle cx="296" cy="8" r="7"/><circle cx="320" cy="8" r="7"/><circle cx="344" cy="8" r="7"/><circle cx="368" cy="8" r="7"/><circle cx="392" cy="8" r="7"/><circle cx="416" cy="8" r="7"/><circle cx="440" cy="8" r="7"/><circle cx="8" cy="30" r="7"/><circle cx="32" cy="30" r="7"/><circle cx="56" cy="30" r="7"/><circle cx="80" cy="30" r="7"/><circle cx="104" cy="30" r="7"/><circle cx="128" cy="30" r="7" fill="#cfcfca"/><circle cx="152" cy="30" r="7" fill="#cfcfca"/><circle cx="176" cy="30" r="7" fill="#cfcfca"/><circle cx="200" cy="30" r="7" fill="#cfcfca"/><circle cx="224" cy="30" r="7" fill="#cfcfca"/><circle cx="248" cy="30" r="7" fill="#cfcfca"/><circle cx="272" cy="30" r="7" fill="#cfcfca"/><circle cx="296" cy="30" r="7" fill="#cfcfca"/><circle cx="320" cy="30" r="7" fill="#cfcfca"/><circle cx="344" cy="30" r="7" fill="#cfcfca"/><circle cx="368" cy="30" r="7" fill="#cfcfca"/><circle cx="392" cy="30" r="7" fill="#cfcfca"/><circle cx="416" cy="30" r="7" fill="#cfcfca"/><circle cx="440" cy="30" r="7" fill="#cfcfca"/></svg></li>
-      <li><b>21 don’t know what’s allowed</b><svg viewBox="0 0 448 38" fill="#5f6368" aria-hidden="true"><circle cx="8" cy="8" r="7"/><circle cx="32" cy="8" r="7"/><circle cx="56" cy="8" r="7"/><circle cx="80" cy="8" r="7"/><circle cx="104" cy="8" r="7"/><circle cx="128" cy="8" r="7"/><circle cx="152" cy="8" r="7"/><circle cx="176" cy="8" r="7"/><circle cx="200" cy="8" r="7"/><circle cx="224" cy="8" r="7"/><circle cx="248" cy="8" r="7"/><circle cx="272" cy="8" r="7"/><circle cx="296" cy="8" r="7"/><circle cx="320" cy="8" r="7"/><circle cx="344" cy="8" r="7"/><circle cx="368" cy="8" r="7"/><circle cx="392" cy="8" r="7"/><circle cx="416" cy="8" r="7"/><circle cx="440" cy="8" r="7"/><circle cx="8" cy="30" r="7"/><circle cx="32" cy="30" r="7"/><circle cx="56" cy="30" r="7" fill="#cfcfca"/><circle cx="80" cy="30" r="7" fill="#cfcfca"/><circle cx="104" cy="30" r="7" fill="#cfcfca"/><circle cx="128" cy="30" r="7" fill="#cfcfca"/><circle cx="152" cy="30" r="7" fill="#cfcfca"/><circle cx="176" cy="30" r="7" fill="#cfcfca"/><circle cx="200" cy="30" r="7" fill="#cfcfca"/><circle cx="224" cy="30" r="7" fill="#cfcfca"/><circle cx="248" cy="30" r="7" fill="#cfcfca"/><circle cx="272" cy="30" r="7" fill="#cfcfca"/><circle cx="296" cy="30" r="7" fill="#cfcfca"/><circle cx="320" cy="30" r="7" fill="#cfcfca"/><circle cx="344" cy="30" r="7" fill="#cfcfca"/><circle cx="368" cy="30" r="7" fill="#cfcfca"/><circle cx="392" cy="30" r="7" fill="#cfcfca"/><circle cx="416" cy="30" r="7" fill="#cfcfca"/><circle cx="440" cy="30" r="7" fill="#cfcfca"/></svg></li>
+      <li><b>24 would worry about getting in trouble</b><svg viewBox="0 0 448 38" fill="#5f6368" aria-hidden="true"><circle cx="8" cy="8" r="7"/><circle cx="32" cy="8" r="7"/><circle cx="56" cy="8" r="7"/><circle cx="80" cy="8" r="7"/><circle cx="104" cy="8" r="7"/><circle cx="128" cy="8" r="7"/><circle cx="152" cy="8" r="7"/><circle cx="176" cy="8" r="7"/><circle cx="200" cy="8" r="7"/><circle cx="224" cy="8" r="7"/><circle cx="248" cy="8" r="7"/><circle cx="272" cy="8" r="7"/><circle cx="296" cy="8" r="7"/><circle cx="320" cy="8" r="7"/><circle cx="344" cy="8" r="7"/><circle cx="368" cy="8" r="7"/><circle cx="392" cy="8" r="7"/><circle cx="416" cy="8" r="7"/><circle cx="440" cy="8" r="7"/><circle cx="8" cy="30" r="7"/><circle cx="32" cy="30" r="7"/><circle cx="56" cy="30" r="7"/><circle cx="80" cy="30" r="7"/><circle cx="104" cy="30" r="7"/><circle cx="128" cy="30" r="7" fill="#cfcfca"/><circle cx="152" cy="30" r="7" fill="#cfcfca"/><circle cx="176" cy="30" r="7" fill="#cfcfca"/><circle cx="200" cy="30" r="7" fill="#cfcfca"/><circle cx="224" cy="30" r="7" fill="#cfcfca"/><circle cx="248" cy="30" r="7" fill="#cfcfca"/><circle cx="272" cy="30" r="7" fill="#cfcfca"/><circle cx="296" cy="30" r="7" fill="#cfcfca"/><circle cx="320" cy="30" r="7" fill="#cfcfca"/><circle cx="344" cy="30" r="7" fill="#cfcfca"/><circle cx="368" cy="30" r="7" fill="#cfcfca"/><circle cx="392" cy="30" r="7" fill="#cfcfca"/><circle cx="416" cy="30" r="7" fill="#cfcfca"/><circle cx="440" cy="30" r="7" fill="#cfcfca"/></svg></li>
+      <li><b>21 were unsure what was allowed</b><svg viewBox="0 0 448 38" fill="#5f6368" aria-hidden="true"><circle cx="8" cy="8" r="7"/><circle cx="32" cy="8" r="7"/><circle cx="56" cy="8" r="7"/><circle cx="80" cy="8" r="7"/><circle cx="104" cy="8" r="7"/><circle cx="128" cy="8" r="7"/><circle cx="152" cy="8" r="7"/><circle cx="176" cy="8" r="7"/><circle cx="200" cy="8" r="7"/><circle cx="224" cy="8" r="7"/><circle cx="248" cy="8" r="7"/><circle cx="272" cy="8" r="7"/><circle cx="296" cy="8" r="7"/><circle cx="320" cy="8" r="7"/><circle cx="344" cy="8" r="7"/><circle cx="368" cy="8" r="7"/><circle cx="392" cy="8" r="7"/><circle cx="416" cy="8" r="7"/><circle cx="440" cy="8" r="7"/><circle cx="8" cy="30" r="7"/><circle cx="32" cy="30" r="7"/><circle cx="56" cy="30" r="7" fill="#cfcfca"/><circle cx="80" cy="30" r="7" fill="#cfcfca"/><circle cx="104" cy="30" r="7" fill="#cfcfca"/><circle cx="128" cy="30" r="7" fill="#cfcfca"/><circle cx="152" cy="30" r="7" fill="#cfcfca"/><circle cx="176" cy="30" r="7" fill="#cfcfca"/><circle cx="200" cy="30" r="7" fill="#cfcfca"/><circle cx="224" cy="30" r="7" fill="#cfcfca"/><circle cx="248" cy="30" r="7" fill="#cfcfca"/><circle cx="272" cy="30" r="7" fill="#cfcfca"/><circle cx="296" cy="30" r="7" fill="#cfcfca"/><circle cx="320" cy="30" r="7" fill="#cfcfca"/><circle cx="344" cy="30" r="7" fill="#cfcfca"/><circle cx="368" cy="30" r="7" fill="#cfcfca"/><circle cx="392" cy="30" r="7" fill="#cfcfca"/><circle cx="416" cy="30" r="7" fill="#cfcfca"/><circle cx="440" cy="30" r="7" fill="#cfcfca"/></svg></li>
     </ul>
   </div>
+  <p style="margin-top:40px">Each of us spent 30 minutes observing people at Drumheller Fountain or in Suzzallo Library. We paid attention to what people stopped for and what they already had in their hands.</p>
   <div class="panel collage">
-    <span class="tag">Formal, informal, temporary</span>
+    <span class="tag">Stone, stickers and chalk</span>
     <img src="images/field-stone.webp" width="900" height="675" loading="lazy" alt="A large carved stone reading The Class of 1912, beside a small plaque">
     <img src="images/field-stickers.webp" width="700" height="933" loading="lazy" alt="A yellow post covered in layers of stickers, some half peeled off">
     <img src="images/field-chalk.webp" width="700" height="933" loading="lazy" alt="Chalk drawings on pavement: a long striped snake, a cat face and hearts">
   </div>
   <div class="cols">
-    <div><h3>People pass through.</h3><p>Many never looked up. Some stopped for a few seconds, so the idea has to make sense fast.</p></div>
-    <div><h3>The view makes them stop.</h3><p>Photographing the scenery was one of our biggest groups. The fountain already had their attention.</p></div>
-    <div><h3>Phones are already out.</h3><p>People had them in hand as they walked, so we didn’t need to ask them to carry anything new.</p></div>
+    <div><h3>Some stopped for seconds.</h3><p>Many people walked by without looking up. A sign would have only a few seconds to explain the idea.</p></div>
+    <div><h3>People stopped for photos.</h3><p>Photographing the scenery was one of the most common activities we saw. The fountain gave people a reason to pause.</p></div>
+    <div><h3>Phones were already out.</h3><p>People often had a phone in hand as they walked. We could build the interaction around something they already carried.</p></div>
   </div>
-  <p class="text" style="margin-top:48px">So we designed for people we called <b>motivated but uncertain contributors</b>. They’d like to leave something. They need a visible way to do it, clear rules, and a look at what others have left.</p>
+  <p class="text" style="margin-top:48px">For someone who wanted to take part but didn’t know what was allowed, the design had to do three things. <b>Make the invitation visible, explain the rules and show what others had left.</b></p>
   <details class="more"><summary>All survey results, our affinity board and ten requirements</summary>
     <div class="in">
       <div class="b"><h3>What would motivate you to leave something behind?</h3><ul><li>To mark my time at UW<b>21</b></li><li>For fun<b>21</b></li><li>To give back<b>19</b></li><li>To help future students or visitors<b>19</b></li><li>To connect with others<b>13</b></li><li>To express myself<b>12</b></li><li>To be remembered<b>10</b></li><li>Nothing would<b>2</b></li></ul></div>
-      <div class="b"><h3>Which shared spaces do you use?</h3><ul><li>Drumheller Fountain<b>25</b></li><li>Suzzallo Library<b>25</b></li><li>The Quad<b>18</b></li><li>Sylvan Grove<b>4</b></li></ul><p class="n" style="margin-top:16px">Out of 38 people, who could choose more than one. 23 were graduate students and 8 were undergraduates. The survey was also open to alumni, staff, faculty and community members.</p></div>
+      <div class="b"><h3>Which shared spaces do you use?</h3><ul><li>Drumheller Fountain<b>25</b></li><li>Suzzallo Library<b>25</b></li><li>The Quad<b>18</b></li><li>Sylvan Grove<b>4</b></li></ul><p class="n" style="margin-top:16px">Respondents could select more than one space. Of the 38 respondents, 23 were graduate students and 8 were undergraduates. The survey was also open to alumni, staff, faculty and community members.</p></div>
       <div class="wide"><h3>How much do you agree?</h3><table><thead><tr><th scope="col"><span class="sr">Statement</span></th><th scope="col">Strongly disagree</th><th scope="col">Slightly disagree</th><th scope="col">Neutral</th><th scope="col">Slightly agree</th><th scope="col">Strongly agree</th></tr></thead><tbody>
         <tr><th scope="row">I would like to leave something behind at UW</th><td>2</td><td>4</td><td>9</td><td>15</td><td>8</td></tr>
         <tr><th scope="row">I know what is allowed to be added to campus spaces</th><td>9</td><td>12</td><td>6</td><td>9</td><td>2</td></tr>
@@ -142,13 +143,13 @@
 
 <section id="directions">
   <p class="eyebrow">Exploring directions</p>
-  <h2>I pitched a memory that blooms. We chose the coin.</h2>
-  <p>Each of us sketched eight ideas in eight minutes. We combined the ones that overlapped and voted on three to draw as stories. <b>Mine was a cherry tree in the Quad.</b></p>
+  <h2>What would people leave at a tree, a stadium or a fountain?</h2>
+  <p>We each sketched eight ideas in eight minutes, grouped similar ones and voted on three to storyboard. My idea asked people to come back in spring. With the fountain, <b>someone could add a wish and see the collection in the same visit.</b></p>
   <div class="duo">
-    <figure><div class="panel fit"><img src="images/story-blossom.webp" width="936" height="710" loading="lazy" alt="Six colorful drawings: a graduate scans a sign on a cherry tree in the Quad, adds a photo, a note and a flower, and finds it in bloom the next spring"></div><figcaption><h3 style="margin-top:18px">Exploration 1: A memory that blooms</h3><p>My storyboard. Plant a photo, a note and a flower you drew, and it opens on the tree the next spring.</p></figcaption></figure>
-    <figure><div class="panel fit"><img src="images/story-stadium.webp" width="936" height="701" loading="lazy" alt="Eight pencil frames about an alum making a memory card at Husky Stadium"></div><figcaption><h3 style="margin-top:18px">Exploration 2: A card from game day</h3><p>Johnny’s storyboard. Tap a sign at Husky Stadium, leave a memory card, and find it again years later.</p></figcaption></figure>
+    <figure><div class="panel fit"><img src="images/story-blossom.webp" width="936" height="710" loading="lazy" alt="Six colorful drawings: a graduate scans a sign on a cherry tree in the Quad, adds a photo, a note and a flower, and finds it in bloom the next spring"></div><figcaption><h3 style="margin-top:18px">A cherry tree in the Quad</h3><p>In my storyboard, you plant a photo and a note inside a flower you draw. It blooms the following spring.</p></figcaption></figure>
+    <figure><div class="panel fit"><img src="images/story-stadium.webp" width="936" height="701" loading="lazy" alt="Eight pencil frames about an alum making a memory card at Husky Stadium"></div><figcaption><h3 style="margin-top:18px">A memory from game day</h3><p>In Johnny’s storyboard, you tap a sign at Husky Stadium to leave a card you can revisit years later.</p></figcaption></figure>
   </div>
-  <div class="panel pad"><span class="tag">Exploration 3, chosen: a coin toss at the fountain. Drawn by Candice and Riya</span>
+  <div class="panel pad"><span class="tag">The idea we chose · A coin toss at Drumheller Fountain, drawn by Candice and Riya</span>
     <ol class="frames">
       <li><img src="images/story-1.webp" width="480" height="679" loading="lazy" alt="Sketch of a person noticing a sign beside Drumheller Fountain"><span class="tag">Notice the sign</span></li>
       <li><img src="images/story-2.webp" width="480" height="684" loading="lazy" alt="Sketch of a coin display and a hand scanning its QR code with a phone"><span class="tag">Scan it</span></li>
@@ -163,8 +164,8 @@
 
 <section id="prototype">
   <p class="eyebrow">Prototype</p>
-  <h2>Paper couldn’t tell us how a toss feels.</h2>
-  <p>Paper could test the order of the screens. It couldn’t test drawing on a small phone, or swiping while the camera is on. <b>So we kept the visuals plain and made the interactions real.</b> Candice built our sketches into a working prototype with Claude Code, and we revised it together over several rounds.</p>
+  <h2>Could people aim a phone and swipe a coin into the fountain?</h2>
+  <p>Our paper sketches showed the order of the screens. To try drawing on a small coin or swiping with the camera open, we needed a working phone prototype. <b>Candice built the first version with Claude Code.</b> We kept it in grayscale and revised the interactions together over several rounds.</p>
   <div class="panel pad fit" style="background:#fff"><span class="tag">Low-fidelity prototype, built by Candice</span><img style="margin-top:22px" src="images/lofi-screens.webp" width="900" height="351" loading="lazy" alt="Five black and white phone screens: welcome, sign the coin, write your wish, aim at the fountain, and a grid of coins"></div>
   <div class="duo">
     <div class="panel pad fit" style="background:#fff"><span class="tag">Paper screens, sketched as a team</span><img style="margin-top:18px" src="images/paper-screens.webp" width="1300" height="845" loading="lazy" alt="Quick pen sketches of coin designs and phone screens"></div>
@@ -175,41 +176,42 @@
 
 <section id="testing">
   <p class="eyebrow">Testing</p>
-  <h2>Insight 1: Nobody could tell why they should scan the sign.</h2>
-  <p>We ran 30-minute think-aloud sessions with five classmates, each playing an alum back on campus. <b>All five found the sign hard to understand or skipped most of it.</b> One scanned it without reading a word. Another said that in real life she might think it was a “fraud.”</p>
-  <p>We had been sold on the idea for so long that we forgot to say why. The new sign opens with the reason, names UW, and drops the history and the old coins.</p>
+  <h2>Our sign didn’t explain why someone should scan it.</h2>
+  <p>We paired a printed sign with a large photo of the fountain. In five 30-minute think-aloud sessions, classmates imagined returning as alumni and worked through seven tasks. <b>All five skimmed past important details or struggled to understand the sign.</b></p>
+  <p>One person scanned without reading a word. Another worried the code might be a scam. In the redesign, I replaced the fountain history and old coins with an invitation to make a wish, identified UW and explained how long it would take.</p>
   <div class="duo">
     <div class="panel shot"><span class="tag">Tested</span><img src="images/placard.webp" width="595" height="325" loading="lazy" alt="Bronze-style sign titled Drumheller Fountain, with two lines of history, four old coins and a QR code"></div>
     <div class="panel shot butter"><span class="tag">Redesigned</span><img style="width:min(68%,290px)" src="images/sign-new.webp" width="900" height="1200" loading="lazy" alt="New sign: Make a wish and leave your mark, above the fountain at dusk and a large QR code. It says No app. About a minute. Nothing left on the fountain."></div>
   </div>
 
-  <h2 class="next">Insight 2: The wish felt separate from the coin.</h2>
-  <p>People decorated a coin, tapped Next, and only then learned it was for a wish. Two of five tried to write the wish on the coin itself. <b>Now the coin and the wish share one screen</b>, so you know what you’re making from the start. Four of five also wanted more ways to make it theirs, so there are four metals and typed text.</p>
+  <h2 class="next">We asked people to sign a coin before they knew what it was for.</h2>
+  <p>Two of five participants tried to write their wish on the coin. Our instructions said “Write your wish as a note on the coin,” which may have led them there. Another participant only understood the purpose of the coin when she reached the next screen.</p>
   <blockquote class="say"><p>“Why am I doing this right now? Why a wish?”</p><footer>A participant, on reaching the wish screen</footer></blockquote>
+  <p style="margin-top:40px">Two participants suggested starting with the wish. I put <b>the wish and the coin on one screen</b> so people could start with either. Four of five wanted more ways to personalize the coin, so I added four metal finishes and an option to type.</p>
   <div class="panel trio lilac">
     <div><div class="phone"><img style="object-fit:contain;background:#fff" src="images/proto-design-coin.jpg" width="780" height="1688" loading="lazy" alt="Wireframe: a blank coin with Sign the coin and a Next button. No mention of a wish."></div><span class="tag">Before: the coin</span></div>
     <div><div class="phone"><img style="object-fit:contain;background:#fff" src="images/proto-write-wish.jpg" width="780" height="1688" loading="lazy" alt="Wireframe: a separate screen for writing the wish"></div><span class="tag">Before: then the wish</span></div>
     <div><div class="phone"><img src="images/now-coin.webp" width="600" height="1298" loading="lazy" alt="Final screen: an engraved gold coin above a soft green panel with the wish written in it"></div><span class="tag">After: together</span></div>
   </div>
 
-  <h2 class="next">Insight 3: A camera request needs a reason first.</h2>
-  <p>We had moved the camera out of the opening screens so it wouldn’t distract people. That made it worse. <b>Four of five were confused or hesitant when the phone asked for it</b>, and one worried about her privacy.</p>
+  <h2 class="next">The camera request caught four of five people off guard.</h2>
+  <p>We’d kept the camera out of the opening screens to avoid distracting people. When the permission prompt appeared just after they’d written a wish, four participants hesitated or felt confused. One worried about her privacy.</p>
   <div class="row">
     <div class="panel shot blush"><div class="phone"><img src="images/now-camera.webp" width="600" height="1298" loading="lazy" alt="Camera screen: The camera is on only for the toss, and nothing is recorded"></div></div>
-    <div><h3>Explain, then ask</h3><p>One short screen says what the camera is for and that nothing is recorded. If you’d still rather not, you can toss into the drawn fountain.</p></div>
+    <div><h3>Give people a choice</h3><p>A new screen explains when the camera turns on and that nothing is recorded. People can also toss into the illustrated fountain without granting access.</p></div>
   </div>
   <div class="cols two">
-    <div><h3>Some weren’t sure the toss had worked.</h3><p>Three of five liked the toss. Others didn’t know where to aim or whether it had landed. With the camera on, a ring now shows where to aim, and a clear screen says your wish is in the fountain.</p></div>
-    <div><h3>Wishes were hidden, and coins were hard to keep.</h3><p>Reading one wish took too many taps. Now each wish sits under a smaller coin, and you can save or share your own.</p></div>
+    <div><h3>Did my coin land?</h3><p>Three of five liked the toss, but some participants were unsure where to aim or whether it worked. I added an aiming ring and a confirmation screen.</p></div>
+    <div><h3>How do I keep my coin?</h3><p>Reading a wish took several taps, and people had trouble saving their coins. I made the coins smaller, put each wish underneath and added options to save or share.</p></div>
   </div>
 </section>
 
 <section id="tradeoff">
   <p class="eyebrow">Trade-off</p>
-  <h2>Nothing stays in the water, so nobody walking by can see it.</h2>
-  <p>Stones and stickers do one thing well: you can’t miss them. A digital coin leaves the fountain untouched, but it’s invisible until you scan. <b>That puts all the pressure on the sign</b>, which is why its first line matters so much.</p>
+  <h2>A passerby can’t see a digital wish.</h2>
+  <p>A sticker or a chalk drawing tells you someone was here before you. Our digital coins protect the fountain, but they hide that evidence until you scan. <b>The sign has to give people a reason to look.</b></p>
   <div class="panel pad">
-    <div class="ends"><span class="tag">Everyone passing sees it</span><span class="tag">Leaves nothing behind</span></div>
+    <div class="ends"><span class="tag">Visible in passing</span><span class="tag">Leaves nothing behind</span></div>
     <ul class="line">
       <li><i></i><b>Carved stone</b><span>There for good</span></li>
       <li><i></i><b>Stickers</b><span>Seen, then scraped off</span></li>
@@ -218,25 +220,25 @@
     </ul>
   </div>
   <div class="cols two">
-    <div><h3>Regulars might walk right past.</h3><p>One participant said a visitor might scan the sign, but she’d probably skip it because she already knows campus. Students are our core users, so this is the biggest open risk.</p></div>
-    <div><h3>The fountain turns off for the winter.</h3><p>It shuts down after the last home football game and comes back on April 1. The drawn fountain keeps the toss working when the real one is off.</p></div>
+    <div><h3>Would regulars stop?</h3><p>One participant thought visitors might scan the sign. As a student who already knew the campus, she’d probably walk past. I’d want to see what students do on a familiar route.</p></div>
+    <div><h3>What about winter?</h3><p>The fountain shuts down after the last home football game and starts up again on April 1. The illustrated version lets people toss a coin even when the water is off.</p></div>
   </div>
 </section>
 
 <section id="outcome">
   <p class="eyebrow">Outcome</p>
-  <h2>It works on a phone today. The real fountain is next.</h2>
-  <p>The full-color version is live. It opens in the browser with nothing to install, and it includes a change for each of the five problems we found in testing.</p>
-  <p><b>It isn’t proven yet.</b> I haven’t tested this version at the fountain. Coins are saved on your own phone, and the other wishes are examples. Two of our ten requirements are still open: working at more than one place on campus, and lasting for years.</p>
-  <p>Next, I want to test it on site, include people who’d rather not scan a code, and find out whether a wish still feels like yours months later.</p>
+  <h2>I built the redesign and checked it on my phone.</h2>
+  <p>I gave Claude our ten design requirements, then checked each interaction against the five problems we’d found. On my phone, the fountain animation covered the title for too long. I shortened it and removed distracting sample wishes.</p>
+  <p><b>We tested the earlier prototype indoors.</b> I haven’t tested this version at the fountain. Your coin stays on your device, and the other wishes are examples. Two of the ten requirements remain open. We still need to support other campus sites and keep wishes accessible for years.</p>
+  <p>On site, I’d start by watching who stops, including people who decide against scanning. I’d also like to invite people back months later to see whether they still feel a connection to their wish.</p>
 </section>
 
 <section id="reflection">
   <p class="eyebrow">Reflection</p>
   <h2>What I learned</h2>
   <div class="cols two">
-    <div><h3>An invitation has to explain itself.</h3><p>All four of us were sold on the why, and the people testing it never saw one. Our first fix wasn’t a screen or an animation. It was one line on a sign.</p></div>
-    <div><h3>Watch what people do, not only what they say.</h3><p>One participant hesitated at the camera request and took a while to allow it. Asked about that step a moment later, she called it “very cool.” If we had only asked, we would have missed the problem.</p></div>
+    <div><h3>A test prompt can give away the answer.</h3><p>I took notes as a participant tried to fit her wish onto the coin. Rereading our instructions changed how I interpreted that moment. Next time, I’d ask someone to leave a wish and let them decide where it goes.</p></div>
+    <div><h3>The pause mattered as much as the praise.</h3><p>A participant paused before allowing camera access, then called the toss “very cool.” I wanted to keep the part she enjoyed while giving her a way to skip the camera.</p></div>
   </div>
 </section>
 </main>
